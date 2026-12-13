@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "de.mselmi.meinleben",
+        "sha256_cert_fingerprints": ["3D:12:62:43:D1:A6:CD:7A:5D:E7:C4:C7:FF:A6:43:8D:71:E9:8F:68:AD:57:01:41:87:E5:5A:65:7F:1B:75:AD"]
+      }
+    }]
