@@ -212,16 +212,20 @@ async function shrink(file){
  const c=document.createElement('canvas');c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);c.getContext('2d').drawImage(img,0,0,c.width,c.height);
  return await new Promise(r=>c.toBlob(r,'image/jpeg',.82));
 }
+async function thumb(blob){const img=await createImageBitmap(blob);const sc=Math.min(1,320/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=Math.round(img.width*sc);c.height=Math.round(img.height*sc);c.getContext('2d').drawImage(img,0,0,c.width,c.height);return await new Promise(r=>c.toBlob(r,'image/jpeg',.7))}
+const pcSet=()=>new Set(JSON.parse(LS.get('k_pc')||'[]'));
+/* Fotos, die sicher im OneDrive-Kundenordner liegen: Original vom Handy löschen (nichts bleibt auf dem Handy) */
+async function moveToPC(ids){let n=0;const set=pcSet();for(const id of ids||[]){try{const b=await IDB.get(id);if(b){await IDB.del(id);try{await IDB.del('th_'+id)}catch(e){}delete fotoCache[id];n++}set.add(id)}catch(e){}}LS.set('k_pc',JSON.stringify([...set]));return n}
 async function putFoto(id,blob){
  if(DEMO){await IDB.put(id,blob);fotoCache[id]=URL.createObjectURL(blob);return}
  const r=await g(`/me/drive/special/approot:/fotos/${id}.jpg:/content`,{method:'PUT',headers:{'Content-Type':'image/jpeg'},body:blob});
  if(!r.ok)throw new Error('Upload '+r.status);fotoCache[id]=URL.createObjectURL(blob);
 }
 async function fotoUrl(id){
- if(fotoCache[id])return fotoCache[id];if(DEMO){try{const b=await IDB.get(id);if(!b)return'';fotoCache[id]=URL.createObjectURL(b);return fotoCache[id]}catch(e){return''}}
+ if(fotoCache[id])return fotoCache[id];if(DEMO){try{const b=(await IDB.get(id))||(await IDB.get('th_'+id));if(!b)return'';fotoCache[id]=URL.createObjectURL(b);return fotoCache[id]}catch(e){return''}}
  try{const r=await g(`/me/drive/special/approot:/fotos/${id}.jpg:/content`);if(!r.ok)return'';fotoCache[id]=URL.createObjectURL(await r.blob());return fotoCache[id]}catch(e){return''}
 }
-async function delFoto(id){if(DEMO){try{await IDB.del(id)}catch(e){}return}try{await g(`/me/drive/special/approot:/fotos/${id}.jpg`,{method:'DELETE'})}catch(e){}}
+async function delFoto(id){if(DEMO){try{await IDB.del(id);await IDB.del('th_'+id)}catch(e){}return}try{await g(`/me/drive/special/approot:/fotos/${id}.jpg`,{method:'DELETE'})}catch(e){}}
 /* Texterkennung */
 let tess=null;
 async function ocr(blob,onp){
@@ -230,7 +234,45 @@ async function ocr(blob,onp){
  return r.data.text.trim();
 }
 const findIPs=t=>[...new Set((t.match(/\b(?:\d{1,3}\.){3}\d{1,3}\b/g)||[]).filter(ip=>ip.split('.').every(n=>+n<256)))];
-const findSN=t=>{const m=t.match(/(?:S\/?N|Serial(?:\s?No\.?)?|Seriennummer)[:\s#]*([A-Z0-9-]{5,})/i);return m?m[1]:''};
+const findSN=t=>{const m=t.match(/(?:S\/?N|Serial\s?(?:No\.?|Number|Nr\.?)?|Seriennummer|Seriennr\.?|Service\s?Tag)\s*[:#.]?\s*([A-Z0-9][A-Z0-9-]{4,})/i);return m?m[1].toUpperCase():''};
+/* ---------- Foto-Text verstehen: Gerätedaten herausziehen (läuft nur auf dem Handy) ---------- */
+const HERST=['HPE','HP','Hewlett Packard','Dell','Lenovo','Fujitsu','Synology','QNAP','Cisco','Aruba','Ubiquiti','UniFi','Netgear','TP-Link','Zyxel','AVM','FRITZ!Box','Securepoint','Sophos','Fortinet','FortiGate','LANCOM','Brother','Kyocera','Canon','Ricoh','Konica Minolta','Epson','Xerox','Lexmark','Microsoft','ASUS','Acer','Apple','Samsung','LG','APC','Eaton','STARFACE','Yealink','snom','Gigaset','Supermicro','Terra','Wortmann'];
+const TYPKW=[['server',/windows server|poweredge|proliant|primergy|thinksystem|\bserver\b/i],['nas',/diskstation|rackstation|synology|qnap|\bnas\b|\bdsm\b/i],['firewall',/securepoint|sophos|fortigate|fortinet|firewall|\butm\b|lancom/i],['switch',/\bswitch\b|procurve|aruba|instant on|\b1[89]20\b|\bgs1\d{2}|catalyst|unifi switch/i],['drucker',/drucker|printer|laserjet|officejet|ecosys|taskalfa|imagerunner|bizhub|brother (mfc|hl|dcp)/i],['telefon',/starface|yealink|snom|gigaset|telefon|\bsip\b/i],['notebook',/notebook|laptop|thinkpad|latitude|elitebook|probook|zbook|vostro|ideapad|surface/i],['pc',/optiplex|thinkcentre|elitedesk|prodesk|desktop|windows 1[01]/i]];
+const line=(t,re)=>{const m=t.match(re);return m?m[m.length-1].split(/\n|\s{3,}/)[0].trim().replace(/[;,|]+$/,''):''};
+function parseDev(t){
+ t=String(t||'');const p={};
+ p.ips=findIPs(t);p.ip=line(t,/(?:IPv4|IP-?Adresse|IP address|IP)\s*[:=]?\s*((?:\d{1,3}\.){3}\d{1,3})/i)||p.ips[0]||'';
+ const mac=t.match(/\b(?:[0-9A-F]{2}[:-]){5}[0-9A-F]{2}\b/i)||t.match(/(?:MAC|Physische Adresse|Physical Address|Ethernet)\s*[:#]?\s*([0-9A-F]{12})\b/i);
+ p.mac=mac?(mac[1]&&mac[1].length===12?mac[1].match(/../g).join(':'):mac[0]).toUpperCase().replace(/-/g,':'):'';
+ p.sn=findSN(t);
+ p.name=line(t,/(?:Ger(?:ä|a)tename|Computername|Computer\s?name|Device\s?name|Host\s?-?name|Rechnername|System\s?name|Name des Ger(?:ä|a)ts)\s*[:=]?\s*([A-Za-z0-9][\w.-]{1,30})/i);
+ p.user=line(t,/(?:Angemeldeter Benutzer|Benutzername|Benutzer|User\s?name|User)\s*[:=]\s*([\w.\\@-]{2,40})/i);
+ p.os=line(t,/(Windows Server \d{4}(?: R2)?(?: \w+)?|Windows 1[01](?: (?:Pro|Enterprise|Home|Education|Business))?|macOS [\w .]+|Ubuntu [\d.]+(?: LTS)?|DSM \d[\d.]*(?:-\d+)?|Debian [\d.]+)/i);
+ const ver=line(t,/(?:Version|Firmware|Build|Betriebssystembuild)\s*[:=]?\s*([\w.-]{2,20})/i);if(ver)p.ver=ver;
+ const h=HERST.find(x=>new RegExp('(^|[^A-Za-z])'+x.replace(/[!.]/g,'\\$&')+'([^A-Za-z]|$)','i').test(t));if(h)p.hersteller=h==='Hewlett Packard'?'HP':h==='FortiGate'?'Fortinet':h==='UniFi'?'Ubiquiti':h;
+ p.modell=line(t,/(?:Modell(?:name|bezeichnung)?|Model(?:\s?(?:No|Nr|Name|Number))?\.?|Product(?:\s?Name)?|Produkt|Typ(?:e)?|P\/N)\s*[:#.]?\s*([A-Za-z0-9][\w .+\/-]{2,30})/i);
+ if(!p.modell&&h){const m=t.match(new RegExp(h.replace(/[!.]/g,'\\$&')+'\\s+([A-Za-z0-9][\\w+-]*(?:\\s[A-Za-z0-9][\\w+-]*){0,2})','i'));if(m)p.modell=m[1].split('\n')[0].trim()}
+ const tk=TYPKW.find(([,re])=>re.test(t));p.typ=tk?tk[0]:'';
+ return p;
+}
+const nn=s=>String(s||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+function logK(k,txt){(k.log||(k.log=[])).unshift({d:today(),t:txt});if(k.log.length>200)k.log.length=200}
+/* Gerät finden (S/N, MAC, Name) und aktualisieren oder neu anlegen. Gibt eine kurze Meldung zurück. */
+function applyDev(k,p,quelle){
+ const gs=k.geraete||(k.geraete=[]);
+ const keyOk=p.sn||p.mac||(p.name&&(p.os||p.modell||p.ip));if(!keyOk)return null;
+ let d=(p.sn&&gs.find(x=>nn(x.sn)===nn(p.sn)))||(p.mac&&gs.find(x=>nn(x.mac)===nn(p.mac)))||(p.name&&gs.find(x=>nn(x.name)&&nn(x.name)===nn(p.name)));
+ const neu=!d;if(neu){d={id:uid(),typ:p.typ||'sonst',name:'',ip:'',os:'',sn:'',standort:'',info:''};gs.push(d)}
+ const F=[['name','Name'],['hersteller','Hersteller'],['modell','Modell'],['os','System'],['ver','Version'],['ip','IP'],['mac','MAC'],['sn','S/N'],['user','Benutzer']],ch=[];
+ for(const[f,lab]of F){const v=p[f];if(!v)continue;if(nn(d[f])===nn(v))continue;
+  if(!neu&&d[f])ch.push(`${lab} ${d[f]} → ${v}`);else if(!neu)ch.push(`${lab} ${v}`);d[f]=v}
+ if(neu&&p.typ)d.typ=p.typ;else if(!neu&&p.typ&&d.typ==='sonst'){d.typ=p.typ;ch.push('Typ '+dt(p.typ)[2])}
+ const nm=d.name||[d.hersteller,d.modell].filter(Boolean).join(' ')||d.sn||'Gerät';
+ if(neu){logK(k,`Neues Gerät „${nm}“ (${quelle})`);k.u=Date.now();return{neu:true,d,msg:`Neues Gerät „${nm}“ angelegt`}}
+ if(!ch.length)return{neu:false,d,msg:`„${nm}“ ist schon aktuell`};
+ d.geaendert=today();logK(k,`„${nm}“ aktualisiert: ${ch.join(', ')} (${quelle})`);k.u=Date.now();
+ return{neu:false,d,msg:`„${nm}“ aktualisiert: ${ch.join(', ')}`};
+}
 
 /* ================= Sichern / Laden (OneDrive per Datei) ================= */
 const toDataURL=b=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(b)});
@@ -251,9 +293,31 @@ async function importData(file){
   const j=JSON.parse(await file.text());if(!j||j.app!=='Kunden'||!j.daten)throw new Error('Keine Kunden-Sicherung');
   const vorher=D.kunden.length;D=merge(D,j.daten);
   let n=0;for(const[id,u]of Object.entries(j.fotos||{})){try{if(!(await IDB.get(id))){await IDB.put(id,await (await fetch(u)).blob());n++}}catch(e){}}
+  const mv=await moveToPC(j.imPC);
   LS.set('k_lastimp',String(Date.now()));touch();render();
-  alertBox(`Abgeglichen ✓ – ${D.kunden.length} Kunden (${D.kunden.length-vorher>=0?'+'+(D.kunden.length-vorher):D.kunden.length-vorher} neu), ${n} Fotos übernommen.`);
+  alertBox(`Abgeglichen ✓ – ${D.kunden.length} Kunden (${D.kunden.length-vorher>=0?'+'+(D.kunden.length-vorher):D.kunden.length-vorher} neu), ${n} Fotos übernommen.${mv?`\n${mv} Fotos liegen jetzt im OneDrive-Kundenordner und wurden vom Handy gelöscht.`:''}`);
  }catch(e){alertBox('Datei konnte nicht geladen werden: '+e.message)}
+}
+/* ================= Sammelsuche: viele Fotos durchsuchen, IT-Geräte finden, Kunden wählen ================= */
+function findOwner(p){const n=nn;for(const k of D.kunden)for(const d of k.geraete||[])if((p.sn&&n(d.sn)===n(p.sn))||(p.mac&&n(d.mac)===n(p.mac))||(p.name&&n(d.name)&&n(d.name)===n(p.name)))return k.id;return''}
+async function scanFotos(files){
+ files=[...files].filter(f=>/^image\//.test(f.type)).slice(0,40);if(!files.length)return;
+ dlg(`<h3>Fotos durchsuchen</h3><p id="scSt" class="meta">Starte …</p><div id="scL"></div>`,()=>{});const btn=$('dlg').querySelector('.btns .primary');btn.hidden=true;
+ const st=t=>{const e=$('scSt');if(e)e.textContent=t},found=[];let i=0;
+ for(const f of files){i++;st(`Foto ${i} von ${files.length} wird gelesen …`);
+  try{const blob=await shrink(f);const text=await ocr(blob,p=>st(`Foto ${i} von ${files.length} · ${p} %`));const p=parseDev(text);
+   if(p.sn||p.mac||(p.name&&(p.os||p.modell||p.ip))||(p.hersteller&&p.modell))found.push({blob,text,p,url:URL.createObjectURL(blob),kid:findOwner(p)})}catch(e){}}
+ if(!found.length){st(`${files.length} Fotos durchsucht – kein IT-Gerät erkannt.`);btn.hidden=false;btn.textContent='OK';return}
+ st(`${found.length} von ${files.length} Fotos zeigen ein IT-Gerät. Wähle je Foto den Kunden:`);
+ const opts=k=>`<option value="">– nicht übernehmen –</option>`+[...D.kunden].sort((a,b)=>a.name.localeCompare(b.name)).map(x=>`<option value="${x.id}"${x.id===k?' selected':''}>${esc(x.name)}</option>`).join('');
+ $('scL').innerHTML=found.map((r,n)=>`<div class="dev" style="align-items:flex-start;gap:10px"><img src="${r.url}" alt="" style="width:84px;height:64px;object-fit:cover;border-radius:8px;flex:none"><div class="t" style="flex:1;min-width:0"><b>${esc([r.p.hersteller,r.p.modell].filter(Boolean).join(' ')||r.p.name||dt(r.p.typ||'sonst')[2])}</b><div class="meta">${esc([r.p.name,r.p.os,r.p.ip,r.p.sn&&'S/N '+r.p.sn].filter(Boolean).join(' · '))}</div><select data-sc="${n}" style="width:100%;margin-top:6px">${opts(r.kid)}</select>${r.kid?'<div class="meta">Gerät schon bekannt – Kunde vorgewählt</div>':''}</div></div>`).join('');
+ btn.hidden=false;btn.textContent='Übernehmen';
+ btn.onclick=async ev=>{ev.preventDefault();let nGer=0,nF=0;
+  for(const sel of document.querySelectorAll('select[data-sc]')){const r=found[+sel.dataset.sc],k=K(sel.value);if(!k)continue;
+   const fo={id:uid(),datum:today(),text:r.text};await putFoto(fo.id,r.blob);(k.fotos||(k.fotos=[])).unshift(fo);nF++;
+   const a=applyDev(k,r.p,'Sammelsuche '+de(today()));if(a){fo.dev=a.d.id;nGer++}k.u=Date.now()}
+  found.forEach(r=>URL.revokeObjectURL(r.url));touch();$('dlg').close();render();
+  alertBox(`${nF} Fotos übernommen, ${nGer} Geräte angelegt oder aktualisiert.\nDie Doku der Kunden ist aktualisiert.`)};
 }
 /* ================= PC: Abgleich mit dem OneDrive-Ordner (Kunden-k2l) ================= */
 const FS='showDirectoryPicker' in window;
@@ -287,16 +351,16 @@ async function folderSync(btn,pick){
    if(!k.ordner){k.ordner=n;k.u=Date.now();zug++}
   }
   // 3) Pro Kunde Doku + Daten + Fotos in <Kunde>\KundenApp schreiben
-  st('Schreibe Doku …');
+  st('Schreibe Doku …');const imPC=[];
   for(const k of D.kunden){
    const kd=await root.getDirectoryHandle(k.ordner||k.name.replace(/[\\/:*?"<>|]/g,'_'),{create:true});if(!k.ordner){k.ordner=kd.name}
    const app=await kd.getDirectoryHandle('KundenApp',{create:true});
    await writeFile(app,'kunde.json',JSON.stringify(k,null,1));await writeFile(app,'Dokumentation.txt',doku(k));
-   if((k.fotos||[]).length){const fd=await app.getDirectoryHandle('Fotos',{create:true});for(const f of k.fotos){const b=await IDB.get(f.id);if(b){try{await fd.getFileHandle(f.id+'.jpg')}catch(e){await writeFile(fd,f.id+'.jpg',b)}}}}
+   if((k.fotos||[]).length){const fd=await app.getDirectoryHandle('Fotos',{create:true});for(const f of k.fotos){let da=false;try{const fh=await fd.getFileHandle(f.id+'.jpg');da=(await fh.getFile()).size>0}catch(e){}if(!da){const b=await IDB.get(f.id);if(b){await writeFile(fd,f.id+'.jpg',b);try{da=(await (await fd.getFileHandle(f.id+'.jpg')).getFile()).size>0}catch(e){}}}if(da)imPC.push(f.id)}}
   }
   // 4) Gesamtstand fürs Handy ablegen
-  const fotos={};for(const k of D.kunden)for(const f of k.fotos||[]){const b=await IDB.get(f.id);if(b)fotos[f.id]=await toDataURL(b)}
-  await writeFile(ab,'kunden-aktuell.json',JSON.stringify({app:'Kunden',v:1,exportiert:new Date().toISOString(),daten:D,fotos}));
+  const fotos={},pcs=new Set(imPC);for(const k of D.kunden)for(const f of k.fotos||[]){if(pcs.has(f.id))continue;const b=await IDB.get(f.id);if(b)fotos[f.id]=await toDataURL(b)}
+  await writeFile(ab,'kunden-aktuell.json',JSON.stringify({app:'Kunden',v:1,exportiert:new Date().toISOString(),daten:D,fotos,imPC}));
   LS.set('k_lastfolderimp',String(Date.now()));LS.set('k_lastexp',String(Date.now()));touch();render();
   alertBox(`Mit OneDrive-Ordner „${root.name}“ abgeglichen ✓\n${ordner.length} Kundenordner gefunden, ${neu} Kunden neu angelegt, ${zug} zugeordnet, ${imp} Handy-Sicherung(en) übernommen.\nDoku liegt je Kunde in „KundenApp“.`);
  }catch(e){if(e.name!=='AbortError')alertBox('Abgleich fehlgeschlagen: '+e.message)}
@@ -334,8 +398,8 @@ function renderList(){
  <input id="q" type="search" placeholder="Suchen: Kanzlei, Ort, IP, Gerät …" value="${esc(q)}" aria-label="Suchen">
  <div class="chips">${[['alle','Alle'],['due','Wartung fällig'],['offen','Offene Tickets']].map(([k,l])=>`<button class="chip" data-f="${k}" aria-pressed="${k===fil}">${l}</button>`).join('')}</div>
  <div class="list">${list.map(k=>{const di=dueInfo(k),ot=openTicket(k);return`<button class="row" data-k="${k.id}"><span class="av">${esc(ini(k.name))}</span><span class="t"><b>${esc(k.name)}</b><span class="meta">${esc(k.ort||'')}${k.ort?' · ':''}${(k.geraete||[]).length} Geräte</span></span>${ot?'<span class="tag">Ticket offen</span>':`<span class="tag ${di.due?'a':''}">${esc(di.txt)}</span>`}</button>`}).join('')||`<p class="empty">${ks.length?'Nichts gefunden.':'Noch keine Kunden. Tippe auf <b>+</b>, um den ersten Kunden anzulegen.'}</p>`}</div>
- ${DEMO?`<div class="card" style="margin-top:16px"><h3>Abgleich über OneDrive</h3><p class="meta" style="margin:0 0 10px">Alles ist offline auf diesem Gerät gespeichert. Handy: <b>Sichern</b> → in OneDrive unter <b>Kunden-k2l/_Abgleich</b> speichern. <b>Laden</b> → dort <b>kunden-aktuell.json</b> wählen.</p>${FS?`<div class="acts" style="margin-bottom:10px"><button class="primary" id="fsync">Mit OneDrive-Ordner abgleichen</button><button class="small" id="fpick">Ordner wählen</button></div><p class="meta" style="margin:0 0 10px">PC: Ordner <b>Kunden-k2l</b> wählen – die App ordnet die Kundenordner zu, legt je Kunde „KundenApp“ (Doku, Daten, Fotos) an und übernimmt Handy-Sicherungen aus „_Abgleich“.</p>`:''}<div class="acts"><button class="${FS?'':'primary'}" id="exp">Sichern (nach OneDrive)</button><label class="small" style="display:inline-grid;place-items:center;padding:0 14px;border:1px solid var(--line);border-radius:10px;cursor:pointer;min-height:44px">Laden / Abgleichen<input type="file" id="imp" accept="application/json,.json" hidden></label></div><p class="meta" style="margin:10px 0 0">Zuletzt gesichert: ${ago(+LS.get('k_lastexp'))}${(Date.now()-(+LS.get('k_lastexp')||0))>7*864e5&&D.kunden.length?' – <b style="color:var(--amb)">bitte sichern</b>':''} · zuletzt geladen: ${ago(+LS.get('k_lastimp'))}</p></div><p class="note">Keine Passwörter speichern – die gehören in den Passwort-Manager.</p>`:'<p class="note">Daten liegen in deinem OneDrive (K2L) im App-Ordner „Apps/Kunden“. Keine Passwörter speichern – die gehören in den Passwort-Manager.</p>'}`;
- const fs1=$('fsync');if(fs1)fs1.onclick=()=>folderSync(fs1,false);const fp=$('fpick');if(fp)fp.onclick=()=>folderSync(fs1,true);
+ ${DEMO?`<div class="card" style="margin-top:16px"><h3>Abgleich über OneDrive</h3><p class="meta" style="margin:0 0 10px">Alles ist offline auf diesem Gerät gespeichert. Handy: <b>Sichern</b> → in OneDrive unter <b>Kunden-k2l/_Abgleich</b> speichern. <b>Laden</b> → dort <b>kunden-aktuell.json</b> wählen.</p>${FS?`<div class="acts" style="margin-bottom:10px"><button class="primary" id="fsync">Mit OneDrive-Ordner abgleichen</button><button class="small" id="fpick">Ordner wählen</button></div><p class="meta" style="margin:0 0 10px">PC: Ordner <b>Kunden-k2l</b> wählen – die App ordnet die Kundenordner zu, legt je Kunde „KundenApp“ (Doku, Daten, Fotos) an und übernimmt Handy-Sicherungen aus „_Abgleich“.</p><p class="meta" style="margin:0 0 10px"><a href="pc/KundenSync.zip" download>PC-Programm herunterladen</a> – gleicht automatisch ab, sobald der Rechner an ist (ZIP entpacken → <b>Installieren.cmd</b>).</p>`:''}<div class="acts"><button class="${FS?'':'primary'}" id="exp">Sichern (nach OneDrive)</button><label class="small" style="display:inline-grid;place-items:center;padding:0 14px;border:1px solid var(--line);border-radius:10px;cursor:pointer;min-height:44px">Laden / Abgleichen<input type="file" id="imp" accept="application/json,.json" hidden></label></div><div class="acts" style="margin-top:8px"><label class="small" style="display:inline-grid;place-items:center;padding:0 14px;border:1px solid var(--line);border-radius:10px;cursor:pointer;min-height:44px">Fotos nach IT-Geräten durchsuchen<input type="file" id="scan" accept="image/*" multiple hidden></label></div><p class="meta" style="margin:10px 0 0">Zuletzt gesichert: ${ago(+LS.get('k_lastexp'))}${(Date.now()-(+LS.get('k_lastexp')||0))>7*864e5&&D.kunden.length?' – <b style="color:var(--amb)">bitte sichern</b>':''} · zuletzt geladen: ${ago(+LS.get('k_lastimp'))}</p></div><p class="note">Keine Passwörter speichern – die gehören in den Passwort-Manager.</p>`:'<p class="note">Daten liegen in deinem OneDrive (K2L) im App-Ordner „Apps/Kunden“. Keine Passwörter speichern – die gehören in den Passwort-Manager.</p>'}`;
+ const sc=$('scan');if(sc)sc.onchange=()=>{const f=sc.files;if(f&&f.length)scanFotos(f);sc.value=''};const fs1=$('fsync');if(fs1)fs1.onclick=()=>folderSync(fs1,false);const fp=$('fpick');if(fp)fp.onclick=()=>folderSync(fs1,true);
  const ex=$('exp');if(ex)ex.onclick=()=>exportData(ex);const im=$('imp');if(im)im.onchange=()=>{if(im.files[0])importData(im.files[0])};
  const qi=$('q');qi.oninput=()=>{q=qi.value;const p=qi.selectionStart;renderList();const n=$('q');n.focus();n.setSelectionRange(p,p)};
 }
@@ -367,8 +431,9 @@ function renderKunde(k){
    :`<div class="card"><h3>Wartung<span class="tag ${di.due?'a':''}">${esc(di.txt)}</span></h3><p class="meta" style="margin:0 0 10px">Neues Ticket mit Prüfliste: RA-MICRO, Windows, Datensicherung, Riverbird, Firewall, STARFACE …</p><button class="primary" id="tNew">Neue Wartung starten</button></div>`;
   body+=`<div class="card"><h3>Verlauf</h3>${done.map(t=>`<div class="dev"><div class="ic">✅</div><div class="t"><b>${esc(de(t.done))}</b><div class="meta">${t.checks.filter(c=>c.ok).length}/${t.checks.length} Punkte${t.notiz?' · '+esc(t.notiz):''}</div></div></div>`).join('')||'<p class="empty">Noch keine abgeschlossene Wartung.</p>'}</div>`;
  }else{
+  const PCS=pcSet();
   body=`<div class="card"><h3>Fotos & Typenschilder<label class="small primary" style="display:inline-grid;place-items:center;padding:0 14px;border-radius:10px;cursor:pointer">+ Foto<input type="file" id="fIn" accept="image/*" capture="environment" hidden></label></h3><p class="meta" id="fSt" style="margin:0 0 8px">Foto vom Typenschild, Router-Aufkleber oder Netzwerk-Plan – der Text wird automatisch erkannt.</p>
-  <div class="fotos">${(k.fotos||[]).map(f=>`<button class="foto" data-foto="${f.id}" style="padding:0;text-align:left"><img data-src="${f.id}" alt=""><div>${esc(de(f.datum))}${f.text?' · Text erkannt':''}</div></button>`).join('')}</div></div>`;
+  <div class="fotos">${(k.fotos||[]).map(f=>`<button class="foto" data-foto="${f.id}" style="padding:0;text-align:left">${PCS.has(f.id)?'<div style="aspect-ratio:4/3;display:grid;place-items:center;background:var(--mist);font-size:13px">☁ In OneDrive</div>':`<img data-src="${f.id}" alt="">`}<div>${esc(de(f.datum))}${f.text?' · Text erkannt':''}</div></button>`).join('')}</div></div>`;
  }
  $('main').innerHTML=`<div class="bar"><button class="small" id="back">‹ Alle Kunden</button></div><h2 style="font-size:26px">${esc(k.name)}</h2><div class="meta">${esc(k.ort||'')}</div>
   <div class="tabs" role="tablist">${T.map(([t,l])=>`<button role="tab" data-sub="${t}" aria-selected="${t===sub}">${l}</button>`).join('')}</div>${body}`;
@@ -397,12 +462,12 @@ function editKunde(k){
 function editSub(k,kind,id){
  const arr=kind==='kontakt'?(k.kontakte||(k.kontakte=[])):(k.geraete||(k.geraete=[]));const it=arr.find(x=>x.id===id);const o=it||{};
  const html=kind==='kontakt'?`<h3>${it?'Ansprechpartner':'Neuer Ansprechpartner'}</h3>${fld('name','Name',o.name||'',{req:1})}${fld('rolle','Rolle',o.rolle||'',{half:1,ph:'z. B. Büroleitung'})}${fld('tel','Telefon',o.tel||'',{half:1,type:'tel'})}${fld('mail','E-Mail',o.mail||'',{type:'email'})}`
-  :`<h3>${it?'Gerät':'Neues Gerät'}</h3>${fld('typ','Typ',o.typ||'pc',{half:1,sel:DTYPES.map(x=>[x[0],x[1]+' '+x[2]])})}${fld('name','Name',o.name||'',{half:1,ph:'z. B. SRV01'})}${fld('ip','IP-Adresse',o.ip||'',{half:1,ph:'192.168.1.10'})}${fld('os','System / Modell',o.os||'',{half:1,ph:'z. B. Windows Server 2022'})}${fld('sn','Seriennummer',o.sn||'',{half:1})}${fld('standort','Standort',o.standort||'',{half:1})}${fld('info','Info',o.info||'',{ta:2})}`;
+  :`<h3>${it?'Gerät':'Neues Gerät'}</h3>${fld('typ','Typ',o.typ||'pc',{half:1,sel:DTYPES.map(x=>[x[0],x[1]+' '+x[2]])})}${fld('name','Name',o.name||'',{half:1,ph:'z. B. SRV01'})}${fld('ip','IP-Adresse',o.ip||'',{half:1,ph:'192.168.1.10'})}${fld('os','System / Modell',o.os||'',{half:1,ph:'z. B. Windows Server 2022'})}${fld('hersteller','Hersteller',o.hersteller||'',{half:1})}${fld('modell','Modell',o.modell||'',{half:1})}${fld('mac','MAC-Adresse',o.mac||'',{half:1})}${fld('user','Benutzer',o.user||'',{half:1})}${fld('sn','Seriennummer',o.sn||'',{half:1})}${fld('standort','Standort',o.standort||'',{half:1})}${fld('info','Info',o.info||'',{ta:2})}`;
  dlg(html+(it?`<button type="button" class="danger" id="dDel">Löschen</button>`:''),f=>{if(!f.name?.trim()&&kind==='kontakt')return false;const x=it||{id:uid()};Object.assign(x,f);if(!it)arr.push(x);k.u=Date.now();touch();render()});
  const dd=$('dDel');if(dd)dd.onclick=()=>{if(dd.dataset.s){arr.splice(arr.indexOf(it),1);k.u=Date.now();touch();$('dlg').close();render()}else{dd.dataset.s=1;dd.textContent='Wirklich löschen?'}};
 }
 function doku(k){
- const L=[`IT-DOKUMENTATION – ${k.name}`,`Stand: ${de(today())}`,'',`Adresse: ${[k.strasse,k.ort].filter(Boolean).join(', ')}`,`Telefon: ${k.tel||'–'} · E-Mail: ${k.mail||'–'}`,'','ANSPRECHPARTNER',...(k.kontakte||[]).map(c=>`- ${c.name}${c.rolle?' ('+c.rolle+')':''} ${c.tel||''} ${c.mail||''}`),'','SOFTWARE & DIENSTE',...Object.entries({'RA-MICRO':k.sw?.ramicro,'Office/M365':k.sw?.office,'Datensicherung':k.sw?.backup,'Fernwartung':k.sw?.fernwartung,'Telefonie':k.sw?.telefonie,'Firewall':k.sw?.firewall,'Virenschutz':k.sw?.av}).map(([a,b])=>`- ${a}: ${b||'–'}`),'','GERÄTE',...(k.geraete||[]).map(d=>`- ${dt(d.typ)[2]}: ${d.name||''} ${d.ip?'['+d.ip+']':''} ${d.os||''} ${d.sn?'S/N '+d.sn:''} ${d.standort||''}`.replace(/\s+/g,' ')),'',`Letzte Wartung: ${de(lastDone(k))||'–'}`,k.notiz?'\nNOTIZEN\n'+k.notiz:''];
+ const L=[`IT-DOKUMENTATION – ${k.name}`,`Stand: ${de(today())}`,'',`Adresse: ${[k.strasse,k.ort].filter(Boolean).join(', ')}`,`Telefon: ${k.tel||'–'} · E-Mail: ${k.mail||'–'}`,'','ANSPRECHPARTNER',...(k.kontakte||[]).map(c=>`- ${c.name}${c.rolle?' ('+c.rolle+')':''} ${c.tel||''} ${c.mail||''}`),'','SOFTWARE & DIENSTE',...Object.entries({'RA-MICRO':k.sw?.ramicro,'Office/M365':k.sw?.office,'Datensicherung':k.sw?.backup,'Fernwartung':k.sw?.fernwartung,'Telefonie':k.sw?.telefonie,'Firewall':k.sw?.firewall,'Virenschutz':k.sw?.av}).map(([a,b])=>`- ${a}: ${b||'–'}`),'','GERÄTE',...(k.geraete||[]).map(d=>`- ${dt(d.typ)[2]}: ${d.name||''} ${[d.hersteller,d.modell].filter(Boolean).join(' ')} ${d.ip?'['+d.ip+']':''} ${d.os||''} ${d.ver?'Version '+d.ver:''} ${d.mac?'MAC '+d.mac:''} ${d.sn?'S/N '+d.sn:''} ${d.user?'Benutzer '+d.user:''} ${d.standort||''}${d.geaendert?' (geändert '+de(d.geaendert)+')':''}`.replace(/\s+/g,' ')),'',`Letzte Wartung: ${de(lastDone(k))||'–'}`,k.notiz?'\nNOTIZEN\n'+k.notiz:'',...((k.log||[]).length?['','ÄNDERUNGEN',...k.log.slice(0,30).map(l=>`- ${de(l.d)}: ${l.t}`)]:[])];
  return L.join('\n');
 }
 function mailText(k,t){
@@ -428,10 +493,10 @@ $('main').addEventListener('click',async e=>{
   dlg(`<h3>Kunden-Mail</h3>${fld('an','An',k.kontakte?.[0]?.mail||k.mail||'')}${fld('s','Betreff',mt.s)}${fld('b','Text',mt.b,{ta:12})}<a class="primary" id="mOpen" style="display:block;text-align:center;padding:12px;border-radius:10px;text-decoration:none" href="#">In Mail-App öffnen</a>`,f=>{navigator.clipboard?.writeText(f.b).catch(()=>{})});
   const a=$('mOpen');a.onclick=ev=>{const f=new FormData(a.closest('form'));a.href=`mailto:${encodeURIComponent(f.get('an'))}?subject=${encodeURIComponent(f.get('s'))}&body=${encodeURIComponent(f.get('b'))}`};
   $('dlg').querySelector('.btns .primary').textContent='Text kopieren';}
- else if(b.dataset.foto){const f=k.fotos.find(x=>x.id===b.dataset.foto);const ips=findIPs(f.text||''),sn=findSN(f.text||'');
-  dlg(`<h3>Foto vom ${esc(de(f.datum))}</h3><img src="${await fotoUrl(f.id)}" alt="" style="width:100%;border-radius:12px">${f.text?`<div><b>Erkannter Text</b><pre class="ocr">${esc(f.text)}</pre>${ips.length||sn?`<p class="meta">Gefunden: ${ips.map(esc).join(', ')}${sn?' · S/N '+esc(sn):''}</p><button type="button" id="toDev">Als Gerät übernehmen</button>`:''}</div>`:'<p class="meta">Kein Text erkannt.</p>'}<button type="button" class="danger" id="fDel">Foto löschen</button>`,()=>{});
+ else if(b.dataset.foto){const f=k.fotos.find(x=>x.id===b.dataset.foto);const pd=parseDev(f.text||''),ips=pd.ips,sn=pd.sn;const pz=[pd.hersteller,pd.modell,pd.name,pd.os,pd.ip,pd.mac&&'MAC '+pd.mac,sn&&'S/N '+sn,pd.user&&'Benutzer '+pd.user].filter(Boolean);
+  dlg(`<h3>Foto vom ${esc(de(f.datum))}</h3><img src="${await fotoUrl(f.id)}" alt="" style="width:100%;border-radius:12px">${pcSet().has(f.id)?`<p class="meta">Original liegt in OneDrive: ${esc(k.ordner||k.name)}/KundenApp/Fotos</p>`:''}${f.text?`<div><b>Erkannter Text</b><pre class="ocr">${esc(f.text)}</pre>${pz.length?`<p class="meta">Erkannt: ${pz.map(esc).join(' · ')}</p><button type="button" id="toDev">In Doku übernehmen</button>`:''}</div>`:'<p class="meta">Kein Text erkannt.</p>'}<button type="button" class="danger" id="fDel">Foto löschen</button>`,()=>{});
   $('dlg').querySelector('.btns .primary').hidden=true;
-  const td=$('toDev');if(td)td.onclick=()=>{$('dlg').close();(k.geraete||(k.geraete=[])).push({id:uid(),typ:'sonst',name:'',ip:ips[0]||'',sn,info:'aus Foto '+de(f.datum)});k.u=Date.now();touch();sub='geraete';render();editSub(k,'geraet',k.geraete[k.geraete.length-1].id)};
+  const td=$('toDev');if(td)td.onclick=()=>{$('dlg').close();let r=applyDev(k,pd,'Foto '+de(f.datum));if(!r){const d={id:uid(),typ:pd.typ||'sonst',name:pd.name||'',ip:pd.ip||'',os:pd.os||'',sn,mac:pd.mac||'',hersteller:pd.hersteller||'',modell:pd.modell||'',info:'aus Foto '+de(f.datum)};(k.geraete||(k.geraete=[])).push(d);logK(k,'Gerät aus Foto angelegt');k.u=Date.now();r={d}}touch();sub='geraete';render();editSub(k,'geraet',r.d.id)};
   const fd=$('fDel');fd.onclick=()=>{if(fd.dataset.s){k.fotos=k.fotos.filter(x=>x!==f);delFoto(f.id);k.u=Date.now();touch();$('dlg').close();render()}else{fd.dataset.s=1;fd.textContent='Wirklich löschen?'}};}
 });
 $('main').addEventListener('change',async e=>{
@@ -441,7 +506,7 @@ $('main').addEventListener('change',async e=>{
   const st=$('fSt'),file=e.target.files[0];st.textContent='Foto wird gespeichert …';
   try{const blob=await shrink(file);const f={id:uid(),datum:today(),text:''};await putFoto(f.id,blob);(k.fotos||(k.fotos=[])).unshift(f);k.u=Date.now();touch();render();
    const s2=()=>$('fSt');s2()&&(s2().textContent='Text wird erkannt … 0 %');
-   try{f.text=await ocr(blob,p=>s2()&&(s2().textContent=`Text wird erkannt … ${p} %`));k.u=Date.now();touch();render();s2()&&(s2().textContent='Fertig – Foto antippen, um den Text zu sehen.')}catch(x){s2()&&(s2().textContent='Foto gespeichert (Texterkennung nicht möglich).')}
+   try{f.text=await ocr(blob,p=>s2()&&(s2().textContent=`Text wird erkannt … ${p} %`));const r=applyDev(k,parseDev(f.text),'Foto '+de(f.datum));if(r)f.dev=r.d.id;k.u=Date.now();touch();render();s2()&&(s2().textContent=r?r.msg+' ✓ – Doku ist aktualisiert.':'Fertig – kein Gerät erkannt. Foto antippen, um den Text zu sehen.')}catch(x){s2()&&(s2().textContent='Foto gespeichert (Texterkennung nicht möglich).')}
   }catch(x){st.textContent='Foto konnte nicht gespeichert werden.'}
  }
 });
