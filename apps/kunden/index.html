@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kunden</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Kunden">
+<meta name="theme-color" content="#12141a">
+<meta name="referrer" content="no-referrer">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f5f8,#0b0c10);--ink:light-dark(#111318,#eceef3);--mute:light-dark(#5d6270,#9aa0ad);--line:light-dark(#e3e5ea,#23262e);--mist:light-dark(#e6f6f4,#10231f);--g:#0e9f8f;--gd:light-dark(#0b7f74,#4fd1c0);--card:light-dark(#fff,#14161c);--hd:#12141a;--red:light-dark(#c62828,#ff7a7a);--amb:light-dark(#b86e00,#f0b04a)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,sans-serif;overflow-x:clip;padding-bottom:env(safe-area-inset-bottom)}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;line-height:1.15;margin:0}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:0 14px}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+input,select,textarea{width:100%;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:8px 12px}
+.primary{background:var(--g);color:#fff;border-color:var(--g);font-weight:600}
+.danger{color:var(--red)}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#lock{position:fixed;inset:0;z-index:20;background:var(--hd);color:#fff;display:grid;place-items:center;padding:24px}
+#lock[hidden]{display:none}
+#lock .box{width:min(100%,320px);text-align:center;display:grid;gap:12px}
+#lock img{width:84px;height:84px;border-radius:20px;margin:0 auto}
+#lock input{text-align:center;font-size:24px;letter-spacing:8px;background:#fff;color:#111;border:0}
+#lock p{margin:0;font-size:14px;min-height:1.4em;color:#c9ced8}
+</style>
+<div id="lock"><form class="box" id="lockF"><img src="icon-192.png" alt=""><h2 id="lockT">PIN eingeben</h2><input id="pin" type="password" inputmode="numeric" autocomplete="off" maxlength="8" aria-label="PIN"><button type="submit" class="primary" id="lockB">Entsperren</button><p id="lockMsg"></p></form></div>
+
+<style>
+.top{background:var(--hd);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 0 14px;position:sticky;top:0;z-index:5}
+.top .wrap{display:flex;align-items:center;gap:12px}
+.top img{width:40px;height:40px;border-radius:11px}
+.top h1{font-size:22px;flex:1}
+.top small{display:block;font:500 12px Inter;color:#9aa0ad}
+.top button{background:transparent;color:#fff;border-color:#2c303a;min-height:38px;font-size:14px}
+</style>
+<header class="top"><div class="wrap"><img src="icon-192.png" alt=""><h1 id="hT">Kunden<small id="sync">Lade …</small></h1><button id="bLock" aria-label="Sperren">🔒</button><button id="bAcc">Konto</button></div></header>
+
+<style>
+main{padding:16px 0 80px}
+.bar{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:12px}
+.bar h2{font-size:24px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:14px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.stat b{display:block;font:700 26px/1.1 "Space Grotesk"}
+.stat span{font-size:13px;color:var(--mute)}
+.stat.due b{color:var(--amb)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 12px}
+.chip{min-height:36px;border-radius:18px;padding:0 14px;font-size:14px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.list{display:grid;gap:8px}
+.row{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;gap:12px;align-items:center;text-align:left;width:100%;min-height:64px}
+.row .av{flex:none;width:42px;height:42px;border-radius:12px;background:var(--mist);color:var(--gd);display:grid;place-items:center;font:700 16px "Space Grotesk"}
+.row .t{flex:1}
+.row b{display:block}
+.meta{font-size:14px;color:var(--mute)}
+.tag{display:inline-block;font-size:12px;font-weight:600;border-radius:10px;padding:2px 8px;background:var(--mist);color:var(--gd);white-space:nowrap}
+.tag.a{background:color-mix(in srgb,var(--amb) 18%,transparent);color:var(--amb)}
+.tag.r{background:color-mix(in srgb,var(--red) 15%,transparent);color:var(--red)}
+.tabs{display:flex;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px;margin:12px 0}
+.tabs button{flex:1;border:0;min-height:40px;border-radius:10px;background:transparent;font-weight:600;font-size:14px;color:var(--mute);padding:0 6px}
+.tabs button[aria-selected=true]{background:var(--g);color:#fff}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:12px}
+.card h3{font-size:17px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.kv{display:grid;grid-template-columns:8em minmax(0,1fr);gap:4px 12px;font-size:15px}
+.kv dt{color:var(--mute)}.kv dd{margin:0;overflow-wrap:anywhere}
+.dev{display:flex;gap:10px;align-items:flex-start;border-top:1px solid var(--line);padding:10px 0}
+.dev:first-of-type{border-top:0}
+.dev .ic{flex:none;width:36px;height:36px;border-radius:10px;background:var(--mist);display:grid;place-items:center}
+.dev .t{flex:1}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px}
+.chk{display:flex;gap:10px;align-items:center;border-top:1px solid var(--line);min-height:46px;cursor:pointer}
+.chk input{width:22px;height:22px;min-height:0;accent-color:var(--g);flex:none}
+.small{font-size:14px;min-height:38px}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.fotos{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
+.foto{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.foto img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:var(--mist)}
+.foto div{padding:6px 8px;font-size:13px}
+.empty{color:var(--mute);padding:8px 0}
+.note{font-size:13px;color:var(--mute);margin-top:14px}
+.fab{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));width:56px;height:56px;border-radius:18px;font-size:28px;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+dialog{border:0;border-radius:18px;padding:0;width:min(560px,94vw);max-height:90vh;background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+dialog form{padding:18px;display:grid;gap:10px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+dialog form>*{grid-column:1/-1}
+dialog .half{grid-column:auto}
+dialog label{font-size:14px;color:var(--mute);display:grid;gap:4px}
+dialog .btns{display:flex;gap:8px;justify-content:flex-end}
+@media(max-width:520px){dialog .half{grid-column:1/-1}}
+pre.ocr{white-space:pre-wrap;font-size:13px;background:var(--mist);border-radius:10px;padding:10px;max-height:220px;overflow:auto;margin:6px 0}
+</style>
+<main class="wrap" id="main"></main>
+<button class="fab primary" id="fab" aria-label="Neuer Kunde">+</button>
+<dialog id="dlg"></dialog>
+
+<script>
+{
+/* ================= Einstellungen ================= */
+// Client-ID der App-Registrierung in Microsoft Entra ID (K2L-Tenant). Leer = Demo-Modus (Daten nur in diesem Browser).
+const CFG={clientId:'',tenant:'organizations'};
+const SCOPES='openid offline_access User.Read Files.ReadWrite.AppFolder';
+const GRAPH='https://graph.microsoft.com/v1.0';
+
+/* ================= Helfer ================= */
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const pad=n=>String(n).padStart(2,'0');
+const today=()=>{const d=new Date();return`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`};
+const de=d=>d?d.slice(0,10).split('-').reverse().join('.'):'';
+const LS={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
+const b64u=a=>btoa(String.fromCharCode(...new Uint8Array(a))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const DEMO=!/^[0-9a-f-]{36}$/i.test(CFG.clientId);
+const CHECKS=['RA-MICRO-Update','Windows-Updates (Clients & Server)','Datensicherung geprüft (letzte erfolgreiche Sicherung)','Riverbird-Fernzugang geprüft','Firewall (Securepoint) Updates & Status','STARFACE / Telefonie geprüft','Virenschutz aktuell','Speicherplatz Server/NAS geprüft','Kunden-Mail zur Datensicherung verschickt'];
+const DTYPES=[['pc','🖥️','PC'],['notebook','💻','Notebook'],['server','🗄️','Server'],['nas','💾','NAS'],['firewall','🛡️','Firewall'],['switch','🔌','Switch'],['drucker','🖨️','Drucker'],['telefon','☎️','Telefonanlage'],['sonst','📦','Sonstiges']];
+const dt=t=>DTYPES.find(x=>x[0]===t)||DTYPES[8];
+
+/* ================= Microsoft-Anmeldung (PKCE) ================= */
+const Auth={
+ tok:null,
+ load(){try{this.tok=JSON.parse(LS.get('k_tok')||'null')}catch(e){this.tok=null}},
+ saveTok(j){this.tok={a:j.access_token,r:j.refresh_token||this.tok?.r,e:Date.now()+(j.expires_in-60)*1000};LS.set('k_tok',JSON.stringify(this.tok))},
+ redirect(){return location.origin+location.pathname},
+ async login(){
+  const v=b64u(crypto.getRandomValues(new Uint8Array(32)));const ch=b64u(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)));const st=uid();
+  sessionStorage.setItem('k_v',v);sessionStorage.setItem('k_st',st);
+  const p=new URLSearchParams({client_id:CFG.clientId,response_type:'code',redirect_uri:this.redirect(),scope:SCOPES,code_challenge:ch,code_challenge_method:'S256',state:st,response_mode:'query',prompt:'select_account'});
+  location.href=`https://login.microsoftonline.com/${CFG.tenant}/oauth2/v2.0/authorize?`+p;
+ },
+ async token(body){
+  const r=await fetch(`https://login.microsoftonline.com/${CFG.tenant}/oauth2/v2.0/token`,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({client_id:CFG.clientId,scope:SCOPES,...body})});
+  const j=await r.json();if(!r.ok)throw new Error(j.error_description||'Anmeldung fehlgeschlagen');this.saveTok(j);
+ },
+ async handleRedirect(){
+  const q=new URLSearchParams(location.search);if(!q.get('code')&&!q.get('error'))return;
+  history.replaceState(null,'',location.pathname+location.hash);
+  if(q.get('error'))throw new Error(q.get('error_description')||q.get('error'));
+  if(q.get('state')!==sessionStorage.getItem('k_st'))throw new Error('Anmeldung ungültig (State)');
+  await this.token({grant_type:'authorization_code',code:q.get('code'),redirect_uri:this.redirect(),code_verifier:sessionStorage.getItem('k_v')});
+ },
+ async access(){
+  if(this.tok&&Date.now()<this.tok.e)return this.tok.a;
+  if(this.tok?.r){try{await this.token({grant_type:'refresh_token',refresh_token:this.tok.r});return this.tok.a}catch(e){}}
+  return null;
+ },
+ logout(){LS.del('k_tok');this.tok=null;location.href=`https://login.microsoftonline.com/${CFG.tenant}/oauth2/v2.0/logout?post_logout_redirect_uri=`+encodeURIComponent(this.redirect())}
+};
+async function g(path,opt={}){
+ const t=await Auth.access();if(!t){const e=new Error('auth');e.auth=1;throw e}
+ const r=await fetch(path.startsWith('http')?path:GRAPH+path,{...opt,headers:{...(opt.headers||{}),Authorization:'Bearer '+t}});
+ if(r.status===401){Auth.tok.e=0;const e=new Error('auth');e.auth=1;throw e}
+ return r;
+}
+
+/* ================= Speicher (OneDrive App-Ordner) ================= */
+let D={v:1,kunden:[],deleted:{}},etag=null,dirty=false,saving=false,again=false;
+const FILE='/me/drive/special/approot:/kunden.json';
+function merge(a,b){
+ const out={v:1,kunden:[],deleted:{...(a.deleted||{})}};
+ for(const[k,t]of Object.entries(b.deleted||{}))out.deleted[k]=Math.max(out.deleted[k]||0,t);
+ const m=new Map();for(const x of[...(a.kunden||[]),...(b.kunden||[])]){const c=m.get(x.id);if(!c||(x.u||0)>(c.u||0))m.set(x.id,x)}
+ out.kunden=[...m.values()].filter(x=>!(out.deleted[x.id]>=(x.u||0)));return out;
+}
+function setSync(t){$('sync').textContent=t}
+async function load(){
+ const local=JSON.parse(LS.get('k_data')||'null');if(local)D=local;
+ if(DEMO){setSync('Demo – nur auf diesem Gerät');return}
+ try{
+  const r=await g(FILE+':/content');
+  if(r.status===404){etag=null}else if(r.ok){const meta=await g(FILE);etag=(await meta.json()).eTag;D=merge(D,await r.json())}
+  else throw new Error('OneDrive '+r.status);
+  LS.set('k_data',JSON.stringify(D));setSync('OneDrive ✓');if(dirty)save();
+ }catch(e){if(e.auth){showLogin();return}setSync('Offline – lokal gespeichert')}
+}
+function touch(){dirty=true;LS.set('k_data',JSON.stringify(D));save()}
+let tS;function save(){clearTimeout(tS);tS=setTimeout(doSave,800)}
+async function doSave(){
+ if(DEMO){dirty=false;return}
+ if(saving){again=true;return}saving=true;setSync('Speichere …');
+ try{
+  let r=await g(FILE+':/content',{method:'PUT',headers:{'Content-Type':'application/json',...(etag?{'If-Match':etag}:{})},body:JSON.stringify(D)});
+  if(r.status===412){const cur=await (await g(FILE+':/content')).json();D=merge(D,cur);etag=(await (await g(FILE)).json()).eTag;r=await g(FILE+':/content',{method:'PUT',headers:{'Content-Type':'application/json','If-Match':etag},body:JSON.stringify(D)});render()}
+  if(!r.ok)throw new Error('OneDrive '+r.status);
+  etag=(await r.json()).eTag;dirty=false;LS.set('k_data',JSON.stringify(D));setSync('OneDrive ✓ '+new Date().toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'}));
+ }catch(e){setSync(e.auth?'Bitte neu anmelden':'Nicht gespeichert – später erneut');if(e.auth)showLogin()}
+ saving=false;if(again){again=false;doSave()}
+}
+/* Fotos */
+const fotoCache={};
+async function shrink(file){
+ if(!/^image\//.test(file.type))return file;
+ const img=await createImageBitmap(file);const s=Math.min(1,1600/Math.max(img.width,img.height));
+ const c=document.createElement('canvas');c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+ return await new Promise(r=>c.toBlob(r,'image/jpeg',.82));
+}
+async function putFoto(id,blob){
+ if(DEMO){fotoCache[id]=URL.createObjectURL(blob);return}
+ const r=await g(`/me/drive/special/approot:/fotos/${id}.jpg:/content`,{method:'PUT',headers:{'Content-Type':'image/jpeg'},body:blob});
+ if(!r.ok)throw new Error('Upload '+r.status);fotoCache[id]=URL.createObjectURL(blob);
+}
+async function fotoUrl(id){
+ if(fotoCache[id])return fotoCache[id];if(DEMO)return'';
+ try{const r=await g(`/me/drive/special/approot:/fotos/${id}.jpg:/content`);if(!r.ok)return'';fotoCache[id]=URL.createObjectURL(await r.blob());return fotoCache[id]}catch(e){return''}
+}
+async function delFoto(id){if(!DEMO)try{await g(`/me/drive/special/approot:/fotos/${id}.jpg`,{method:'DELETE'})}catch(e){}}
+/* Texterkennung */
+let tess=null;
+async function ocr(blob,onp){
+ if(!tess)tess=new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';s.onload=ok;s.onerror=no;document.head.appendChild(s)});
+ await tess;const r=await Tesseract.recognize(blob,'deu+eng',{logger:m=>m.status==='recognizing text'&&onp&&onp(Math.round(m.progress*100))});
+ return r.data.text.trim();
+}
+const findIPs=t=>[...new Set((t.match(/\b(?:\d{1,3}\.){3}\d{1,3}\b/g)||[]).filter(ip=>ip.split('.').every(n=>+n<256)))];
+const findSN=t=>{const m=t.match(/(?:S\/?N|Serial(?:\s?No\.?)?|Seriennummer)[:\s#]*([A-Z0-9-]{5,})/i);return m?m[1]:''};
+
+/* ================= Logik ================= */
+const K=id=>D.kunden.find(k=>k.id===id);
+function lastDone(k){return(k.tickets||[]).filter(t=>t.done).map(t=>t.done).sort().pop()||''}
+function dueInfo(k){
+ const iv=+k.intervall||1,l=lastDone(k);if(!l)return{due:true,txt:'noch keine Wartung'};
+ const d=new Date(l+'T12:00');d.setMonth(d.getMonth()+iv);const days=Math.round((d-new Date(today()+'T12:00'))/864e5);
+ return days<=0?{due:true,txt:days<0?`${-days} Tage überfällig`:'heute fällig'}:{due:days<=7,txt:`fällig in ${days} Tagen`};
+}
+const openTicket=k=>(k.tickets||[]).find(t=>!t.done);
+const ini=n=>String(n||'?').replace(/^(RA|Rechtsanwält\w*|Kanzlei)\s+/i,'').split(/\s+/).filter(w=>/^[\p{L}\d]/u.test(w)).slice(0,2).map(w=>w[0]).join('').toUpperCase()||'?';
+
+/* ================= Ansicht ================= */
+let route='#/',q='',fil='alle',sub='info';
+function render(){
+ route=location.hash||'#/';const m=route.match(/^#\/k\/([\w]+)/);
+ $('fab').hidden=!!m&&false;
+ $('fab').setAttribute('aria-label',m?'Hinzufügen':'Neuer Kunde');
+ if(m&&K(m[1]))renderKunde(K(m[1]));else renderList();
+}
+function renderList(){
+ const ks=[...D.kunden].sort((a,b)=>a.name.localeCompare(b.name,'de'));
+ const due=ks.filter(k=>dueInfo(k).due).length,devs=ks.reduce((a,k)=>a+(k.geraete||[]).length,0);
+ const ql=q.toLowerCase();
+ const list=ks.filter(k=>(fil==='alle'||(fil==='due'&&dueInfo(k).due)||(fil==='offen'&&openTicket(k)))&&(!ql||JSON.stringify([k.name,k.ort,k.kontakte,k.geraete]).toLowerCase().includes(ql)));
+ $('hT').firstChild.nodeValue='Kunden';
+ $('main').innerHTML=`<div class="stats"><div class="stat"><b>${ks.length}</b><span>Kunden</span></div><div class="stat due"><b>${due}</b><span>Wartung fällig</span></div><div class="stat"><b>${devs}</b><span>Geräte</span></div></div>
+ <input id="q" type="search" placeholder="Suchen: Kanzlei, Ort, IP, Gerät …" value="${esc(q)}" aria-label="Suchen">
+ <div class="chips">${[['alle','Alle'],['due','Wartung fällig'],['offen','Offene Tickets']].map(([k,l])=>`<button class="chip" data-f="${k}" aria-pressed="${k===fil}">${l}</button>`).join('')}</div>
+ <div class="list">${list.map(k=>{const di=dueInfo(k),ot=openTicket(k);return`<button class="row" data-k="${k.id}"><span class="av">${esc(ini(k.name))}</span><span class="t"><b>${esc(k.name)}</b><span class="meta">${esc(k.ort||'')}${k.ort?' · ':''}${(k.geraete||[]).length} Geräte</span></span>${ot?'<span class="tag">Ticket offen</span>':`<span class="tag ${di.due?'a':''}">${esc(di.txt)}</span>`}</button>`}).join('')||`<p class="empty">${ks.length?'Nichts gefunden.':'Noch keine Kunden. Tippe auf <b>+</b>, um den ersten Kunden anzulegen.'}</p>`}</div>
+ ${DEMO?'<p class="note">Demo-Modus: Daten liegen nur auf diesem Gerät. Nach der Einrichtung (Client-ID eintragen) speichert die App in deinem K2L-OneDrive.</p>':'<p class="note">Daten liegen in deinem OneDrive (K2L) im App-Ordner „Apps/Kunden“. Keine Passwörter speichern – die gehören in den Passwort-Manager.</p>'}`;
+ const qi=$('q');qi.oninput=()=>{q=qi.value;const p=qi.selectionStart;renderList();const n=$('q');n.focus();n.setSelectionRange(p,p)};
+}
+function renderKunde(k){
+ $('hT').firstChild.nodeValue=k.name;
+ const di=dueInfo(k);
+ const T=[['info','Übersicht'],['geraete','Geräte'],['wartung','Wartung'],['fotos','Fotos']];
+ let body='';
+ if(sub==='info'){
+  body=`<div class="card"><h3>Kontakt<button class="small" data-ed="kunde">Bearbeiten</button></h3><dl class="kv">
+   <dt>Adresse</dt><dd>${esc([k.strasse,k.ort].filter(Boolean).join(', '))||'–'}</dd>
+   <dt>Telefon</dt><dd>${k.tel?`<a href="tel:${esc(k.tel)}">${esc(k.tel)}</a>`:'–'}</dd>
+   <dt>E-Mail</dt><dd>${k.mail?`<a href="mailto:${esc(k.mail)}">${esc(k.mail)}</a>`:'–'}</dd>
+   <dt>Wartung</dt><dd>alle ${esc(k.intervall||1)} Monat(e) · <span class="tag ${di.due?'a':''}">${esc(di.txt)}</span></dd></dl></div>
+  <div class="card"><h3>Ansprechpartner<button class="small" data-ed="kontakt">+ Neu</button></h3>${(k.kontakte||[]).map(c=>`<div class="dev"><div class="ic">👤</div><div class="t"><b>${esc(c.name)}</b> <span class="meta">${esc(c.rolle||'')}</span><div class="meta">${c.tel?`<a href="tel:${esc(c.tel)}">${esc(c.tel)}</a>`:''} ${c.mail?`· <a href="mailto:${esc(c.mail)}">${esc(c.mail)}</a>`:''}</div></div><button class="small" data-ed="kontakt" data-id="${c.id}">✎</button></div>`).join('')||'<p class="empty">Noch keine Ansprechpartner.</p>'}</div>
+  <div class="card"><h3>Software & Dienste</h3><dl class="kv">${[['ramicro','RA-MICRO'],['office','Office/M365'],['backup','Datensicherung'],['fernwartung','Fernwartung'],['telefonie','Telefonie'],['firewall','Firewall'],['av','Virenschutz']].map(([f,l])=>`<dt>${l}</dt><dd>${esc(k.sw?.[f]||'–')}</dd>`).join('')}</dl></div>
+  <div class="card"><h3>Notizen</h3><p style="white-space:pre-wrap;margin:0">${esc(k.notiz||'–')}</p></div>
+  <div class="acts"><button id="doku">Dokumentation kopieren</button><button class="danger" id="delK">Kunde löschen</button></div>`;
+ }else if(sub==='geraete'){
+  const gs=[...(k.geraete||[])].sort((a,b)=>DTYPES.findIndex(x=>x[0]===a.typ)-DTYPES.findIndex(x=>x[0]===b.typ));
+  body=`<div class="card"><h3>Geräte (${gs.length})<button class="small primary" data-ed="geraet">+ Gerät</button></h3>${gs.map(d=>`<div class="dev"><div class="ic">${dt(d.typ)[1]}</div><div class="t"><b>${esc(d.name||dt(d.typ)[2])}</b> <span class="meta">${esc(dt(d.typ)[2])}</span><div class="mono">${esc(d.ip||'')}${d.ip&&d.os?' · ':''}${esc(d.os||'')}</div>${d.sn||d.info?`<div class="meta">${d.sn?'S/N '+esc(d.sn):''}${d.sn&&d.info?' · ':''}${esc(d.info||'')}</div>`:''}</div><button class="small" data-ed="geraet" data-id="${d.id}">✎</button></div>`).join('')||'<p class="empty">Noch keine Geräte. Tipp: Typenschild unter „Fotos“ fotografieren – IP und Seriennummer werden erkannt.</p>'}</div>`;
+ }else if(sub==='wartung'){
+  const ot=openTicket(k),done=(k.tickets||[]).filter(t=>t.done).sort((a,b)=>b.done.localeCompare(a.done));
+  body=ot?`<div class="card"><h3>Wartung vom ${esc(de(ot.start))}<span class="tag">offen</span></h3>
+   ${ot.checks.map((c,i)=>`<label class="chk"><input type="checkbox" data-c="${i}" ${c.ok?'checked':''}><span>${esc(c.t)}</span></label>`).join('')}
+   <label class="meta" style="display:grid;gap:4px;margin-top:10px">Notizen<textarea id="tn" rows="3">${esc(ot.notiz||'')}</textarea></label>
+   <div class="acts"><button class="primary" id="tDone">Wartung abschließen</button><button id="tMail">Kunden-Mail</button><button class="danger" id="tDel">Verwerfen</button></div></div>`
+   :`<div class="card"><h3>Wartung<span class="tag ${di.due?'a':''}">${esc(di.txt)}</span></h3><p class="meta" style="margin:0 0 10px">Neues Ticket mit Prüfliste: RA-MICRO, Windows, Datensicherung, Riverbird, Firewall, STARFACE …</p><button class="primary" id="tNew">Neue Wartung starten</button></div>`;
+  body+=`<div class="card"><h3>Verlauf</h3>${done.map(t=>`<div class="dev"><div class="ic">✅</div><div class="t"><b>${esc(de(t.done))}</b><div class="meta">${t.checks.filter(c=>c.ok).length}/${t.checks.length} Punkte${t.notiz?' · '+esc(t.notiz):''}</div></div></div>`).join('')||'<p class="empty">Noch keine abgeschlossene Wartung.</p>'}</div>`;
+ }else{
+  body=`<div class="card"><h3>Fotos & Typenschilder<label class="small primary" style="display:inline-grid;place-items:center;padding:0 14px;border-radius:10px;cursor:pointer">+ Foto<input type="file" id="fIn" accept="image/*" capture="environment" hidden></label></h3><p class="meta" id="fSt" style="margin:0 0 8px">Foto vom Typenschild, Router-Aufkleber oder Netzwerk-Plan – der Text wird automatisch erkannt.</p>
+  <div class="fotos">${(k.fotos||[]).map(f=>`<button class="foto" data-foto="${f.id}" style="padding:0;text-align:left"><img data-src="${f.id}" alt=""><div>${esc(de(f.datum))}${f.text?' · Text erkannt':''}</div></button>`).join('')}</div></div>`;
+ }
+ $('main').innerHTML=`<div class="bar"><button class="small" id="back">‹ Alle Kunden</button></div><h2 style="font-size:26px">${esc(k.name)}</h2><div class="meta">${esc(k.ort||'')}</div>
+  <div class="tabs" role="tablist">${T.map(([t,l])=>`<button role="tab" data-sub="${t}" aria-selected="${t===sub}">${l}</button>`).join('')}</div>${body}`;
+ document.querySelectorAll('img[data-src]').forEach(async im=>{im.src=await fotoUrl(im.dataset.src)});
+}
+/* ================= Dialoge ================= */
+function dlg(html,onSave){
+ const d=$('dlg');d.innerHTML=`<form method="dialog">${html}<div class="btns"><button value="x" type="button" id="dX">Abbrechen</button><button class="primary" value="ok">Speichern</button></div></form>`;
+ $('dX').onclick=()=>d.close();
+ d.querySelector('form').onsubmit=e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target));if(onSave(f)!==false)d.close()};
+ d.showModal();setTimeout(()=>d.querySelector('input,select,textarea')?.focus(),50);
+}
+const fld=(n,l,v,o={})=>`<label class="${o.half?'half':''}">${l}${o.ta?`<textarea name="${n}" rows="${o.ta}">${esc(v)}</textarea>`:o.sel?`<select name="${n}">${o.sel.map(([k,x])=>`<option value="${k}" ${k===v?'selected':''}>${x}</option>`).join('')}</select>`:`<input name="${n}" value="${esc(v)}" ${o.type?`type="${o.type}"`:''} ${o.req?'required':''} ${o.ph?`placeholder="${o.ph}"`:''}>`}</label>`;
+function editKunde(k){
+ const n=!k;k=k||{sw:{}};
+ dlg(`<h3>${n?'Neuer Kunde':'Kunde bearbeiten'}</h3>${fld('name','Name / Kanzlei',k.name||'',{req:1,ph:'z. B. Kanzlei Müller & Partner'})}${fld('strasse','Straße',k.strasse||'',{half:1})}${fld('ort','PLZ Ort',k.ort||'',{half:1})}${fld('tel','Telefon',k.tel||'',{half:1,type:'tel'})}${fld('mail','E-Mail',k.mail||'',{half:1,type:'email'})}
+ ${fld('intervall','Wartung alle',String(k.intervall||1),{half:1,sel:[['1','1 Monat'],['2','2 Monate'],['3','3 Monate'],['6','6 Monate'],['12','12 Monate']]})}<span class="half"></span>
+ ${fld('ramicro','RA-MICRO (Version, Server)',k.sw?.ramicro||'',{half:1})}${fld('office','Office / Microsoft 365',k.sw?.office||'',{half:1})}${fld('backup','Datensicherung',k.sw?.backup||'',{half:1,ph:'z. B. StorageCraft, Synology ABB'})}${fld('fernwartung','Fernwartung',k.sw?.fernwartung||'',{half:1,ph:'z. B. Riverbird'})}${fld('telefonie','Telefonie',k.sw?.telefonie||'',{half:1,ph:'z. B. STARFACE'})}${fld('firewall','Firewall',k.sw?.firewall||'',{half:1,ph:'z. B. Securepoint UTM'})}${fld('av','Virenschutz',k.sw?.av||'',{half:1})}
+ ${fld('notiz','Notizen',k.notiz||'',{ta:3})}<p class="meta" style="margin:0">Keine Passwörter eintragen.</p>`,f=>{
+  if(!f.name.trim())return false;
+  const o=n?{id:uid(),kontakte:[],geraete:[],tickets:[],fotos:[]}:k;
+  Object.assign(o,{name:f.name.trim(),strasse:f.strasse,ort:f.ort,tel:f.tel,mail:f.mail,intervall:+f.intervall,notiz:f.notiz,sw:{ramicro:f.ramicro,office:f.office,backup:f.backup,fernwartung:f.fernwartung,telefonie:f.telefonie,firewall:f.firewall,av:f.av},u:Date.now()});
+  if(n){D.kunden.push(o);location.hash='#/k/'+o.id;sub='info'}touch();render();
+ });
+}
+function editSub(k,kind,id){
+ const arr=kind==='kontakt'?(k.kontakte||(k.kontakte=[])):(k.geraete||(k.geraete=[]));const it=arr.find(x=>x.id===id);const o=it||{};
+ const html=kind==='kontakt'?`<h3>${it?'Ansprechpartner':'Neuer Ansprechpartner'}</h3>${fld('name','Name',o.name||'',{req:1})}${fld('rolle','Rolle',o.rolle||'',{half:1,ph:'z. B. Büroleitung'})}${fld('tel','Telefon',o.tel||'',{half:1,type:'tel'})}${fld('mail','E-Mail',o.mail||'',{type:'email'})}`
+  :`<h3>${it?'Gerät':'Neues Gerät'}</h3>${fld('typ','Typ',o.typ||'pc',{half:1,sel:DTYPES.map(x=>[x[0],x[1]+' '+x[2]])})}${fld('name','Name',o.name||'',{half:1,ph:'z. B. SRV01'})}${fld('ip','IP-Adresse',o.ip||'',{half:1,ph:'192.168.1.10'})}${fld('os','System / Modell',o.os||'',{half:1,ph:'z. B. Windows Server 2022'})}${fld('sn','Seriennummer',o.sn||'',{half:1})}${fld('standort','Standort',o.standort||'',{half:1})}${fld('info','Info',o.info||'',{ta:2})}`;
+ dlg(html+(it?`<button type="button" class="danger" id="dDel">Löschen</button>`:''),f=>{if(!f.name?.trim()&&kind==='kontakt')return false;const x=it||{id:uid()};Object.assign(x,f);if(!it)arr.push(x);k.u=Date.now();touch();render()});
+ const dd=$('dDel');if(dd)dd.onclick=()=>{if(dd.dataset.s){arr.splice(arr.indexOf(it),1);k.u=Date.now();touch();$('dlg').close();render()}else{dd.dataset.s=1;dd.textContent='Wirklich löschen?'}};
+}
+function doku(k){
+ const L=[`IT-DOKUMENTATION – ${k.name}`,`Stand: ${de(today())}`,'',`Adresse: ${[k.strasse,k.ort].filter(Boolean).join(', ')}`,`Telefon: ${k.tel||'–'} · E-Mail: ${k.mail||'–'}`,'','ANSPRECHPARTNER',...(k.kontakte||[]).map(c=>`- ${c.name}${c.rolle?' ('+c.rolle+')':''} ${c.tel||''} ${c.mail||''}`),'','SOFTWARE & DIENSTE',...Object.entries({'RA-MICRO':k.sw?.ramicro,'Office/M365':k.sw?.office,'Datensicherung':k.sw?.backup,'Fernwartung':k.sw?.fernwartung,'Telefonie':k.sw?.telefonie,'Firewall':k.sw?.firewall,'Virenschutz':k.sw?.av}).map(([a,b])=>`- ${a}: ${b||'–'}`),'','GERÄTE',...(k.geraete||[]).map(d=>`- ${dt(d.typ)[2]}: ${d.name||''} ${d.ip?'['+d.ip+']':''} ${d.os||''} ${d.sn?'S/N '+d.sn:''} ${d.standort||''}`.replace(/\s+/g,' ')),'',`Letzte Wartung: ${de(lastDone(k))||'–'}`,k.notiz?'\nNOTIZEN\n'+k.notiz:''];
+ return L.join('\n');
+}
+function mailText(k,t){
+ const ok=t.checks.filter(c=>c.ok).map(c=>'- '+c.t).join('\n');
+ return{s:`Regelmäßige IT-Wartung ${de(today())} – ${k.name}`,b:`Guten Tag${k.kontakte?.[0]?' '+k.kontakte[0].name:''},\n\nwir haben heute die regelmäßige Wartung Ihrer IT durchgeführt:\n\n${ok||'- (noch keine Punkte abgehakt)'}\n\nBitte denken Sie daran, die externe Datensicherung regelmäßig zu wechseln bzw. zu prüfen.\n${t.notiz?'\nHinweis: '+t.notiz+'\n':''}\nBei Fragen melden Sie sich gern.\n\nViele Grüße\nJaouher Mselmi\nK2L GmbH`};
+}
+/* ================= Ereignisse ================= */
+$('main').addEventListener('click',async e=>{
+ const b=e.target.closest('button');if(!b)return;
+ const m=(location.hash||'').match(/^#\/k\/([\w]+)/);const k=m&&K(m[1]);
+ if(b.dataset.k){sub='info';location.hash='#/k/'+b.dataset.k}
+ else if(b.dataset.f){fil=b.dataset.f;renderList()}
+ else if(b.id==='back')location.hash='#/';
+ else if(b.dataset.sub){sub=b.dataset.sub;render()}
+ else if(b.dataset.ed==='kunde')editKunde(k);
+ else if(b.dataset.ed)editSub(k,b.dataset.ed,b.dataset.id);
+ else if(b.id==='doku'){try{await navigator.clipboard.writeText(doku(k));b.textContent='Kopiert ✓'}catch(x){b.textContent='Kopieren nicht möglich'}}
+ else if(b.id==='delK'){if(b.dataset.s){D.deleted[k.id]=Date.now();D.kunden=D.kunden.filter(x=>x!==k);(k.fotos||[]).forEach(f=>delFoto(f.id));touch();location.hash='#/'}else{b.dataset.s=1;b.textContent='Wirklich löschen? Nochmal tippen'}}
+ else if(b.id==='tNew'){(k.tickets||(k.tickets=[])).push({id:uid(),start:today(),checks:CHECKS.map(t=>({t,ok:false})),notiz:''});k.u=Date.now();touch();render()}
+ else if(b.id==='tDone'){const t=openTicket(k);t.notiz=$('tn').value;t.done=today();k.u=Date.now();touch();render()}
+ else if(b.id==='tDel'){if(b.dataset.s){k.tickets=k.tickets.filter(t=>t!==openTicket(k));k.u=Date.now();touch();render()}else{b.dataset.s=1;b.textContent='Wirklich verwerfen?'}}
+ else if(b.id==='tMail'){const t=openTicket(k);t.notiz=$('tn').value;const mt=mailText(k,t);
+  dlg(`<h3>Kunden-Mail</h3>${fld('an','An',k.kontakte?.[0]?.mail||k.mail||'')}${fld('s','Betreff',mt.s)}${fld('b','Text',mt.b,{ta:12})}<a class="primary" id="mOpen" style="display:block;text-align:center;padding:12px;border-radius:10px;text-decoration:none" href="#">In Mail-App öffnen</a>`,f=>{navigator.clipboard?.writeText(f.b).catch(()=>{})});
+  const a=$('mOpen');a.onclick=ev=>{const f=new FormData(a.closest('form'));a.href=`mailto:${encodeURIComponent(f.get('an'))}?subject=${encodeURIComponent(f.get('s'))}&body=${encodeURIComponent(f.get('b'))}`};
+  $('dlg').querySelector('.btns .primary').textContent='Text kopieren';}
+ else if(b.dataset.foto){const f=k.fotos.find(x=>x.id===b.dataset.foto);const ips=findIPs(f.text||''),sn=findSN(f.text||'');
+  dlg(`<h3>Foto vom ${esc(de(f.datum))}</h3><img src="${await fotoUrl(f.id)}" alt="" style="width:100%;border-radius:12px">${f.text?`<div><b>Erkannter Text</b><pre class="ocr">${esc(f.text)}</pre>${ips.length||sn?`<p class="meta">Gefunden: ${ips.map(esc).join(', ')}${sn?' · S/N '+esc(sn):''}</p><button type="button" id="toDev">Als Gerät übernehmen</button>`:''}</div>`:'<p class="meta">Kein Text erkannt.</p>'}<button type="button" class="danger" id="fDel">Foto löschen</button>`,()=>{});
+  $('dlg').querySelector('.btns .primary').hidden=true;
+  const td=$('toDev');if(td)td.onclick=()=>{$('dlg').close();(k.geraete||(k.geraete=[])).push({id:uid(),typ:'sonst',name:'',ip:ips[0]||'',sn,info:'aus Foto '+de(f.datum)});k.u=Date.now();touch();sub='geraete';render();editSub(k,'geraet',k.geraete[k.geraete.length-1].id)};
+  const fd=$('fDel');fd.onclick=()=>{if(fd.dataset.s){k.fotos=k.fotos.filter(x=>x!==f);delFoto(f.id);k.u=Date.now();touch();$('dlg').close();render()}else{fd.dataset.s=1;fd.textContent='Wirklich löschen?'}};}
+});
+$('main').addEventListener('change',async e=>{
+ const m=(location.hash||'').match(/^#\/k\/([\w]+)/);const k=m&&K(m[1]);if(!k)return;
+ if(e.target.dataset.c!=null){const t=openTicket(k);t.checks[+e.target.dataset.c].ok=e.target.checked;t.notiz=$('tn')?.value||t.notiz;k.u=Date.now();touch()}
+ if(e.target.id==='fIn'&&e.target.files[0]){
+  const st=$('fSt'),file=e.target.files[0];st.textContent='Foto wird gespeichert …';
+  try{const blob=await shrink(file);const f={id:uid(),datum:today(),text:''};await putFoto(f.id,blob);(k.fotos||(k.fotos=[])).unshift(f);k.u=Date.now();touch();render();
+   const s2=()=>$('fSt');s2()&&(s2().textContent='Text wird erkannt … 0 %');
+   try{f.text=await ocr(blob,p=>s2()&&(s2().textContent=`Text wird erkannt … ${p} %`));k.u=Date.now();touch();render();s2()&&(s2().textContent='Fertig – Foto antippen, um den Text zu sehen.')}catch(x){s2()&&(s2().textContent='Foto gespeichert (Texterkennung nicht möglich).')}
+  }catch(x){st.textContent='Foto konnte nicht gespeichert werden.'}
+ }
+});
+$('main').addEventListener('input',e=>{if(e.target.id==='tn'){const m=location.hash.match(/^#\/k\/([\w]+)/);const k=m&&K(m[1]);const t=k&&openTicket(k);if(t){t.notiz=e.target.value;k.u=Date.now();touch()}}});
+$('fab').onclick=()=>{const m=(location.hash||'').match(/^#\/k\/([\w]+)/);const k=m&&K(m[1]);if(!k)return editKunde();if(sub==='kontakte'||sub==='info')editSub(k,'kontakt');else if(sub==='fotos')$('fIn')?.click();else if(sub==='wartung')$('tNew')?.click();else editSub(k,'geraet')};
+addEventListener('hashchange',render);
+$('bAcc').onclick=()=>{if(DEMO){dlg('<h3>Demo-Modus</h3><p>Die App ist noch nicht mit Microsoft 365 verbunden. Nach dem Eintragen der Client-ID speichert sie in deinem K2L-OneDrive.</p>',()=>{});return}
+ dlg(`<h3>Microsoft-Konto</h3><p class="meta">Daten: OneDrive → Apps → Kunden</p><button type="button" id="lo">Abmelden</button>`,()=>{});$('lo').onclick=()=>Auth.logout()};
+function showLogin(){
+ $('main').innerHTML=`<div class="card" style="text-align:center;margin-top:30px"><img src="icon-192.png" alt="" style="width:88px;border-radius:20px"><h2 style="margin:12px 0 6px">Anmelden</h2><p class="meta">Mit deinem K2L-Microsoft-365-Konto. Die Daten liegen in deinem OneDrive.</p><button class="primary" id="msLogin" style="width:100%">Mit Microsoft anmelden</button></div>`;
+ $('msLogin').onclick=()=>Auth.login();setSync('Nicht angemeldet');
+}
+/* ================= PIN ================= */
+const H=async p=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('kd:'+p)))].map(x=>x.toString(16).padStart(2,'0')).join('');
+let mode='',first='';
+function lock(m){mode=m||(LS.get('k_pin')?'open':'set');first='';$('pin').value='';$('lockMsg').textContent=mode==='set'?'Neue App-PIN: 4 bis 8 Ziffern':'';$('lockT').textContent=mode==='open'?'PIN eingeben':'PIN festlegen';$('lockB').textContent=mode==='open'?'Entsperren':'Weiter';$('lock').hidden=false;setTimeout(()=>$('pin').focus(),50)}
+$('lockF').onsubmit=async e=>{e.preventDefault();const v=$('pin').value.trim();$('pin').value='';
+ if(mode==='open'){if(await H(v)===LS.get('k_pin'))$('lock').hidden=true;else $('lockMsg').textContent='Falsche PIN'}
+ else if(!/^\d{4,8}$/.test(v))$('lockMsg').textContent='Bitte 4 bis 8 Ziffern';
+ else if(!first){first=v;$('lockT').textContent='PIN wiederholen';$('lockB').textContent='Speichern';$('lockMsg').textContent=''}
+ else if(first!==v){first='';$('lockT').textContent='PIN festlegen';$('lockMsg').textContent='PINs stimmen nicht überein'}
+ else{LS.set('k_pin',await H(v));$('lock').hidden=true}};
+$('bLock').onclick=()=>lock('open');
+document.addEventListener('visibilitychange',()=>{if(document.hidden)LS.set('k_hid',Date.now());else if(Date.now()-(+LS.get('k_hid')||0)>5*60e3&&LS.get('k_pin'))lock('open')});
+/* ================= Start ================= */
+(async()=>{
+ lock();
+ Auth.load();
+ try{await Auth.handleRedirect()}catch(e){setSync(e.message)}
+ if(!DEMO&&!(await Auth.access())){const loc=JSON.parse(LS.get('k_data')||'null');if(loc)D=loc;showLogin();return}
+ render();await load();render();
+})();
+}
+</script>
+</body>
+</html>
