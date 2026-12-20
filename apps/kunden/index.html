@@ -180,7 +180,7 @@ function merge(a,b){
 function setSync(t){$('sync').textContent=t}
 async function load(){
  const local=JSON.parse(LS.get('k_data')||'null');if(local)D=local;
- if(DEMO){setSync('Demo – nur auf diesem Gerät');return}
+ if(DEMO){setSync('Offline gespeichert');return}
  try{
   const r=await g(FILE+':/content');
   if(r.status===404){etag=null;if(D.kunden.length)dirty=true}else if(r.ok){const meta=await g(FILE);etag=(await meta.json()).eTag;const remote=await r.json();const before=JSON.stringify(remote.kunden||[]);D=merge(D,remote);if(JSON.stringify(D.kunden)!==before)dirty=true}
@@ -201,8 +201,11 @@ async function doSave(){
  }catch(e){setSync(e.auth?'Bitte neu anmelden':'Nicht gespeichert – später erneut');if(e.auth)showLogin()}
  saving=false;if(again){again=false;doSave()}
 }
-/* Fotos */
+/* Fotos – lokal in IndexedDB */
 const fotoCache={};
+const IDB={p:null,db(){return this.p||(this.p=new Promise((ok,no)=>{const r=indexedDB.open('kunden',1);r.onupgradeneeded=()=>r.result.createObjectStore('fotos');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}))},
+ async op(mode,fn){const d=await this.db();return new Promise((ok,no)=>{const t=d.transaction('fotos',mode);const r=fn(t.objectStore('fotos'));t.oncomplete=()=>ok(r&&r.result);t.onerror=()=>no(t.error)})},
+ get(id){return this.op('readonly',s=>s.get(id))},put(id,b){return this.op('readwrite',s=>s.put(b,id))},del(id){return this.op('readwrite',s=>s.delete(id))}};
 async function shrink(file){
  if(!/^image\//.test(file.type))return file;
  const img=await createImageBitmap(file);const s=Math.min(1,1600/Math.max(img.width,img.height));
@@ -210,15 +213,15 @@ async function shrink(file){
  return await new Promise(r=>c.toBlob(r,'image/jpeg',.82));
 }
 async function putFoto(id,blob){
- if(DEMO){fotoCache[id]=URL.createObjectURL(blob);return}
+ if(DEMO){await IDB.put(id,blob);fotoCache[id]=URL.createObjectURL(blob);return}
  const r=await g(`/me/drive/special/approot:/fotos/${id}.jpg:/content`,{method:'PUT',headers:{'Content-Type':'image/jpeg'},body:blob});
  if(!r.ok)throw new Error('Upload '+r.status);fotoCache[id]=URL.createObjectURL(blob);
 }
 async function fotoUrl(id){
- if(fotoCache[id])return fotoCache[id];if(DEMO)return'';
+ if(fotoCache[id])return fotoCache[id];if(DEMO){try{const b=await IDB.get(id);if(!b)return'';fotoCache[id]=URL.createObjectURL(b);return fotoCache[id]}catch(e){return''}}
  try{const r=await g(`/me/drive/special/approot:/fotos/${id}.jpg:/content`);if(!r.ok)return'';fotoCache[id]=URL.createObjectURL(await r.blob());return fotoCache[id]}catch(e){return''}
 }
-async function delFoto(id){if(!DEMO)try{await g(`/me/drive/special/approot:/fotos/${id}.jpg`,{method:'DELETE'})}catch(e){}}
+async function delFoto(id){if(DEMO){try{await IDB.del(id)}catch(e){}return}try{await g(`/me/drive/special/approot:/fotos/${id}.jpg`,{method:'DELETE'})}catch(e){}}
 /* Texterkennung */
 let tess=null;
 async function ocr(blob,onp){
@@ -228,6 +231,32 @@ async function ocr(blob,onp){
 }
 const findIPs=t=>[...new Set((t.match(/\b(?:\d{1,3}\.){3}\d{1,3}\b/g)||[]).filter(ip=>ip.split('.').every(n=>+n<256)))];
 const findSN=t=>{const m=t.match(/(?:S\/?N|Serial(?:\s?No\.?)?|Seriennummer)[:\s#]*([A-Z0-9-]{5,})/i);return m?m[1]:''};
+
+/* ================= Sichern / Laden (OneDrive per Datei) ================= */
+const toDataURL=b=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(b)});
+async function exportData(btn){
+ btn.disabled=true;btn.textContent='Erstelle Datei …';
+ try{
+  const fotos={};for(const k of D.kunden)for(const f of k.fotos||[]){try{const b=await IDB.get(f.id);if(b)fotos[f.id]=await toDataURL(b)}catch(e){}}
+  const d=new Date(),name=`kunden-${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}_${pad(d.getHours())}${pad(d.getMinutes())}.json`;
+  const file=new File([JSON.stringify({app:'Kunden',v:1,exportiert:d.toISOString(),daten:D,fotos})],name,{type:'application/json'});
+  if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:'Kunden-Sicherung'})}catch(e){if(e.name==='AbortError'){btn.textContent='Abgebrochen';return}throw e}}
+  else{const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=name;document.body.appendChild(a);a.click();a.remove()}
+  LS.set('k_lastexp',String(Date.now()));btn.textContent='Gesichert ✓';
+ }catch(e){btn.textContent='Sichern fehlgeschlagen'}
+ finally{btn.disabled=false;setTimeout(renderList,1800)}
+}
+async function importData(file){
+ try{
+  const j=JSON.parse(await file.text());if(!j||j.app!=='Kunden'||!j.daten)throw new Error('Keine Kunden-Sicherung');
+  const vorher=D.kunden.length;D=merge(D,j.daten);
+  let n=0;for(const[id,u]of Object.entries(j.fotos||{})){try{if(!(await IDB.get(id))){await IDB.put(id,await (await fetch(u)).blob());n++}}catch(e){}}
+  LS.set('k_lastimp',String(Date.now()));touch();render();
+  alertBox(`Abgeglichen ✓ – ${D.kunden.length} Kunden (${D.kunden.length-vorher>=0?'+'+(D.kunden.length-vorher):D.kunden.length-vorher} neu), ${n} Fotos übernommen.`);
+ }catch(e){alertBox('Datei konnte nicht geladen werden: '+e.message)}
+}
+function alertBox(t){dlg(`<h3>Abgleich</h3><p>${esc(t)}</p>`,()=>{});$('dlg').querySelector('#dX').hidden=true;$('dlg').querySelector('.btns .primary').textContent='OK'}
+const ago=ts=>{if(!ts)return'noch nie';const d=Math.floor((Date.now()-ts)/864e5);return d<1?'heute':d===1?'gestern':`vor ${d} Tagen`};
 
 /* ================= Logik ================= */
 const K=id=>D.kunden.find(k=>k.id===id);
@@ -258,7 +287,8 @@ function renderList(){
  <input id="q" type="search" placeholder="Suchen: Kanzlei, Ort, IP, Gerät …" value="${esc(q)}" aria-label="Suchen">
  <div class="chips">${[['alle','Alle'],['due','Wartung fällig'],['offen','Offene Tickets']].map(([k,l])=>`<button class="chip" data-f="${k}" aria-pressed="${k===fil}">${l}</button>`).join('')}</div>
  <div class="list">${list.map(k=>{const di=dueInfo(k),ot=openTicket(k);return`<button class="row" data-k="${k.id}"><span class="av">${esc(ini(k.name))}</span><span class="t"><b>${esc(k.name)}</b><span class="meta">${esc(k.ort||'')}${k.ort?' · ':''}${(k.geraete||[]).length} Geräte</span></span>${ot?'<span class="tag">Ticket offen</span>':`<span class="tag ${di.due?'a':''}">${esc(di.txt)}</span>`}</button>`}).join('')||`<p class="empty">${ks.length?'Nichts gefunden.':'Noch keine Kunden. Tippe auf <b>+</b>, um den ersten Kunden anzulegen.'}</p>`}</div>
- ${DEMO?'<p class="note">Demo-Modus: Daten liegen nur auf diesem Gerät. Nach der Einrichtung (Client-ID eintragen) speichert die App in deinem K2L-OneDrive.</p>':'<p class="note">Daten liegen in deinem OneDrive (K2L) im App-Ordner „Apps/Kunden“. Keine Passwörter speichern – die gehören in den Passwort-Manager.</p>'}`;
+ ${DEMO?`<div class="card" style="margin-top:16px"><h3>Abgleich über OneDrive</h3><p class="meta" style="margin:0 0 10px">Alles ist offline auf diesem Gerät gespeichert. Zum Abgleichen: <b>Sichern</b> → Datei in OneDrive ablegen. Auf dem anderen Gerät: <b>Laden</b> → neueste Datei aus OneDrive wählen.</p><div class="acts"><button class="primary" id="exp">Sichern (nach OneDrive)</button><label class="small" style="display:inline-grid;place-items:center;padding:0 14px;border:1px solid var(--line);border-radius:10px;cursor:pointer;min-height:44px">Laden / Abgleichen<input type="file" id="imp" accept="application/json,.json" hidden></label></div><p class="meta" style="margin:10px 0 0">Zuletzt gesichert: ${ago(+LS.get('k_lastexp'))}${(Date.now()-(+LS.get('k_lastexp')||0))>7*864e5&&D.kunden.length?' – <b style="color:var(--amb)">bitte sichern</b>':''} · zuletzt geladen: ${ago(+LS.get('k_lastimp'))}</p></div><p class="note">Keine Passwörter speichern – die gehören in den Passwort-Manager.</p>`:'<p class="note">Daten liegen in deinem OneDrive (K2L) im App-Ordner „Apps/Kunden“. Keine Passwörter speichern – die gehören in den Passwort-Manager.</p>'}`;
+ const ex=$('exp');if(ex)ex.onclick=()=>exportData(ex);const im=$('imp');if(im)im.onchange=()=>{if(im.files[0])importData(im.files[0])};
  const qi=$('q');qi.oninput=()=>{q=qi.value;const p=qi.selectionStart;renderList();const n=$('q');n.focus();n.setSelectionRange(p,p)};
 }
 function renderKunde(k){
@@ -369,7 +399,7 @@ $('main').addEventListener('change',async e=>{
 $('main').addEventListener('input',e=>{if(e.target.id==='tn'){const m=location.hash.match(/^#\/k\/([\w]+)/);const k=m&&K(m[1]);const t=k&&openTicket(k);if(t){t.notiz=e.target.value;k.u=Date.now();touch()}}});
 $('fab').onclick=()=>{const m=(location.hash||'').match(/^#\/k\/([\w]+)/);const k=m&&K(m[1]);if(!k)return editKunde();if(sub==='kontakte'||sub==='info')editSub(k,'kontakt');else if(sub==='fotos')$('fIn')?.click();else if(sub==='wartung')$('tNew')?.click();else editSub(k,'geraet')};
 addEventListener('hashchange',render);
-$('bAcc').onclick=()=>{if(DEMO){dlg('<h3>Demo-Modus</h3><p>Die App ist noch nicht mit Microsoft 365 verbunden. Nach dem Eintragen der Client-ID speichert sie in deinem K2L-OneDrive.</p>',()=>{});return}
+$('bAcc').onclick=()=>{if(DEMO){dlg('<h3>Offline-Modus</h3><p>Die Daten liegen auf diesem Gerät. Abgleich mit „Sichern“ und „Laden“ auf der Startseite über eine Datei in deinem OneDrive.</p>',()=>{});return}
  dlg(`<h3>Microsoft-Konto</h3><p class="meta">Daten: OneDrive → Apps → Kunden</p><button type="button" id="lo">Abmelden</button>`,()=>{});$('lo').onclick=()=>Auth.logout()};
 function showLogin(){
  $('main').innerHTML=`<div class="card" style="text-align:center;margin-top:30px"><img src="icon-192.png" alt="" style="width:88px;border-radius:20px"><h2 style="margin:12px 0 6px">Anmelden</h2><p class="meta">Mit deinem K2L-Microsoft-365-Konto. Die Daten liegen in deinem OneDrive.</p><button class="primary" id="msLogin" style="width:100%">Mit Microsoft anmelden</button></div>`;
