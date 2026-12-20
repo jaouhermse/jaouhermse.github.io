@@ -39,7 +39,7 @@ input,select,textarea{width:100%;min-height:44px;border:1px solid var(--line);bo
 #lock input{text-align:center;font-size:24px;letter-spacing:8px;background:#fff;color:#111;border:0}
 #lock p{margin:0;font-size:14px;min-height:1.4em;color:#c9ced8}
 </style>
-<div id="lock"><form class="box" id="lockF"><img src="icon-192.png" alt=""><h2 id="lockT">PIN eingeben</h2><input id="pin" type="password" inputmode="numeric" autocomplete="off" maxlength="8" aria-label="PIN"><button type="submit" class="primary" id="lockB">Entsperren</button><p id="lockMsg"></p></form></div>
+<div id="lock"><div class="box"><img src="../icon-192.png" alt=""><p>Mein Bereich wird geöffnet …</p></div></div>
 
 <style>
 .top{background:var(--hd);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 0 14px;position:sticky;top:0;z-index:5}
@@ -519,18 +519,13 @@ function showLogin(){
  $('main').innerHTML=`<div class="card" style="text-align:center;margin-top:30px"><img src="icon-192.png" alt="" style="width:88px;border-radius:20px"><h2 style="margin:12px 0 6px">Anmelden</h2><p class="meta">Mit deinem K2L-Microsoft-365-Konto. Die Daten liegen in deinem OneDrive.</p><button class="primary" id="msLogin" style="width:100%">Mit Microsoft anmelden</button></div>`;
  $('msLogin').onclick=()=>Auth.login();setSync('Nicht angemeldet');
 }
-/* ================= PIN ================= */
-const H=async p=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('kd:'+p)))].map(x=>x.toString(16).padStart(2,'0')).join('');
-let mode='',first='';
-function lock(m){mode=m||(LS.get('k_pin')?'open':'set');first='';$('pin').value='';$('lockMsg').textContent=mode==='set'?'Neue App-PIN: 4 bis 8 Ziffern':'';$('lockT').textContent=mode==='open'?'PIN eingeben':'PIN festlegen';$('lockB').textContent=mode==='open'?'Entsperren':'Weiter';$('lock').hidden=false;setTimeout(()=>$('pin').focus(),50)}
-$('lockF').onsubmit=async e=>{e.preventDefault();const v=$('pin').value.trim();$('pin').value='';
- if(mode==='open'){if(await H(v)===LS.get('k_pin'))$('lock').hidden=true;else $('lockMsg').textContent='Falsche PIN'}
- else if(!/^\d{4,8}$/.test(v))$('lockMsg').textContent='Bitte 4 bis 8 Ziffern';
- else if(!first){first=v;$('lockT').textContent='PIN wiederholen';$('lockB').textContent='Speichern';$('lockMsg').textContent=''}
- else if(first!==v){first='';$('lockT').textContent='PIN festlegen';$('lockMsg').textContent='PINs stimmen nicht überein'}
- else{LS.set('k_pin',await H(v));$('lock').hidden=true}};
-$('bLock').onclick=()=>lock('open');
-document.addEventListener('visibilitychange',()=>{if(document.hidden)LS.set('k_hid',Date.now());else if(Date.now()-(+LS.get('k_hid')||0)>5*60e3&&LS.get('k_pin'))lock('open')});
+/* ================= Sperre: gemeinsamer Login von „Mein Bereich“ ================= */
+const mbOk=()=>Date.now()<(+localStorage.getItem('mb_until')||0);
+const mbKeep=()=>{try{localStorage.setItem('mb_until',String(Date.now()+5*60e3))}catch(e){}};
+function lock(){if(mbOk()){$('lock').hidden=true;mbKeep();return}$('lock').hidden=false;location.replace('../?next=kunden')}
+$('bLock').onclick=()=>{$('lock').hidden=false;try{localStorage.removeItem('mb_until')}catch(e){}location.replace('../')};
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if($('lock').hidden)mbKeep()}else if(!mbOk())lock()});
+setInterval(()=>{if(!document.hidden&&$('lock').hidden)mbKeep()},30e3);
 /* ================= Start ================= */
 (async()=>{
  lock();
