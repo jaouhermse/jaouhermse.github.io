@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mein Leben</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Mein Leben">
+<meta name="theme-color" content="#1e5aa8">
+<style>
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#12141a;color:#eceef3;font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;padding:24px;box-sizing:border-box}
+.c{max-width:360px;text-align:center}img{width:112px;height:112px;border-radius:26px}
+h1{margin:14px 0 2px;font-size:28px}p{color:#9aa0ad;margin:0 0 18px}
+a.b{display:block;background:#1e5aa8;color:#fff;text-decoration:none;font-weight:600;padding:14px;border-radius:14px;margin:0 0 18px}
+ol{text-align:left;color:#c7cbd4;font-size:14px;padding-left:20px}
+</style>
+</head>
+<body>
+<div class="c">
+<img src="icon-512.png" alt="">
+<h1>Mein Leben</h1><p>Verträge, Fristen, Geld</p>
+<a class="b" href="https://script.google.com/macros/s/AKfycby_KIF-yY3uqglnjq0boasGVTx9gp3td-_rE7HuWiM99ZHNgxTNlPFXBfcg-DQId5-L/exec?app=leben">Öffnen</a>
+<ol>
+<li><b>iPhone:</b> Safari → Teilen → „Zum Home-Bildschirm“</li>
+<li><b>Android:</b> Chrome → ⋮ → „App installieren“</li>
+<li><b>PC:</b> Edge/Chrome → Adressleiste → Symbol „App installieren“</li>
+</ol>
+</div>
+<script>
+// Als installierte App gestartet → direkt öffnen
+if(matchMedia('(display-mode: standalone)').matches||navigator.standalone||location.search.indexOf('app')>-1)location.replace("https://script.google.com/macros/s/AKfycby_KIF-yY3uqglnjq0boasGVTx9gp3td-_rE7HuWiM99ZHNgxTNlPFXBfcg-DQId5-L/exec?app=leben");
+</script>
+</body>
+</html>
