@@ -255,7 +255,54 @@ async function importData(file){
   alertBox(`Abgeglichen ✓ – ${D.kunden.length} Kunden (${D.kunden.length-vorher>=0?'+'+(D.kunden.length-vorher):D.kunden.length-vorher} neu), ${n} Fotos übernommen.`);
  }catch(e){alertBox('Datei konnte nicht geladen werden: '+e.message)}
 }
-function alertBox(t){dlg(`<h3>Abgleich</h3><p>${esc(t)}</p>`,()=>{});$('dlg').querySelector('#dX').hidden=true;$('dlg').querySelector('.btns .primary').textContent='OK'}
+/* ================= PC: Abgleich mit dem OneDrive-Ordner (Kunden-k2l) ================= */
+const FS='showDirectoryPicker' in window;
+const normN=n=>String(n||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\b(kanzlei|rechtsanwalte?|rechtsanwaltin(nen)?|anwaltskanzlei|ra|und|partner|kollegen|gbr|mbb|partg|gmbh|dr|prof)\b/g,'').replace(/[^a-z0-9]/g,'');
+async function dirHandle(pick){
+ let h=null;try{h=await IDB.op('readonly',s=>s.get('__dir'))}catch(e){}
+ if(!h||pick){h=await window.showDirectoryPicker({id:'kunden-k2l',mode:'readwrite'});await IDB.put('__dir',h)}
+ if((await h.queryPermission({mode:'readwrite'}))!=='granted'&&(await h.requestPermission({mode:'readwrite'}))!=='granted')throw new Error('Kein Zugriff auf den Ordner');
+ return h;
+}
+async function writeFile(dir,name,data){const f=await dir.getFileHandle(name,{create:true});const w=await f.createWritable();await w.write(data);await w.close()}
+async function readJSON(dir,name){try{return JSON.parse(await (await (await dir.getFileHandle(name)).getFile()).text())}catch(e){return null}}
+async function folderSync(btn,pick){
+ const st=t=>{btn.textContent=t};btn.disabled=true;
+ try{
+  const root=await dirHandle(pick);st('Lese Ordner …');
+  let neu=0,zug=0,imp=0;
+  // 1) Sicherungen vom Handy aus _Abgleich übernehmen
+  const ab=await root.getDirectoryHandle('_Abgleich',{create:true});
+  const lastImp=+LS.get('k_lastfolderimp')||0;
+  for await(const [n,h] of ab.entries()){if(h.kind!=='file'||!/^kunden.*\.json$/i.test(n)||n==='kunden-aktuell.json')continue;const f=await h.getFile();if(f.lastModified<=lastImp)continue;
+   try{const j=JSON.parse(await f.text());if(j.app==='Kunden'&&j.daten){D=merge(D,j.daten);for(const[id,u]of Object.entries(j.fotos||{})){if(!(await IDB.get(id)))await IDB.put(id,await (await fetch(u)).blob())}imp++}}catch(e){}}
+  // 2) Kundenordner zuordnen
+  const ordner=[];for await(const [n,h] of root.entries())if(h.kind==='directory'&&!/^[_.~]/.test(n))ordner.push([n,h]);
+  for(const [n,h] of ordner){
+   let k=D.kunden.find(x=>x.ordner===n)||D.kunden.find(x=>!x.ordner&&normN(x.name)&&normN(x.name)===normN(n));
+   const app=await h.getDirectoryHandle('KundenApp',{create:false}).catch(()=>null);
+   const fk=app&&await readJSON(app,'kunde.json');
+   if(fk&&fk.id&&!(D.deleted[fk.id]>=(fk.u||0))){const ex=D.kunden.find(x=>x.id===fk.id);if(!ex){D.kunden.push(fk);k=fk;neu++}else if((fk.u||0)>(ex.u||0)){Object.assign(ex,fk);k=ex}}
+   if(!k){k={id:uid(),name:n,ordner:n,kontakte:[],geraete:[],tickets:[],fotos:[],sw:{},intervall:1,u:Date.now()};D.kunden.push(k);neu++}
+   if(!k.ordner){k.ordner=n;k.u=Date.now();zug++}
+  }
+  // 3) Pro Kunde Doku + Daten + Fotos in <Kunde>\KundenApp schreiben
+  st('Schreibe Doku …');
+  for(const k of D.kunden){
+   const kd=await root.getDirectoryHandle(k.ordner||k.name.replace(/[\\/:*?"<>|]/g,'_'),{create:true});if(!k.ordner){k.ordner=kd.name}
+   const app=await kd.getDirectoryHandle('KundenApp',{create:true});
+   await writeFile(app,'kunde.json',JSON.stringify(k,null,1));await writeFile(app,'Dokumentation.txt',doku(k));
+   if((k.fotos||[]).length){const fd=await app.getDirectoryHandle('Fotos',{create:true});for(const f of k.fotos){const b=await IDB.get(f.id);if(b){try{await fd.getFileHandle(f.id+'.jpg')}catch(e){await writeFile(fd,f.id+'.jpg',b)}}}}
+  }
+  // 4) Gesamtstand fürs Handy ablegen
+  const fotos={};for(const k of D.kunden)for(const f of k.fotos||[]){const b=await IDB.get(f.id);if(b)fotos[f.id]=await toDataURL(b)}
+  await writeFile(ab,'kunden-aktuell.json',JSON.stringify({app:'Kunden',v:1,exportiert:new Date().toISOString(),daten:D,fotos}));
+  LS.set('k_lastfolderimp',String(Date.now()));LS.set('k_lastexp',String(Date.now()));touch();render();
+  alertBox(`Mit OneDrive-Ordner „${root.name}“ abgeglichen ✓\n${ordner.length} Kundenordner gefunden, ${neu} Kunden neu angelegt, ${zug} zugeordnet, ${imp} Handy-Sicherung(en) übernommen.\nDoku liegt je Kunde in „KundenApp“.`);
+ }catch(e){if(e.name!=='AbortError')alertBox('Abgleich fehlgeschlagen: '+e.message)}
+ finally{btn.disabled=false;btn.textContent='Mit OneDrive-Ordner abgleichen'}
+}
+function alertBox(t){dlg(`<h3>Abgleich</h3><p style="white-space:pre-line">${esc(t)}</p>`,()=>{});$('dlg').querySelector('#dX').hidden=true;$('dlg').querySelector('.btns .primary').textContent='OK'}
 const ago=ts=>{if(!ts)return'noch nie';const d=Math.floor((Date.now()-ts)/864e5);return d<1?'heute':d===1?'gestern':`vor ${d} Tagen`};
 
 /* ================= Logik ================= */
@@ -287,7 +334,8 @@ function renderList(){
  <input id="q" type="search" placeholder="Suchen: Kanzlei, Ort, IP, Gerät …" value="${esc(q)}" aria-label="Suchen">
  <div class="chips">${[['alle','Alle'],['due','Wartung fällig'],['offen','Offene Tickets']].map(([k,l])=>`<button class="chip" data-f="${k}" aria-pressed="${k===fil}">${l}</button>`).join('')}</div>
  <div class="list">${list.map(k=>{const di=dueInfo(k),ot=openTicket(k);return`<button class="row" data-k="${k.id}"><span class="av">${esc(ini(k.name))}</span><span class="t"><b>${esc(k.name)}</b><span class="meta">${esc(k.ort||'')}${k.ort?' · ':''}${(k.geraete||[]).length} Geräte</span></span>${ot?'<span class="tag">Ticket offen</span>':`<span class="tag ${di.due?'a':''}">${esc(di.txt)}</span>`}</button>`}).join('')||`<p class="empty">${ks.length?'Nichts gefunden.':'Noch keine Kunden. Tippe auf <b>+</b>, um den ersten Kunden anzulegen.'}</p>`}</div>
- ${DEMO?`<div class="card" style="margin-top:16px"><h3>Abgleich über OneDrive</h3><p class="meta" style="margin:0 0 10px">Alles ist offline auf diesem Gerät gespeichert. Zum Abgleichen: <b>Sichern</b> → Datei in OneDrive ablegen. Auf dem anderen Gerät: <b>Laden</b> → neueste Datei aus OneDrive wählen.</p><div class="acts"><button class="primary" id="exp">Sichern (nach OneDrive)</button><label class="small" style="display:inline-grid;place-items:center;padding:0 14px;border:1px solid var(--line);border-radius:10px;cursor:pointer;min-height:44px">Laden / Abgleichen<input type="file" id="imp" accept="application/json,.json" hidden></label></div><p class="meta" style="margin:10px 0 0">Zuletzt gesichert: ${ago(+LS.get('k_lastexp'))}${(Date.now()-(+LS.get('k_lastexp')||0))>7*864e5&&D.kunden.length?' – <b style="color:var(--amb)">bitte sichern</b>':''} · zuletzt geladen: ${ago(+LS.get('k_lastimp'))}</p></div><p class="note">Keine Passwörter speichern – die gehören in den Passwort-Manager.</p>`:'<p class="note">Daten liegen in deinem OneDrive (K2L) im App-Ordner „Apps/Kunden“. Keine Passwörter speichern – die gehören in den Passwort-Manager.</p>'}`;
+ ${DEMO?`<div class="card" style="margin-top:16px"><h3>Abgleich über OneDrive</h3><p class="meta" style="margin:0 0 10px">Alles ist offline auf diesem Gerät gespeichert. Handy: <b>Sichern</b> → in OneDrive unter <b>Kunden-k2l/_Abgleich</b> speichern. <b>Laden</b> → dort <b>kunden-aktuell.json</b> wählen.</p>${FS?`<div class="acts" style="margin-bottom:10px"><button class="primary" id="fsync">Mit OneDrive-Ordner abgleichen</button><button class="small" id="fpick">Ordner wählen</button></div><p class="meta" style="margin:0 0 10px">PC: Ordner <b>Kunden-k2l</b> wählen – die App ordnet die Kundenordner zu, legt je Kunde „KundenApp“ (Doku, Daten, Fotos) an und übernimmt Handy-Sicherungen aus „_Abgleich“.</p>`:''}<div class="acts"><button class="${FS?'':'primary'}" id="exp">Sichern (nach OneDrive)</button><label class="small" style="display:inline-grid;place-items:center;padding:0 14px;border:1px solid var(--line);border-radius:10px;cursor:pointer;min-height:44px">Laden / Abgleichen<input type="file" id="imp" accept="application/json,.json" hidden></label></div><p class="meta" style="margin:10px 0 0">Zuletzt gesichert: ${ago(+LS.get('k_lastexp'))}${(Date.now()-(+LS.get('k_lastexp')||0))>7*864e5&&D.kunden.length?' – <b style="color:var(--amb)">bitte sichern</b>':''} · zuletzt geladen: ${ago(+LS.get('k_lastimp'))}</p></div><p class="note">Keine Passwörter speichern – die gehören in den Passwort-Manager.</p>`:'<p class="note">Daten liegen in deinem OneDrive (K2L) im App-Ordner „Apps/Kunden“. Keine Passwörter speichern – die gehören in den Passwort-Manager.</p>'}`;
+ const fs1=$('fsync');if(fs1)fs1.onclick=()=>folderSync(fs1,false);const fp=$('fpick');if(fp)fp.onclick=()=>folderSync(fs1,true);
  const ex=$('exp');if(ex)ex.onclick=()=>exportData(ex);const im=$('imp');if(im)im.onchange=()=>{if(im.files[0])importData(im.files[0])};
  const qi=$('q');qi.oninput=()=>{q=qi.value;const p=qi.selectionStart;renderList();const n=$('q');n.focus();n.setSelectionRange(p,p)};
 }
@@ -301,6 +349,7 @@ function renderKunde(k){
    <dt>Adresse</dt><dd>${esc([k.strasse,k.ort].filter(Boolean).join(', '))||'–'}</dd>
    <dt>Telefon</dt><dd>${k.tel?`<a href="tel:${esc(k.tel)}">${esc(k.tel)}</a>`:'–'}</dd>
    <dt>E-Mail</dt><dd>${k.mail?`<a href="mailto:${esc(k.mail)}">${esc(k.mail)}</a>`:'–'}</dd>
+   <dt>OneDrive</dt><dd>${esc(k.ordner||'–')}</dd>
    <dt>Wartung</dt><dd>alle ${esc(k.intervall||1)} Monat(e) · <span class="tag ${di.due?'a':''}">${esc(di.txt)}</span></dd></dl></div>
   <div class="card"><h3>Ansprechpartner<button class="small" data-ed="kontakt">+ Neu</button></h3>${(k.kontakte||[]).map(c=>`<div class="dev"><div class="ic">👤</div><div class="t"><b>${esc(c.name)}</b> <span class="meta">${esc(c.rolle||'')}</span><div class="meta">${c.tel?`<a href="tel:${esc(c.tel)}">${esc(c.tel)}</a>`:''} ${c.mail?`· <a href="mailto:${esc(c.mail)}">${esc(c.mail)}</a>`:''}</div></div><button class="small" data-ed="kontakt" data-id="${c.id}">✎</button></div>`).join('')||'<p class="empty">Noch keine Ansprechpartner.</p>'}</div>
   <div class="card"><h3>Software & Dienste</h3><dl class="kv">${[['ramicro','RA-MICRO'],['office','Office/M365'],['backup','Datensicherung'],['fernwartung','Fernwartung'],['telefonie','Telefonie'],['firewall','Firewall'],['av','Virenschutz']].map(([f,l])=>`<dt>${l}</dt><dd>${esc(k.sw?.[f]||'–')}</dd>`).join('')}</dl></div>
