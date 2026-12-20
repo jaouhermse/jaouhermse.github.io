@@ -183,7 +183,7 @@ async function load(){
  if(DEMO){setSync('Demo – nur auf diesem Gerät');return}
  try{
   const r=await g(FILE+':/content');
-  if(r.status===404){etag=null}else if(r.ok){const meta=await g(FILE);etag=(await meta.json()).eTag;D=merge(D,await r.json())}
+  if(r.status===404){etag=null;if(D.kunden.length)dirty=true}else if(r.ok){const meta=await g(FILE);etag=(await meta.json()).eTag;const remote=await r.json();const before=JSON.stringify(remote.kunden||[]);D=merge(D,remote);if(JSON.stringify(D.kunden)!==before)dirty=true}
   else throw new Error('OneDrive '+r.status);
   LS.set('k_data',JSON.stringify(D));setSync('OneDrive ✓');if(dirty)save();
  }catch(e){if(e.auth){showLogin();return}setSync('Offline – lokal gespeichert')}
