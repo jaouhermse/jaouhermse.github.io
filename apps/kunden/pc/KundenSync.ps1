@@ -45,6 +45,9 @@ function Get-Root {
   if (Test-Path $CfgFile) {
     try { $c = $ser.DeserializeObject((ReadText $CfgFile)); $r = G $c 'root'; if ($r -and (Test-Path -LiteralPath $r)) { return $r } } catch {}
   }
+  foreach ($c in @((Join-Path $env:USERPROFILE 'OneDrive - K2L Nürnberg GmbH\Dokumente\K2L-JM\Kunden-k2l'), $(if ($env:OneDriveCommercial) { Join-Path $env:OneDriveCommercial 'Dokumente\K2L-JM\Kunden-k2l' }))) {
+    if ($c -and (Test-Path -LiteralPath $c)) { Save-Root $c; return $c }
+  }
   $bases = @($env:OneDriveCommercial, $env:OneDrive) + @(Get-ChildItem $env:USERPROFILE -Directory -Filter 'OneDrive*' -ErrorAction SilentlyContinue | ForEach-Object { $_.FullName })
   foreach ($b in ($bases | Where-Object { $_ } | Select-Object -Unique)) {
     $hit = Get-ChildItem -LiteralPath $b -Directory -ErrorAction SilentlyContinue | Where-Object { $_.Name -match '^(kunden[-_ ]?k2l|k2l[-_ ]?kunden)$' } | Select-Object -First 1
