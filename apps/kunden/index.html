@@ -438,11 +438,12 @@ function render(){
 }
 /* Handy-Modus: nur Fotos/Dokumente und Notizen – Wartung, Geräte usw. nur am PC */
 const HANDY=()=>LS.get('k_voll')!=='1'&&(matchMedia('(max-width: 820px)').matches||/iPhone|iPad|Android/i.test(navigator.userAgent));
+const fz=t=>String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ae/g,'a').replace(/oe/g,'o').replace(/ue/g,'u').replace(/ß/g,'ss').replace(/ai/g,'ei').replace(/ay|ey/g,'ei').replace(/ph/g,'f').replace(/[^a-z0-9.]/g,'');
 function renderList(){
  const FV=favs();const ks=[...D.kunden].sort((a,b)=>(FV.has(b.id)-FV.has(a.id))||a.name.localeCompare(b.name,'de'));
  const due=ks.filter(k=>dueInfo(k).due).length,devs=ks.reduce((a,k)=>a+(k.geraete||[]).length,0);
  const ql=q.toLowerCase();
- const list=ks.filter(k=>(fil==='alle'||(fil==='due'&&dueInfo(k).due)||(fil==='offen'&&openTicket(k)))&&(!ql||JSON.stringify([k.name,k.ort,k.kontakte,k.geraete]).toLowerCase().includes(ql)));
+ const list=ks.filter(k=>(fil==='alle'||(fil==='due'&&dueInfo(k).due)||(fil==='offen'&&openTicket(k)))&&(!ql||fz(JSON.stringify([k.name,k.ordner,k.ort,k.kontakte,k.geraete])).includes(fz(ql))));
  $('hT').firstChild.nodeValue='Kunden';
  const HM=HANDY();if(HM)fil='alle';
  $('main').innerHTML=`${HM?'':`<div class="stats"><div class="stat"><b>${ks.length}</b><span>Kunden</span></div><div class="stat due"><b>${due}</b><span>Wartung fällig</span></div><div class="stat"><b>${devs}</b><span>Geräte</span></div></div>`}
