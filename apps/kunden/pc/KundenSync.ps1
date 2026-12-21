@@ -98,6 +98,14 @@ function Doku($k) {
   foreach ($e in @(@('RA-MICRO', 'ramicro'), @('Office/M365', 'office'), @('Datensicherung', 'backup'), @('Fernwartung', 'fernwartung'), @('Telefonie', 'telefonie'), @('Firewall', 'firewall'), @('Virenschutz', 'av'))) {
     $v = G $sw $e[1]; if (-not $v) { $v = '–' }; $L.Add('- ' + $e[0] + ': ' + $v)
   }
+  $NETZ = @(@('subnetz','Subnetz'), @('gateway','Gateway'), @('internet','Internet / Provider'), @('m365','Microsoft 365 (Tenant)'), @('ramicroPfad','RA-MICRO-Pfad'), @('starface','STARFACE'), @('sicherungZiel','Sicherungsziel'), @('vorort','Zugang vor Ort'))
+  $AUSST = @('Server','NAS','Firewall','USV','WLAN','Switch','Drucker/Scanner','STARFACE','RA-MICRO','Microsoft 365','Externe Datensicherung','Virenschutz','Riverbird-Fernwartung','Passwörter in KeePassXC','Netzwerkplan')
+  $nz = G $k 'netz'; $L.Add(''); $L.Add('NETZWERK & INFOS')
+  foreach ($e in $NETZ) { $v = G $nz $e[0]; if ($v) { $L.Add('- ' + $e[1] + ': ' + $v) } }
+  $bl = G (G $k 'backup') 'letzte'; $L.Add('- Letzte Datensicherung: ' + $(if ($bl) { De $bl } else { '–' }))
+  $au = G $k 'ausst'; $n = @($AUSST | Where-Object { G $au $_ }).Count
+  $L.Add(''); $L.Add('AUSSTATTUNG (' + [Math]::Round($n * 100 / $AUSST.Count) + ' %)')
+  foreach ($x in $AUSST) { $L.Add('- [' + $(if (G $au $x) { 'x' } else { ' ' }) + '] ' + $x) }
   $L.Add(''); $L.Add('GERÄTE')
   foreach ($d in (Arr (G $k 'geraete'))) {
     $t = $TYP[[string](G $d 'typ')]; if (-not $t) { $t = 'Sonstiges' }
@@ -109,6 +117,13 @@ function Doku($k) {
   $done = @(Arr (G $k 'tickets') | ForEach-Object { G $_ 'done' } | Where-Object { $_ } | Sort-Object)
   $L.Add(''); $L.Add('Letzte Wartung: ' + $(if ($done.Count) { De $done[-1] } else { '–' }))
   $no = G $k 'notiz'; if ($no) { $L.Add(''); $L.Add('NOTIZEN'); $L.Add([string]$no) }
+  $nts = Arr (G $k 'notizen')
+  if ($nts.Count) { $L.Add(''); $L.Add('EINSÄTZE')
+    foreach ($n in ($nts | Select-Object -First 30)) {
+      $m = [int](Num (G $n 'min')); $dur = $(if ($m) { ' (' + [Math]::Floor($m / 60) + ':' + ($m % 60).ToString('00') + ' h)' } else { '' })
+      $al = @(Arr (G $n 'ausl') | ForEach-Object { ('{0:0.00} € {1}' -f (Num (G $_ 'b')), (G $_ 't')) }) -join ', '
+      $L.Add((('- ' + (De (G $n 'datum')) + ' ' + (G $n 'von') + '–' + (G $n 'bis') + $dur + ' ' + (G $n 'wer') + ': ' + (G $n 'text') + $(if ($al) { ' | Auslagen: ' + $al } else { '' })) -replace '\s+', ' '))
+    } }
   $log = Arr (G $k 'log')
   if ($log.Count) { $L.Add(''); $L.Add('ÄNDERUNGEN'); foreach ($l in ($log | Select-Object -First 30)) { $L.Add('- ' + (De (G $l 'd')) + ': ' + (G $l 't')) } }
   return (($L -join "`r`n") -replace "`r?`n", "`r`n")
@@ -173,6 +188,18 @@ function Sync-Once([string]$root) {
         $p = Join-Path $fd ($id + '.jpg')
         if (-not (Test-Path -LiteralPath $p) -and $fotosNeu.ContainsKey($id)) {
           try { $b64 = ([string]$fotosNeu[$id]).Split(',')[1]; [IO.File]::WriteAllBytes($p, [Convert]::FromBase64String($b64)); $neuF++ } catch { Log ('Foto ' + $id + ' fehlerhaft') }
+        }
+        if ((Test-Path -LiteralPath $p) -and (Get-Item -LiteralPath $p).Length -gt 0) { [void]$imPC.Add($id) }
+      }
+    }
+    $dats = Arr (G $k 'dateien')
+    if ($dats.Count) {
+      $dd = Join-Path $app 'Dokumente'; New-Item -ItemType Directory -Force -Path $dd | Out-Null
+      foreach ($fo in $dats) {
+        $id = [string](G $fo 'id'); if (-not $id) { continue }
+        $p = Join-Path $dd ((SafeName ([string](G $fo 'datum') + '_' + [string](G $fo 'name'))))
+        if (-not (Test-Path -LiteralPath $p) -and $fotosNeu.ContainsKey($id)) {
+          try { $b64 = ([string]$fotosNeu[$id]).Split(',')[1]; [IO.File]::WriteAllBytes($p, [Convert]::FromBase64String($b64)); $neuF++ } catch { Log ('Dokument ' + $id + ' fehlerhaft') }
         }
         if ((Test-Path -LiteralPath $p) -and (Get-Item -LiteralPath $p).Length -gt 0) { [void]$imPC.Add($id) }
       }

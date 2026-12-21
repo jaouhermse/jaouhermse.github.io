@@ -231,7 +231,16 @@ let tess=null;
 async function ocr(blob,onp){
  if(!tess)tess=new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';s.onload=ok;s.onerror=no;document.head.appendChild(s)});
  await tess;const r=await Tesseract.recognize(blob,'deu+eng',{logger:m=>m.status==='recognizing text'&&onp&&onp(Math.round(m.progress*100))});
- return r.data.text.trim();
+ let t=r.data.text.trim();
+ try{const c=await barcodes(blob);if(c.length)t+='\nBarcode: '+c.join(' | ')}catch(e){}
+ return t;
+}
+/* Barcodes & QR-Codes (offline: BarcodeDetector im Browser, sonst ZXing) */
+let zx=null;
+async function barcodes(blob){
+ if('BarcodeDetector' in window){try{const bd=new BarcodeDetector();const bm=await createImageBitmap(blob);return [...new Set((await bd.detect(bm)).map(x=>x.rawValue.trim()).filter(Boolean))]}catch(e){}}
+ if(!zx)zx=new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@zxing/library@0.21.3/umd/index.min.js';s.onload=ok;s.onerror=no;document.head.appendChild(s)});
+ await zx;const u=URL.createObjectURL(blob);try{const r=await new ZXing.BrowserMultiFormatReader().decodeFromImageUrl(u);return r?[r.getText().trim()]:[]}catch(e){return[]}finally{URL.revokeObjectURL(u)}
 }
 const findIPs=t=>[...new Set((t.match(/\b(?:\d{1,3}\.){3}\d{1,3}\b/g)||[]).filter(ip=>ip.split('.').every(n=>+n<256)))];
 const findSN=t=>{const m=t.match(/(?:S\/?N|Serial\s?(?:No\.?|Number|Nr\.?)?|Seriennummer|Seriennr\.?|Service\s?Tag)\s*[:#.]?\s*([A-Z0-9][A-Z0-9-]{4,})/i);return m?m[1].toUpperCase():''};
@@ -244,7 +253,7 @@ function parseDev(t){
  p.ips=findIPs(t);p.ip=line(t,/(?:IPv4|IP-?Adresse|IP address|IP)\s*[:=]?\s*((?:\d{1,3}\.){3}\d{1,3})/i)||p.ips[0]||'';
  const mac=t.match(/\b(?:[0-9A-F]{2}[:-]){5}[0-9A-F]{2}\b/i)||t.match(/(?:MAC|Physische Adresse|Physical Address|Ethernet)\s*[:#]?\s*([0-9A-F]{12})\b/i);
  p.mac=mac?(mac[1]&&mac[1].length===12?mac[1].match(/../g).join(':'):mac[0]).toUpperCase().replace(/-/g,':'):'';
- p.sn=findSN(t);
+ p.sn=findSN(t);if(!p.sn){const bc=t.match(/^Barcode: (.+)$/m);if(bc){const c=bc[1].split(' | ').find(x=>/^[A-Z0-9-]{6,20}$/i.test(x)&&/\d/.test(x)&&!/^(?:[0-9A-F]{12})$/i.test(x));if(c)p.sn=c.toUpperCase()}}
  p.name=line(t,/(?:Ger(?:ä|a)tename|Computername|Computer\s?name|Device\s?name|Host\s?-?name|Rechnername|System\s?name|Name des Ger(?:ä|a)ts)\s*[:=]?\s*([A-Za-z0-9][\w.-]{1,30})/i);
  p.user=line(t,/(?:Angemeldeter Benutzer|Benutzername|Benutzer|User\s?name|User)\s*[:=]\s*([\w.\\@-]{2,40})/i);
  p.os=line(t,/(Windows Server \d{4}(?: R2)?(?: \w+)?|Windows 1[01](?: (?:Pro|Enterprise|Home|Education|Business))?|macOS [\w .]+|Ubuntu [\d.]+(?: LTS)?|DSM \d[\d.]*(?:-\d+)?|Debian [\d.]+)/i);
@@ -279,7 +288,7 @@ const toDataURL=b=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>o
 async function exportData(btn){
  btn.disabled=true;btn.textContent='Erstelle Datei …';
  try{
-  const fotos={};for(const k of D.kunden)for(const f of k.fotos||[]){try{const b=await IDB.get(f.id);if(b)fotos[f.id]=await toDataURL(b)}catch(e){}}
+  const fotos={};for(const k of D.kunden)for(const f of [...(k.fotos||[]),...(k.dateien||[])]){try{const b=await IDB.get(f.id);if(b)fotos[f.id]=await toDataURL(b)}catch(e){}}
   const d=new Date(),name=`kunden-${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}_${pad(d.getHours())}${pad(d.getMinutes())}.json`;
   const file=new File([JSON.stringify({app:'Kunden',v:1,exportiert:d.toISOString(),daten:D,fotos})],name,{type:'application/json'});
   if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:'Kunden-Sicherung'})}catch(e){if(e.name==='AbortError'){btn.textContent='Abgebrochen';return}throw e}}
@@ -298,26 +307,40 @@ async function importData(file){
   alertBox(`Abgeglichen ✓ – ${D.kunden.length} Kunden (${D.kunden.length-vorher>=0?'+'+(D.kunden.length-vorher):D.kunden.length-vorher} neu), ${n} Fotos übernommen.${mv?`\n${mv} Fotos liegen jetzt im OneDrive-Kundenordner und wurden vom Handy gelöscht.`:''}`);
  }catch(e){alertBox('Datei konnte nicht geladen werden: '+e.message)}
 }
+/* ---------- Kundenliste schnell anlegen (ein Name pro Zeile) ---------- */
+function kundenListe(){
+ dlg(`<h3>Kundenliste anlegen</h3><p class="meta">Ein Kunde pro Zeile, z. B. aus der Ordnerliste in OneDrive „Kunden-k2l“. Vorhandene Kunden werden übersprungen. Am PC legt KundenSync die Kunden auch automatisch aus den Ordnern an.</p>${fld('liste','Kunden',(D.kunden.length?'':''),{ta:10})}`,f=>{
+  let n=0;for(const z of String(f.liste||'').split(/\r?\n/).map(x=>x.trim()).filter(Boolean)){if(D.kunden.some(k=>normN(k.name)===normN(z)||k.ordner===z))continue;
+   D.kunden.push({id:uid(),name:z,ordner:z,kontakte:[],geraete:[],tickets:[],fotos:[],sw:{},intervall:1,u:Date.now()});n++}
+  touch();render();setTimeout(()=>alertBox(`${n} Kunde(n) angelegt.`),50)});
+ $('dlg').querySelector('.btns .primary').textContent='Anlegen';
+}
 /* ================= Sammelsuche: viele Fotos durchsuchen, IT-Geräte finden, Kunden wählen ================= */
+function guessKunde(t){const n=normN(t);if(!n)return'';let best='',bl=0;for(const k of D.kunden){const kn=normN(k.name);if(kn.length>=4&&n.includes(kn)&&kn.length>bl){best=k.id;bl=kn.length}}return best}
 function findOwner(p){const n=nn;for(const k of D.kunden)for(const d of k.geraete||[])if((p.sn&&n(d.sn)===n(p.sn))||(p.mac&&n(d.mac)===n(p.mac))||(p.name&&n(d.name)&&n(d.name)===n(p.name)))return k.id;return''}
 async function scanFotos(files){
- files=[...files].filter(f=>/^image\//.test(f.type)).slice(0,40);if(!files.length)return;
- dlg(`<h3>Fotos durchsuchen</h3><p id="scSt" class="meta">Starte …</p><div id="scL"></div>`,()=>{});const btn=$('dlg').querySelector('.btns .primary');btn.hidden=true;
+ files=[...files].slice(0,40);if(!files.length)return;
+ dlg(`<h3>Dokumente & Fotos zuordnen</h3><p id="scSt" class="meta">Starte …</p><div id="scL"></div>`,()=>{});const btn=$('dlg').querySelector('.btns .primary');btn.hidden=true;
  const st=t=>{const e=$('scSt');if(e)e.textContent=t},found=[];let i=0;
  for(const f of files){i++;st(`Foto ${i} von ${files.length} wird gelesen …`);
-  try{const blob=await shrink(f);const text=await ocr(blob,p=>st(`Foto ${i} von ${files.length} · ${p} %`));const p=parseDev(text);
-   if(p.sn||p.mac||(p.name&&(p.os||p.modell||p.ip))||(p.hersteller&&p.modell))found.push({blob,text,p,url:URL.createObjectURL(blob),kid:findOwner(p)})}catch(e){}}
- if(!found.length){st(`${files.length} Fotos durchsucht – kein IT-Gerät erkannt.`);btn.hidden=false;btn.textContent='OK';return}
- st(`${found.length} von ${files.length} Fotos zeigen ein IT-Gerät. Wähle je Foto den Kunden:`);
+  try{if(/^image\//.test(f.type)){const blob=await shrink(f);let text='';try{text=await ocr(blob,p=>st(`Datei ${i} von ${files.length} · ${p} %`))}catch(e){}const p=parseDev(text);
+    found.push({blob,text,p,bild:true,name:f.name,url:URL.createObjectURL(blob),kid:findOwner(p)||guessKunde(f.name+' '+text)})}
+   else found.push({blob:f,text:'',p:{},bild:false,name:f.name,typ:f.type,size:f.size,kid:guessKunde(f.name)})}catch(e){}}
+ if(!found.length){st('Keine Datei lesbar.');btn.hidden=false;btn.textContent='OK';return}
+ if(!D.kunden.length){st('Noch keine Kunden – lege zuerst Kunden an (Startseite → „Kundenliste anlegen“).');btn.hidden=false;btn.textContent='OK';return}
+ const ger=found.filter(r=>r.bild&&Object.keys(r.p).some(x=>x!=='ips'&&x!=='typ'&&r.p[x])).length;
+ st(`${found.length} Datei(en)${ger?`, davon ${ger} mit IT-Gerät`:''}. Wähle je Datei den Kunden:`);
  const opts=k=>`<option value="">– nicht übernehmen –</option>`+[...D.kunden].sort((a,b)=>a.name.localeCompare(b.name)).map(x=>`<option value="${x.id}"${x.id===k?' selected':''}>${esc(x.name)}</option>`).join('');
- $('scL').innerHTML=found.map((r,n)=>`<div class="dev" style="align-items:flex-start;gap:10px"><img src="${r.url}" alt="" style="width:84px;height:64px;object-fit:cover;border-radius:8px;flex:none"><div class="t" style="flex:1;min-width:0"><b>${esc([r.p.hersteller,r.p.modell].filter(Boolean).join(' ')||r.p.name||dt(r.p.typ||'sonst')[2])}</b><div class="meta">${esc([r.p.name,r.p.os,r.p.ip,r.p.sn&&'S/N '+r.p.sn].filter(Boolean).join(' · '))}</div><select data-sc="${n}" style="width:100%;margin-top:6px">${opts(r.kid)}</select>${r.kid?'<div class="meta">Gerät schon bekannt – Kunde vorgewählt</div>':''}</div></div>`).join('');
+ $('scL').innerHTML=found.map((r,n)=>`<div class="dev" style="align-items:flex-start;gap:10px">${r.bild?`<img src="${r.url}" alt="" style="width:84px;height:64px;object-fit:cover;border-radius:8px;flex:none">`:`<div style="width:84px;height:64px;border-radius:8px;flex:none;display:grid;place-items:center;background:var(--mist);font-size:12px;font-weight:700">${esc((r.name.split('.').pop()||'DATEI').toUpperCase().slice(0,5))}</div>`}<div class="t" style="flex:1;min-width:0"><b style="word-break:break-word">${esc(r.bild?([r.p.hersteller,r.p.modell].filter(Boolean).join(' ')||r.p.name||r.name):r.name)}</b><div class="meta">${esc(r.bild?[r.p.name,r.p.os,r.p.ip,r.p.sn&&'S/N '+r.p.sn].filter(Boolean).join(' · '):Math.max(1,Math.round(r.size/1024))+' KB')}</div><select data-sc="${n}" style="width:100%;margin-top:6px">${opts(r.kid)}</select>${r.kid?'<div class="meta">Kunde vorgeschlagen – bitte prüfen</div>':''}</div></div>`).join('');
  btn.hidden=false;btn.textContent='Übernehmen';
  btn.onclick=async ev=>{ev.preventDefault();let nGer=0,nF=0;
   for(const sel of document.querySelectorAll('select[data-sc]')){const r=found[+sel.dataset.sc],k=K(sel.value);if(!k)continue;
-   const fo={id:uid(),datum:today(),text:r.text};await putFoto(fo.id,r.blob);(k.fotos||(k.fotos=[])).unshift(fo);nF++;
-   const a=applyDev(k,r.p,'Sammelsuche '+de(today()));if(a){fo.dev=a.d.id;nGer++}k.u=Date.now()}
+   if(r.bild){const fo={id:uid(),datum:today(),text:r.text};await putFoto(fo.id,r.blob);(k.fotos||(k.fotos=[])).unshift(fo);nF++;
+    const a=applyDev(k,r.p,'Zuordnung '+de(today()));if(a){fo.dev=a.d.id;nGer++}}
+   else{const d={id:uid(),name:r.name,typ:r.typ||'',size:r.size||0,datum:today()};await IDB.put(d.id,r.blob);(k.dateien||(k.dateien=[])).unshift(d);logK(k,`Dokument „${r.name}“ zugeordnet`);nF++}
+   k.u=Date.now()}
   found.forEach(r=>URL.revokeObjectURL(r.url));touch();$('dlg').close();render();
-  alertBox(`${nF} Fotos übernommen, ${nGer} Geräte angelegt oder aktualisiert.\nDie Doku der Kunden ist aktualisiert.`)};
+  alertBox(`${nF} Datei(en) zugeordnet, ${nGer} Geräte angelegt oder aktualisiert.\nBeim nächsten Abgleich kommen sie in den OneDrive-Ordner des Kunden (KundenApp) und werden vom Handy gelöscht.`)};
 }
 /* ================= PC: Abgleich mit dem OneDrive-Ordner (Kunden-k2l) ================= */
 const FS='showDirectoryPicker' in window;
@@ -328,6 +351,7 @@ async function dirHandle(pick){
  if((await h.queryPermission({mode:'readwrite'}))!=='granted'&&(await h.requestPermission({mode:'readwrite'}))!=='granted')throw new Error('Kein Zugriff auf den Ordner');
  return h;
 }
+const docName=f=>(f.datum||'')+'_'+String(f.name||'Dokument').replace(/[\\/:*?"<>|]/g,'_');
 async function writeFile(dir,name,data){const f=await dir.getFileHandle(name,{create:true});const w=await f.createWritable();await w.write(data);await w.close()}
 async function readJSON(dir,name){try{return JSON.parse(await (await (await dir.getFileHandle(name)).getFile()).text())}catch(e){return null}}
 async function folderSync(btn,pick){
@@ -357,9 +381,10 @@ async function folderSync(btn,pick){
    const app=await kd.getDirectoryHandle('KundenApp',{create:true});
    await writeFile(app,'kunde.json',JSON.stringify(k,null,1));await writeFile(app,'Dokumentation.txt',doku(k));
    if((k.fotos||[]).length){const fd=await app.getDirectoryHandle('Fotos',{create:true});for(const f of k.fotos){let da=false;try{const fh=await fd.getFileHandle(f.id+'.jpg');da=(await fh.getFile()).size>0}catch(e){}if(!da){const b=await IDB.get(f.id);if(b){await writeFile(fd,f.id+'.jpg',b);try{da=(await (await fd.getFileHandle(f.id+'.jpg')).getFile()).size>0}catch(e){}}}if(da)imPC.push(f.id)}}
+   if((k.dateien||[]).length){const dd=await app.getDirectoryHandle('Dokumente',{create:true});for(const f of k.dateien){const fn=docName(f);let da=false;try{da=(await (await dd.getFileHandle(fn)).getFile()).size>0}catch(e){}if(!da){const b=await IDB.get(f.id);if(b){await writeFile(dd,fn,b);da=true}}if(da)imPC.push(f.id)}}
   }
   // 4) Gesamtstand fürs Handy ablegen
-  const fotos={},pcs=new Set(imPC);for(const k of D.kunden)for(const f of k.fotos||[]){if(pcs.has(f.id))continue;const b=await IDB.get(f.id);if(b)fotos[f.id]=await toDataURL(b)}
+  const fotos={},pcs=new Set(imPC);for(const k of D.kunden)for(const f of [...(k.fotos||[]),...(k.dateien||[])]){if(pcs.has(f.id))continue;const b=await IDB.get(f.id);if(b)fotos[f.id]=await toDataURL(b)}
   await writeFile(ab,'kunden-aktuell.json',JSON.stringify({app:'Kunden',v:1,exportiert:new Date().toISOString(),daten:D,fotos,imPC}));
   LS.set('k_lastfolderimp',String(Date.now()));LS.set('k_lastexp',String(Date.now()));touch();render();
   alertBox(`Mit OneDrive-Ordner „${root.name}“ abgeglichen ✓\n${ordner.length} Kundenordner gefunden, ${neu} Kunden neu angelegt, ${zug} zugeordnet, ${imp} Handy-Sicherung(en) übernommen.\nDoku liegt je Kunde in „KundenApp“.`);
@@ -389,7 +414,7 @@ function render(){
  if(m&&K(m[1]))renderKunde(K(m[1]));else renderList();
 }
 function renderList(){
- const ks=[...D.kunden].sort((a,b)=>a.name.localeCompare(b.name,'de'));
+ const FV=favs();const ks=[...D.kunden].sort((a,b)=>(FV.has(b.id)-FV.has(a.id))||a.name.localeCompare(b.name,'de'));
  const due=ks.filter(k=>dueInfo(k).due).length,devs=ks.reduce((a,k)=>a+(k.geraete||[]).length,0);
  const ql=q.toLowerCase();
  const list=ks.filter(k=>(fil==='alle'||(fil==='due'&&dueInfo(k).due)||(fil==='offen'&&openTicket(k)))&&(!ql||JSON.stringify([k.name,k.ort,k.kontakte,k.geraete]).toLowerCase().includes(ql)));
@@ -397,16 +422,16 @@ function renderList(){
  $('main').innerHTML=`<div class="stats"><div class="stat"><b>${ks.length}</b><span>Kunden</span></div><div class="stat due"><b>${due}</b><span>Wartung fällig</span></div><div class="stat"><b>${devs}</b><span>Geräte</span></div></div>
  <input id="q" type="search" placeholder="Suchen: Kanzlei, Ort, IP, Gerät …" value="${esc(q)}" aria-label="Suchen">
  <div class="chips">${[['alle','Alle'],['due','Wartung fällig'],['offen','Offene Tickets']].map(([k,l])=>`<button class="chip" data-f="${k}" aria-pressed="${k===fil}">${l}</button>`).join('')}</div>
- <div class="list">${list.map(k=>{const di=dueInfo(k),ot=openTicket(k);return`<button class="row" data-k="${k.id}"><span class="av">${esc(ini(k.name))}</span><span class="t"><b>${esc(k.name)}</b><span class="meta">${esc(k.ort||'')}${k.ort?' · ':''}${(k.geraete||[]).length} Geräte</span></span>${ot?'<span class="tag">Ticket offen</span>':`<span class="tag ${di.due?'a':''}">${esc(di.txt)}</span>`}</button>`}).join('')||`<p class="empty">${ks.length?'Nichts gefunden.':'Noch keine Kunden. Tippe auf <b>+</b>, um den ersten Kunden anzulegen.'}</p>`}</div>
- ${DEMO?`<div class="card" style="margin-top:16px"><h3>Abgleich über OneDrive</h3><p class="meta" style="margin:0 0 10px">Alles ist offline auf diesem Gerät gespeichert. Handy: <b>Sichern</b> → in OneDrive unter <b>Kunden-k2l/_Abgleich</b> speichern. <b>Laden</b> → dort <b>kunden-aktuell.json</b> wählen.</p>${FS?`<div class="acts" style="margin-bottom:10px"><button class="primary" id="fsync">Mit OneDrive-Ordner abgleichen</button><button class="small" id="fpick">Ordner wählen</button></div><p class="meta" style="margin:0 0 10px">PC: Ordner <b>Kunden-k2l</b> wählen – die App ordnet die Kundenordner zu, legt je Kunde „KundenApp“ (Doku, Daten, Fotos) an und übernimmt Handy-Sicherungen aus „_Abgleich“.</p><p class="meta" style="margin:0 0 10px"><a href="pc/KundenSync.zip" download>PC-Programm herunterladen</a> – gleicht automatisch ab, sobald der Rechner an ist (ZIP entpacken → <b>Installieren.cmd</b>).</p>`:''}<div class="acts"><button class="${FS?'':'primary'}" id="exp">Sichern (nach OneDrive)</button><label class="small" style="display:inline-grid;place-items:center;padding:0 14px;border:1px solid var(--line);border-radius:10px;cursor:pointer;min-height:44px">Laden / Abgleichen<input type="file" id="imp" accept="application/json,.json" hidden></label></div><div class="acts" style="margin-top:8px"><label class="small" style="display:inline-grid;place-items:center;padding:0 14px;border:1px solid var(--line);border-radius:10px;cursor:pointer;min-height:44px">Fotos nach IT-Geräten durchsuchen<input type="file" id="scan" accept="image/*" multiple hidden></label></div><p class="meta" style="margin:10px 0 0">Zuletzt gesichert: ${ago(+LS.get('k_lastexp'))}${(Date.now()-(+LS.get('k_lastexp')||0))>7*864e5&&D.kunden.length?' – <b style="color:var(--amb)">bitte sichern</b>':''} · zuletzt geladen: ${ago(+LS.get('k_lastimp'))}</p></div><p class="note">Keine Passwörter speichern – die gehören in den Passwort-Manager.</p>`:'<p class="note">Daten liegen in deinem OneDrive (K2L) im App-Ordner „Apps/Kunden“. Keine Passwörter speichern – die gehören in den Passwort-Manager.</p>'}`;
- const sc=$('scan');if(sc)sc.onchange=()=>{const f=sc.files;if(f&&f.length)scanFotos(f);sc.value=''};const fs1=$('fsync');if(fs1)fs1.onclick=()=>folderSync(fs1,false);const fp=$('fpick');if(fp)fp.onclick=()=>folderSync(fs1,true);
+ <div class="list">${list.map(k=>{const di=dueInfo(k),ot=openTicket(k);return`<button class="row" data-k="${k.id}"><span class="av">${esc(ini(k.name))}</span><span class="t"><b>${FV.has(k.id)?'★ ':''}${esc(k.name)}</b><span class="meta">${esc(k.ort||'')}${k.ort?' · ':''}${(k.geraete||[]).length} Geräte</span></span>${ot?'<span class="tag">Ticket offen</span>':`<span class="tag ${di.due?'a':''}">${esc(di.txt)}</span>`}</button>`}).join('')||`<p class="empty">${ks.length?'Nichts gefunden.':'Noch keine Kunden. Tippe auf <b>+</b>, um den ersten Kunden anzulegen.'}</p>`}</div>
+ ${DEMO?`<div class="card" style="margin-top:16px"><h3>Abgleich über OneDrive</h3><p class="meta" style="margin:0 0 10px">Alles ist offline auf diesem Gerät gespeichert. Handy: <b>Sichern</b> → in OneDrive unter <b>Kunden-k2l/_Abgleich</b> speichern. <b>Laden</b> → dort <b>kunden-aktuell.json</b> wählen.</p>${FS?`<div class="acts" style="margin-bottom:10px"><button class="primary" id="fsync">Mit OneDrive-Ordner abgleichen</button><button class="small" id="fpick">Ordner wählen</button></div><p class="meta" style="margin:0 0 10px">PC: Ordner <b>Kunden-k2l</b> wählen – die App ordnet die Kundenordner zu, legt je Kunde „KundenApp“ (Doku, Daten, Fotos) an und übernimmt Handy-Sicherungen aus „_Abgleich“.</p><p class="meta" style="margin:0 0 10px"><a href="pc/KundenSync.zip" download>PC-Programm herunterladen</a> – gleicht automatisch ab, sobald der Rechner an ist (ZIP entpacken → <b>Installieren.cmd</b>).</p>`:''}<div class="acts"><button class="${FS?'':'primary'}" id="exp">Sichern (nach OneDrive)</button><label class="small" style="display:inline-grid;place-items:center;padding:0 14px;border:1px solid var(--line);border-radius:10px;cursor:pointer;min-height:44px">Laden / Abgleichen<input type="file" id="imp" accept="application/json,.json" hidden></label></div><div class="acts" style="margin-top:8px"><label class="small" style="display:inline-grid;place-items:center;padding:0 14px;border:1px solid var(--line);border-radius:10px;cursor:pointer;min-height:44px">Dokumente & Fotos zuordnen<input type="file" id="scan" multiple hidden></label><button class="small" id="kListe">Kundenliste anlegen</button><button class="small" id="kStd">⏱ Stunden</button></div><p class="meta" style="margin:10px 0 0">Zuletzt gesichert: ${ago(+LS.get('k_lastexp'))}${(Date.now()-(+LS.get('k_lastexp')||0))>7*864e5&&D.kunden.length?' – <b style="color:var(--amb)">bitte sichern</b>':''} · zuletzt geladen: ${ago(+LS.get('k_lastimp'))}</p></div><p class="note">Keine Passwörter speichern – die gehören in den Passwort-Manager.</p>`:'<p class="note">Daten liegen in deinem OneDrive (K2L) im App-Ordner „Apps/Kunden“. Keine Passwörter speichern – die gehören in den Passwort-Manager.</p>'}`;
+ const ks2=$('kStd');if(ks2)ks2.onclick=stundenDlg;const kl=$('kListe');if(kl)kl.onclick=kundenListe;const sc=$('scan');if(sc)sc.onchange=()=>{const f=sc.files;if(f&&f.length)scanFotos(f);sc.value=''};const fs1=$('fsync');if(fs1)fs1.onclick=()=>folderSync(fs1,false);const fp=$('fpick');if(fp)fp.onclick=()=>folderSync(fs1,true);
  const ex=$('exp');if(ex)ex.onclick=()=>exportData(ex);const im=$('imp');if(im)im.onchange=()=>{if(im.files[0])importData(im.files[0])};
  const qi=$('q');qi.oninput=()=>{q=qi.value;const p=qi.selectionStart;renderList();const n=$('q');n.focus();n.setSelectionRange(p,p)};
 }
 function renderKunde(k){
  $('hT').firstChild.nodeValue=k.name;
  const di=dueInfo(k);
- const T=[['info','Übersicht'],['geraete','Geräte'],['wartung','Wartung'],['fotos','Fotos']];
+ const T=[['info','Übersicht'],['geraete','Geräte'],['wartung','Wartung'],['fotos','Fotos & Doks']];
  let body='';
  if(sub==='info'){
   body=`<div class="card"><h3>Kontakt<button class="small" data-ed="kunde">Bearbeiten</button></h3><dl class="kv">
@@ -416,6 +441,7 @@ function renderKunde(k){
    <dt>OneDrive</dt><dd>${esc(k.ordner||'–')}</dd>
    <dt>Wartung</dt><dd>alle ${esc(k.intervall||1)} Monat(e) · <span class="tag ${di.due?'a':''}">${esc(di.txt)}</span></dd></dl></div>
   <div class="card"><h3>Ansprechpartner<button class="small" data-ed="kontakt">+ Neu</button></h3>${(k.kontakte||[]).map(c=>`<div class="dev"><div class="ic">👤</div><div class="t"><b>${esc(c.name)}</b> <span class="meta">${esc(c.rolle||'')}</span><div class="meta">${c.tel?`<a href="tel:${esc(c.tel)}">${esc(c.tel)}</a>`:''} ${c.mail?`· <a href="mailto:${esc(c.mail)}">${esc(c.mail)}</a>`:''}</div></div><button class="small" data-ed="kontakt" data-id="${c.id}">✎</button></div>`).join('')||'<p class="empty">Noch keine Ansprechpartner.</p>'}</div>
+  ${infoExtra(k)}
   <div class="card"><h3>Software & Dienste</h3><dl class="kv">${[['ramicro','RA-MICRO'],['office','Office/M365'],['backup','Datensicherung'],['fernwartung','Fernwartung'],['telefonie','Telefonie'],['firewall','Firewall'],['av','Virenschutz']].map(([f,l])=>`<dt>${l}</dt><dd>${esc(k.sw?.[f]||'–')}</dd>`).join('')}</dl></div>
   <div class="card"><h3>Notizen</h3><p style="white-space:pre-wrap;margin:0">${esc(k.notiz||'–')}</p></div>
   <div class="acts"><button id="doku">Dokumentation kopieren</button><button class="danger" id="delK">Kunde löschen</button></div>`;
@@ -433,9 +459,9 @@ function renderKunde(k){
  }else{
   const PCS=pcSet();
   body=`<div class="card"><h3>Fotos & Typenschilder<label class="small primary" style="display:inline-grid;place-items:center;padding:0 14px;border-radius:10px;cursor:pointer">+ Foto<input type="file" id="fIn" accept="image/*" capture="environment" hidden></label></h3><p class="meta" id="fSt" style="margin:0 0 8px">Foto vom Typenschild, Router-Aufkleber oder Netzwerk-Plan – der Text wird automatisch erkannt.</p>
-  <div class="fotos">${(k.fotos||[]).map(f=>`<button class="foto" data-foto="${f.id}" style="padding:0;text-align:left">${PCS.has(f.id)?'<div style="aspect-ratio:4/3;display:grid;place-items:center;background:var(--mist);font-size:13px">☁ In OneDrive</div>':`<img data-src="${f.id}" alt="">`}<div>${esc(de(f.datum))}${f.text?' · Text erkannt':''}</div></button>`).join('')}</div></div>`;
+  <div class="fotos">${(k.fotos||[]).map(f=>`<button class="foto" data-foto="${f.id}" style="padding:0;text-align:left">${PCS.has(f.id)?'<div style="aspect-ratio:4/3;display:grid;place-items:center;background:var(--mist);font-size:13px">☁ In OneDrive</div>':`<img data-src="${f.id}" alt="">`}<div>${esc(de(f.datum))}${f.text?' · Text erkannt':''}</div></button>`).join('')}</div><div class="card"><h3>Dokumente</h3>${(k.dateien||[]).map(d=>`<div class="dev"><div class="ic">📄</div><div class="t"><b style="word-break:break-word">${esc(d.name)}</b><div class="meta">${esc(de(d.datum))} · ${PCS.has(d.id)?'☁ in OneDrive: '+esc(k.ordner||k.name)+'/KundenApp/Dokumente':'auf dem Handy, wird beim Abgleich verschoben'}</div></div>${PCS.has(d.id)?'':`<button class="small" data-doc="${d.id}">Öffnen</button>`}</div>`).join('')||'<p class="empty">Keine Dokumente. Startseite → „Dokumente & Fotos zuordnen“.</p>'}</div>`;
  }
- $('main').innerHTML=`<div class="bar"><button class="small" id="back">‹ Alle Kunden</button></div><h2 style="font-size:26px">${esc(k.name)}</h2><div class="meta">${esc(k.ort||'')}</div>
+ $('main').innerHTML=`<div class="bar"><button class="small" id="back">‹ Alle Kunden</button></div><h2 style="font-size:26px">${esc(k.name)} <button class="small" data-fav="1" aria-label="Favorit">${favs().has(k.id)?'★':'☆'}</button></h2><div class="meta">${esc(k.ort||'')}</div>
   <div class="tabs" role="tablist">${T.map(([t,l])=>`<button role="tab" data-sub="${t}" aria-selected="${t===sub}">${l}</button>`).join('')}</div>${body}`;
  document.querySelectorAll('img[data-src]').forEach(async im=>{im.src=await fotoUrl(im.dataset.src)});
 }
@@ -467,12 +493,47 @@ function editSub(k,kind,id){
  const dd=$('dDel');if(dd)dd.onclick=()=>{if(dd.dataset.s){arr.splice(arr.indexOf(it),1);k.u=Date.now();touch();$('dlg').close();render()}else{dd.dataset.s=1;dd.textContent='Wirklich löschen?'}};
 }
 function doku(k){
- const L=[`IT-DOKUMENTATION – ${k.name}`,`Stand: ${de(today())}`,'',`Adresse: ${[k.strasse,k.ort].filter(Boolean).join(', ')}`,`Telefon: ${k.tel||'–'} · E-Mail: ${k.mail||'–'}`,'','ANSPRECHPARTNER',...(k.kontakte||[]).map(c=>`- ${c.name}${c.rolle?' ('+c.rolle+')':''} ${c.tel||''} ${c.mail||''}`),'','SOFTWARE & DIENSTE',...Object.entries({'RA-MICRO':k.sw?.ramicro,'Office/M365':k.sw?.office,'Datensicherung':k.sw?.backup,'Fernwartung':k.sw?.fernwartung,'Telefonie':k.sw?.telefonie,'Firewall':k.sw?.firewall,'Virenschutz':k.sw?.av}).map(([a,b])=>`- ${a}: ${b||'–'}`),'','GERÄTE',...(k.geraete||[]).map(d=>`- ${dt(d.typ)[2]}: ${d.name||''} ${[d.hersteller,d.modell].filter(Boolean).join(' ')} ${d.ip?'['+d.ip+']':''} ${d.os||''} ${d.ver?'Version '+d.ver:''} ${d.mac?'MAC '+d.mac:''} ${d.sn?'S/N '+d.sn:''} ${d.user?'Benutzer '+d.user:''} ${d.standort||''}${d.geaendert?' (geändert '+de(d.geaendert)+')':''}`.replace(/\s+/g,' ')),'',`Letzte Wartung: ${de(lastDone(k))||'–'}`,k.notiz?'\nNOTIZEN\n'+k.notiz:'',...((k.log||[]).length?['','ÄNDERUNGEN',...k.log.slice(0,30).map(l=>`- ${de(l.d)}: ${l.t}`)]:[])];
+ const L=[`IT-DOKUMENTATION – ${k.name}`,`Stand: ${de(today())}`,'',`Adresse: ${[k.strasse,k.ort].filter(Boolean).join(', ')}`,`Telefon: ${k.tel||'–'} · E-Mail: ${k.mail||'–'}`,'','ANSPRECHPARTNER',...(k.kontakte||[]).map(c=>`- ${c.name}${c.rolle?' ('+c.rolle+')':''} ${c.tel||''} ${c.mail||''}`),'','SOFTWARE & DIENSTE',...Object.entries({'RA-MICRO':k.sw?.ramicro,'Office/M365':k.sw?.office,'Datensicherung':k.sw?.backup,'Fernwartung':k.sw?.fernwartung,'Telefonie':k.sw?.telefonie,'Firewall':k.sw?.firewall,'Virenschutz':k.sw?.av}).map(([a,b])=>`- ${a}: ${b||'–'}`),'','NETZWERK & INFOS',...NETZ.filter(([f])=>k.netz?.[f]).map(([f,l])=>`- ${l}: ${k.netz[f]}`),`- Letzte Datensicherung: ${de(k.backup?.letzte)||'–'}`,'',`AUSSTATTUNG (${ausstPct(k)} %)`,...AUSST.map(x=>`- [${k.ausst?.[x]?'x':' '}] ${x}`),'','GERÄTE',...(k.geraete||[]).map(d=>`- ${dt(d.typ)[2]}: ${d.name||''} ${[d.hersteller,d.modell].filter(Boolean).join(' ')} ${d.ip?'['+d.ip+']':''} ${d.os||''} ${d.ver?'Version '+d.ver:''} ${d.mac?'MAC '+d.mac:''} ${d.sn?'S/N '+d.sn:''} ${d.user?'Benutzer '+d.user:''} ${d.standort||''}${d.geaendert?' (geändert '+de(d.geaendert)+')':''}`.replace(/\s+/g,' ')),'',`Letzte Wartung: ${de(lastDone(k))||'–'}`,k.notiz?'\nNOTIZEN\n'+k.notiz:'',...((k.notizen||[]).length?['','EINSÄTZE',...k.notizen.slice(0,30).map(n=>`- ${de(n.datum)} ${n.von||''}–${n.bis||''}${n.min?' ('+hm(n.min)+')':''} ${n.wer||''}: ${n.text||''}${(n.ausl||[]).length?' | Auslagen: '+n.ausl.map(a=>a.b.toFixed(2)+' € '+a.t).join(', '):''}`.replace(/\s+/g,' '))]:[]),...((k.log||[]).length?['','ÄNDERUNGEN',...k.log.slice(0,30).map(l=>`- ${de(l.d)}: ${l.t}`)]:[])];
  return L.join('\n');
 }
 function mailText(k,t){
  const ok=t.checks.filter(c=>c.ok).map(c=>'- '+c.t).join('\n');
  return{s:`Regelmäßige IT-Wartung ${de(today())} – ${k.name}`,b:`Guten Tag${k.kontakte?.[0]?' '+k.kontakte[0].name:''},\n\nwir haben heute die regelmäßige Wartung Ihrer IT durchgeführt:\n\n${ok||'- (noch keine Punkte abgehakt)'}\n\nBitte denken Sie daran, die externe Datensicherung regelmäßig zu wechseln bzw. zu prüfen.\n${t.notiz?'\nHinweis: '+t.notiz+'\n':''}\nBei Fragen melden Sie sich gern.\n\nViele Grüße\nJaouher Mselmi\nK2L GmbH`};
+}
+const NETZ=[['subnetz','Subnetz'],['gateway','Gateway'],['internet','Internet / Provider'],['m365','Microsoft 365 (Tenant)'],['ramicroPfad','RA-MICRO-Pfad'],['starface','STARFACE'],['sicherungZiel','Sicherungsziel'],['vorort','Zugang vor Ort']];
+const AUSST=['Server','NAS','Firewall','USV','WLAN','Switch','Drucker/Scanner','STARFACE','RA-MICRO','Microsoft 365','Externe Datensicherung','Virenschutz','Riverbird-Fernwartung','Passwörter in KeePassXC','Netzwerkplan'];
+const ausstPct=k=>{const a=k.ausst||{};return Math.round(AUSST.filter(x=>a[x]).length*100/AUSST.length)};
+const bkAlt=k=>{const l=k.backup?.letzte;return l?Math.round((Date.parse(today())-Date.parse(l))/864e5):null};
+const favs=()=>new Set(JSON.parse(LS.get('k_fav')||'[]'));
+const minDiff=(a,b)=>{const m=s=>{const[x,y]=String(s||'').split(':').map(Number);return x*60+(y||0)};let d=m(b)-m(a);if(d<0)d+=1440;return d};
+const hm=m=>`${Math.floor(m/60)}:${String(m%60).padStart(2,'0')} h`;
+const nowHM=()=>{const d=new Date();return `${pad(d.getHours())}:${pad(d.getMinutes())}`};
+function einsatzDlg(k){
+ const st=LS.get('k_ein_'+k.id);const von=st?new Date(+st):null;
+ dlg(`<h3>Einsatz bei ${esc(k.name)}</h3>${fld('datum','Datum',today(),{half:1})}${fld('von','Von',von?`${pad(von.getHours())}:${pad(von.getMinutes())}`:'',{half:1,ph:'08:30'})}${fld('bis','Bis',nowHM(),{half:1})}${fld('wer','Wer',LS.get('k_wer')||'JM',{half:1})}${fld('text','Was wurde gemacht?','',{ta:4})}${fld('ausl','Auslagen (je Zeile: Betrag Text, z. B. „8,50 Parken“)','',{ta:2})}`,f=>{
+  const min=f.von&&f.bis?minDiff(f.von,f.bis):0;
+  const ausl=String(f.ausl||'').split(/\n/).map(z=>z.trim()).filter(Boolean).map(z=>{const m=z.match(/^([\d.,]+)\s*€?\s*(.*)$/);return m?{b:+m[1].replace(',','.'),t:m[2]||'Auslage'}:{b:0,t:z}});
+  (k.notizen||(k.notizen=[])).unshift({id:uid(),datum:f.datum||today(),von:f.von,bis:f.bis,min,wer:f.wer,text:f.text,ausl,smart:false,abger:false});
+  LS.del('k_ein_'+k.id);LS.set('k_wer',f.wer||'');logK(k,`Einsatz ${de(f.datum)}${min?' '+hm(min):''}`);k.u=Date.now();touch();render()});
+}
+function stundenDlg(){
+ const rows=[];for(const k of D.kunden)for(const n of k.notizen||[])rows.push([k,n]);rows.sort((a,b)=>(b[1].datum||'').localeCompare(a[1].datum||''));
+ const offMin=rows.filter(([,n])=>!n.smart).reduce((a,[,n])=>a+(n.min||0),0),offA=rows.filter(([,n])=>!n.abger).reduce((a,[,n])=>a+(n.ausl||[]).reduce((x,y)=>x+(y.b||0),0),0);
+ dlg(`<h3>Meine Stunden & Auslagen</h3><p class="meta">Offen für SmartTime: <b>${hm(offMin)}</b> · offene Auslagen: <b>${offA.toFixed(2).replace('.',',')} €</b></p>${rows.slice(0,60).map(([k,n])=>`<div class="dev" style="align-items:flex-start"><div class="t" style="flex:1"><b>${esc(k.name)}</b> <span class="meta">${esc(de(n.datum))} ${esc(n.von||'')}–${esc(n.bis||'')} ${n.min?'· '+hm(n.min):''}</span><div class="meta">${esc(n.text||'')}${(n.ausl||[]).length?' · 💶 '+n.ausl.map(a=>a.b.toFixed(2).replace('.',',')+' € '+esc(a.t)).join(', '):''}</div><label class="meta"><input type="checkbox" data-sm="${k.id}|${n.id}" ${n.smart?'checked':''}> in SmartTime</label> <label class="meta"><input type="checkbox" data-ab="${k.id}|${n.id}" ${n.abger?'checked':''}> abgerechnet</label></div></div>`).join('')||'<p class="empty">Noch keine Einsätze.</p>'}`,()=>{});
+ $('dlg').querySelector('.btns .primary').textContent='Fertig';
+ $('dlg').querySelectorAll('input[data-sm],input[data-ab]').forEach(c=>c.onchange=()=>{const[kid,nid]=(c.dataset.sm||c.dataset.ab).split('|');const k=K(kid),n=k&&(k.notizen||[]).find(x=>x.id===nid);if(!n)return;if(c.dataset.sm)n.smart=c.checked;else n.abger=c.checked;k.u=Date.now();touch()});
+}
+function netzDlg(k){
+ const n=k.netz||{};dlg(`<h3>Netzwerk & Infos</h3>${NETZ.map(([f,l])=>fld(f,l,n[f]||'',{half:1})).join('')}${fld('bkLetzte','Letzte erfolgreiche Sicherung',k.backup?.letzte||'',{half:1,ph:'JJJJ-MM-TT'})}`,f=>{
+  k.netz={};for(const[x]of NETZ)if(f[x])k.netz[x]=f[x].trim();k.backup={...(k.backup||{}),letzte:(f.bkLetzte||'').trim()};k.u=Date.now();touch();render()});
+ const i=$('dlg').querySelector('[name=bkLetzte]');if(i)i.type='date';
+}
+function infoExtra(k){
+ const n=k.netz||{},a=k.ausst||{},pct=ausstPct(k),bd=bkAlt(k),lauf=LS.get('k_ein_'+k.id),ns=(k.notizen||[]).slice(0,5);
+ return `<div class="card"><h3>Netzwerk & Infos<button class="small" data-nz="1">Bearbeiten</button></h3><dl class="kv">${NETZ.filter(([f])=>n[f]).map(([f,l])=>`<dt>${l}</dt><dd>${esc(n[f])}</dd>`).join('')||'<dt>–</dt><dd>Noch nichts eingetragen</dd>'}
+  <dt>Datensicherung</dt><dd>${bd==null?'–':`zuletzt ${esc(de(k.backup.letzte))} <span class="tag ${bd>7?'a':''}">${bd===0?'heute':'vor '+bd+' Tag(en)'}</span>`} <button class="small" data-bk="1">Heute geprüft ✓</button></dd></dl></div>
+ <div class="card"><h3>Ausstattung<span class="tag">${pct} %</span></h3><div class="chips">${AUSST.map(x=>`<button class="chip" data-au="${esc(x)}" aria-pressed="${!!a[x]}">${a[x]?'✓ ':''}${esc(x)}</button>`).join('')}</div></div>
+ <div class="card"><h3>Einsätze & Notizen<button class="small ${lauf?'primary':''}" data-ein="${lauf?'stop':'start'}">${lauf?'⏹ Beenden':'▶ Einsatz starten'}</button></h3>${lauf?`<p class="meta">läuft seit ${new Date(+lauf).toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})}</p>`:''}${ns.map(x=>`<div class="dev"><div class="ic">⏱</div><div class="t"><b>${esc(de(x.datum))}</b> <span class="meta">${x.min?hm(x.min):''}${x.smart?' · SmartTime ✓':''}</span><div class="meta">${esc(x.text||'')}</div></div></div>`).join('')||'<p class="empty">Noch keine Einsätze.</p>'}<button class="small" data-std="1" style="margin-top:8px">Alle Stunden & Auslagen</button></div>`;
 }
 /* ================= Ereignisse ================= */
 $('main').addEventListener('click',async e=>{
@@ -493,6 +554,14 @@ $('main').addEventListener('click',async e=>{
   dlg(`<h3>Kunden-Mail</h3>${fld('an','An',k.kontakte?.[0]?.mail||k.mail||'')}${fld('s','Betreff',mt.s)}${fld('b','Text',mt.b,{ta:12})}<a class="primary" id="mOpen" style="display:block;text-align:center;padding:12px;border-radius:10px;text-decoration:none" href="#">In Mail-App öffnen</a>`,f=>{navigator.clipboard?.writeText(f.b).catch(()=>{})});
   const a=$('mOpen');a.onclick=ev=>{const f=new FormData(a.closest('form'));a.href=`mailto:${encodeURIComponent(f.get('an'))}?subject=${encodeURIComponent(f.get('s'))}&body=${encodeURIComponent(f.get('b'))}`};
   $('dlg').querySelector('.btns .primary').textContent='Text kopieren';}
+ else if(b.dataset.nz)netzDlg(k);
+ else if(b.dataset.bk){k.backup={...(k.backup||{}),letzte:today()};logK(k,'Datensicherung geprüft');k.u=Date.now();touch();render()}
+ else if(b.dataset.au){const a=k.ausst||(k.ausst={});a[b.dataset.au]=!a[b.dataset.au];k.u=Date.now();touch();render()}
+ else if(b.dataset.ein==='start'){LS.set('k_ein_'+k.id,String(Date.now()));render()}
+ else if(b.dataset.ein==='stop')einsatzDlg(k);
+ else if(b.dataset.std)stundenDlg();
+ else if(b.dataset.fav){const f=favs();f.has(k.id)?f.delete(k.id):f.add(k.id);LS.set('k_fav',JSON.stringify([...f]));render()}
+ else if(b.dataset.doc){const d=(k.dateien||[]).find(x=>x.id===b.dataset.doc);const bl=d&&await IDB.get(d.id);if(bl){const u=URL.createObjectURL(bl);window.open(u,'_blank');setTimeout(()=>URL.revokeObjectURL(u),60e3)}}
  else if(b.dataset.foto){const f=k.fotos.find(x=>x.id===b.dataset.foto);const pd=parseDev(f.text||''),ips=pd.ips,sn=pd.sn;const pz=[pd.hersteller,pd.modell,pd.name,pd.os,pd.ip,pd.mac&&'MAC '+pd.mac,sn&&'S/N '+sn,pd.user&&'Benutzer '+pd.user].filter(Boolean);
   dlg(`<h3>Foto vom ${esc(de(f.datum))}</h3><img src="${await fotoUrl(f.id)}" alt="" style="width:100%;border-radius:12px">${pcSet().has(f.id)?`<p class="meta">Original liegt in OneDrive: ${esc(k.ordner||k.name)}/KundenApp/Fotos</p>`:''}${f.text?`<div><b>Erkannter Text</b><pre class="ocr">${esc(f.text)}</pre>${pz.length?`<p class="meta">Erkannt: ${pz.map(esc).join(' · ')}</p><button type="button" id="toDev">In Doku übernehmen</button>`:''}</div>`:'<p class="meta">Kein Text erkannt.</p>'}<button type="button" class="danger" id="fDel">Foto löschen</button>`,()=>{});
   $('dlg').querySelector('.btns .primary').hidden=true;
