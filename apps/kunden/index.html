@@ -178,9 +178,20 @@ function merge(a,b){
  const m=new Map();for(const x of[...(a.kunden||[]),...(b.kunden||[])]){const c=m.get(x.id);if(!c||(x.u||0)>(c.u||0))m.set(x.id,x)}
  out.kunden=[...m.values()].filter(x=>!(out.deleted[x.id]>=(x.u||0)));return out;
 }
+/* Doppelte Kunden (gleicher OneDrive-Ordner bzw. gleicher Name) zusammenführen – nichts geht verloren */
+function dedupe(d){
+ const key=k=>(k.ordner||k.name||'').trim().toLowerCase(),by=new Map();let n=0;
+ for(const k of [...d.kunden]){const kk=key(k);if(!kk)continue;const a=by.get(kk);if(!a){by.set(kk,k);continue}
+  const [keep,drop]=((a.fotos||[]).length+(a.dateien||[]).length+(a.notizen||[]).length+(a.geraete||[]).length+(a.notiz?1:0))>=((k.fotos||[]).length+(k.dateien||[]).length+(k.notizen||[]).length+(k.geraete||[]).length+(k.notiz?1:0))?[a,k]:[k,a];
+  for(const f of ['fotos','dateien','notizen','geraete','kontakte','tickets','log']){const ids=new Set((keep[f]||[]).map(x=>x.id));for(const x of drop[f]||[])if(!x.id||!ids.has(x.id))(keep[f]||(keep[f]=[])).push(x)}
+  if(drop.notiz&&drop.notiz!==keep.notiz)keep.notiz=[keep.notiz,drop.notiz].filter(Boolean).join('\n');
+  for(const f of ['strasse','ort','tel','mail','ordner'])if(!keep[f]&&drop[f])keep[f]=drop[f];
+  keep.u=Date.now();d.deleted[drop.id]=Date.now();d.kunden=d.kunden.filter(x=>x!==drop);by.set(kk,keep);n++}
+ return n;
+}
 function setSync(t){$('sync').textContent=t}
 async function load(){
- const local=JSON.parse(LS.get('k_data')||'null');if(local)D=local;
+ const local=JSON.parse(LS.get('k_data')||'null');if(local){D=local;if(dedupe(D))LS.set('k_data',JSON.stringify(D))}
  if(DEMO){setSync('Offline gespeichert');return}
  try{
   const r=await g(FILE+':/content');
@@ -305,7 +316,7 @@ async function exportData(btn){
 async function importData(file){
  try{
   const j=JSON.parse(await file.text());if(!j||j.app!=='Kunden'||!j.daten)throw new Error('Keine Kunden-Sicherung');
-  const vorher=D.kunden.length;D=merge(D,j.daten);
+  const vorher=D.kunden.length;D=merge(D,j.daten);dedupe(D);
   let n=0;for(const[id,u]of Object.entries(j.fotos||{})){try{if(!(await IDB.get(id))){await IDB.put(id,await (await fetch(u)).blob());n++}}catch(e){}}
   const mv=await moveToPC(j.imPC);
   LS.set('k_lastimp',String(Date.now()));touch();render();
