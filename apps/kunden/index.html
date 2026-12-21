@@ -50,6 +50,7 @@ input,select,textarea{width:100%;min-height:44px;border:1px solid var(--line);bo
 .top button{background:transparent;color:#fff;border-color:#2c303a;min-height:38px;font-size:14px}
 </style>
 <header class="top"><div class="wrap"><img src="icon-192.png" alt=""><h1 id="hT">Kunden<small id="sync">Lade …</small></h1><button id="bLock" aria-label="Sperren">🔒</button><button id="bAcc">Menü</button></div></header>
+<div id="syncBar" hidden style="position:sticky;top:0;z-index:5;background:#0e9f8f;color:#fff;padding:10px 16px;display:none;align-items:center;gap:10px;font-size:14px"><span style="flex:1" id="syncTxt"></span><button id="syncGo" style="background:#fff;color:#0b7f74;border:0;border-radius:10px;padding:8px 12px;font-weight:700">Jetzt sichern</button></div>
 
 <style>
 main{padding:16px 0 80px}
@@ -188,7 +189,11 @@ async function load(){
   LS.set('k_data',JSON.stringify(D));setSync('OneDrive ✓');if(dirty)save();
  }catch(e){if(e.auth){showLogin();return}setSync('Offline – lokal gespeichert')}
 }
-function touch(){dirty=true;LS.set('k_data',JSON.stringify(D));save()}
+/* Erinnerung: sobald Internet da ist und es ungesicherte Änderungen gibt -> mit einem Tipp nach OneDrive sichern */
+function syncBar(){const bar=document.getElementById('syncBar');if(!bar||!DEMO)return;const offen=(+LS.get('k_chg')||0)>(+LS.get('k_lastexp')||0)&&D.kunden.length;
+ const zeig=!!(offen&&navigator.onLine);bar.hidden=!zeig;bar.style.display=zeig?'flex':'none';if(zeig)document.getElementById('syncTxt').textContent='Internet da – neue Änderungen noch nicht in OneDrive.'}
+addEventListener('online',syncBar);addEventListener('offline',syncBar);document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncBar()});
+function touch(){dirty=true;LS.set('k_chg',String(Date.now()));setTimeout(syncBar,50);LS.set('k_data',JSON.stringify(D));save()}
 let tS;function save(){clearTimeout(tS);tS=setTimeout(doSave,800)}
 async function doSave(){
  if(DEMO){dirty=false;return}
@@ -295,7 +300,7 @@ async function exportData(btn){
   else{const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=name;document.body.appendChild(a);a.click();a.remove()}
   LS.set('k_lastexp',String(Date.now()));btn.textContent='Gesichert ✓';
  }catch(e){btn.textContent='Sichern fehlgeschlagen'}
- finally{btn.disabled=false;setTimeout(renderList,1800)}
+ finally{btn.disabled=false;setTimeout(()=>{render();syncBar()},1800)}
 }
 async function importData(file){
  try{
@@ -610,13 +615,14 @@ function lock(){if(mbOk()){$('lock').hidden=true;mbKeep();return}$('lock').hidde
 $('bLock').onclick=()=>{$('lock').hidden=false;try{localStorage.removeItem('mb_until')}catch(e){}location.replace('../')};
 document.addEventListener('visibilitychange',()=>{if(document.hidden){if($('lock').hidden)mbKeep()}else if(!mbOk())lock()});
 setInterval(()=>{if(!document.hidden&&$('lock').hidden)mbKeep()},30e3);
+document.getElementById('syncGo').onclick=async()=>{const b=document.getElementById('syncGo');await exportData(b);b.textContent='Jetzt sichern';syncBar()};
 /* ================= Start ================= */
 (async()=>{
  lock();
  Auth.load();
  try{await Auth.handleRedirect()}catch(e){setSync(e.message)}
  if(!DEMO&&!(await Auth.access())){const loc=JSON.parse(LS.get('k_data')||'null');if(loc)D=loc;showLogin();return}
- render();await load();render();
+ render();await load();render();syncBar();
 })();
 }
 </script>
