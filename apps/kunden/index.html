@@ -468,7 +468,7 @@ function renderKunde(k){
   body+=`<div class="card"><h3>Verlauf</h3>${done.map(t=>`<div class="dev"><div class="ic">✅</div><div class="t"><b>${esc(de(t.done))}</b><div class="meta">${t.checks.filter(c=>c.ok).length}/${t.checks.length} Punkte${t.notiz?' · '+esc(t.notiz):''}</div></div></div>`).join('')||'<p class="empty">Noch keine abgeschlossene Wartung.</p>'}</div>`;
  }else{
   const PCS=pcSet();
-  body=`<div class="card"><h3>Fotos & Typenschilder<label class="small primary" style="display:inline-grid;place-items:center;padding:0 14px;border-radius:10px;cursor:pointer">+ Foto<input type="file" id="fIn" accept="image/*" capture="environment" hidden></label></h3><p class="meta" id="fSt" style="margin:0 0 8px">Foto vom Typenschild, Router-Aufkleber oder Netzwerk-Plan – der Text wird automatisch erkannt.</p>
+  body=`<div class="card"><h3>Fotos & Doks<span style="display:flex;gap:6px"><label class="small primary" style="display:inline-grid;place-items:center;padding:0 12px;border-radius:10px;cursor:pointer">📷 Foto<input type="file" id="fCam" accept="image/*" capture="environment" hidden></label><label class="small" style="display:inline-grid;place-items:center;padding:0 12px;border:1px solid var(--line);border-radius:10px;cursor:pointer">🖼️ Import<input type="file" id="fIn" multiple hidden></label></span></h3><p class="meta" id="fSt" style="margin:0 0 8px">Foto vom Typenschild, Router-Aufkleber oder Netzwerk-Plan – der Text wird automatisch erkannt.</p>
   <div class="fotos">${(k.fotos||[]).map(f=>`<button class="foto" data-foto="${f.id}" style="padding:0;text-align:left">${PCS.has(f.id)?'<div style="aspect-ratio:4/3;display:grid;place-items:center;background:var(--mist);font-size:13px">☁ In OneDrive</div>':`<img data-src="${f.id}" alt="">`}<div>${esc(de(f.datum))}${f.text?' · Text erkannt':''}</div></button>`).join('')}</div><div class="card"><h3>Dokumente</h3>${(k.dateien||[]).map(d=>`<div class="dev"><div class="ic">📄</div><div class="t"><b style="word-break:break-word">${esc(d.name)}</b><div class="meta">${esc(de(d.datum))} · ${PCS.has(d.id)?'☁ in OneDrive: '+esc(k.ordner||k.name)+'/KundenApp/Dokumente':'auf dem Handy, wird beim Abgleich verschoben'}</div></div>${PCS.has(d.id)?'':`<button class="small" data-doc="${d.id}">Öffnen</button>`}</div>`).join('')||'<p class="empty">Keine Dokumente. Startseite → „Dokumente & Fotos zuordnen“.</p>'}</div>`;
  }
  $('main').innerHTML=`<div class="bar"><button class="small" id="back">‹ Alle Kunden</button></div><h2 style="font-size:26px">${esc(k.name)} <button class="small" data-fav="1" aria-label="Favorit">${favs().has(k.id)?'★':'☆'}</button></h2><div class="meta">${esc(k.ort||'')}</div>
@@ -581,16 +581,21 @@ $('main').addEventListener('click',async e=>{
 $('main').addEventListener('change',async e=>{
  const m=(location.hash||'').match(/^#\/k\/([\w]+)/);const k=m&&K(m[1]);if(!k)return;
  if(e.target.dataset.c!=null){const t=openTicket(k);t.checks[+e.target.dataset.c].ok=e.target.checked;t.notiz=$('tn')?.value||t.notiz;k.u=Date.now();touch()}
- if(e.target.id==='fIn'&&e.target.files[0]){
-  const st=$('fSt'),file=e.target.files[0];st.textContent='Foto wird gespeichert …';
-  try{const blob=await shrink(file);const f={id:uid(),datum:today(),text:''};await putFoto(f.id,blob);(k.fotos||(k.fotos=[])).unshift(f);k.u=Date.now();touch();render();
-   const s2=()=>$('fSt');s2()&&(s2().textContent='Text wird erkannt … 0 %');
-   try{f.text=await ocr(blob,p=>s2()&&(s2().textContent=`Text wird erkannt … ${p} %`));const r=applyDev(k,parseDev(f.text),'Foto '+de(f.datum));if(r)f.dev=r.d.id;k.u=Date.now();touch();render();s2()&&(s2().textContent=r?r.msg+' ✓ – Doku ist aktualisiert.':'Fertig – kein Gerät erkannt. Foto antippen, um den Text zu sehen.')}catch(x){s2()&&(s2().textContent='Foto gespeichert (Texterkennung nicht möglich).')}
-  }catch(x){st.textContent='Foto konnte nicht gespeichert werden.'}
+ if((e.target.id==='fIn'||e.target.id==='fCam')&&e.target.files.length){
+  const files=[...e.target.files];const s2=()=>$('fSt');const say=t=>{const x=s2();if(x)x.textContent=t};let n=0,ger=[];
+  for(const file of files){n++;const pre=files.length>1?`(${n}/${files.length}) `:'';
+   try{
+    if(!/^image\//.test(file.type)){const d={id:uid(),name:file.name,typ:file.type,size:file.size,datum:today()};await IDB.put(d.id,file);(k.dateien||(k.dateien=[])).unshift(d);logK(k,`Dokument „${file.name}“ hinzugefügt`);k.u=Date.now();touch();render();say(pre+'Dokument gespeichert');continue}
+    say(pre+'Foto wird gespeichert …');
+    const blob=await shrink(file);const f={id:uid(),datum:today(),text:''};await putFoto(f.id,blob);(k.fotos||(k.fotos=[])).unshift(f);k.u=Date.now();touch();render();
+    try{f.text=await ocr(blob,p=>say(`${pre}Text wird erkannt … ${p} %`));const r=applyDev(k,parseDev(f.text),'Foto '+de(f.datum));if(r){f.dev=r.d.id;ger.push(r.msg)}k.u=Date.now();touch();render()}catch(x){}
+   }catch(x){say(pre+'Datei konnte nicht gespeichert werden.')}
+  }
+  say(`Fertig: ${files.length} Datei(en) gespeichert${ger.length?' · '+ger.join(' · '):''}.`);
  }
 });
 $('main').addEventListener('input',e=>{if(e.target.id==='kNotiz'){const m=location.hash.match(/^#\/k\/([\w]+)/);const k=m&&K(m[1]);if(k){k.notiz=e.target.value;k.u=Date.now();clearTimeout(window._nt);window._nt=setTimeout(touch,400)}return}if(e.target.id==='tn'){const m=location.hash.match(/^#\/k\/([\w]+)/);const k=m&&K(m[1]);const t=k&&openTicket(k);if(t){t.notiz=e.target.value;k.u=Date.now();touch()}}});
-$('fab').onclick=()=>{const m=(location.hash||'').match(/^#\/k\/([\w]+)/);const k=m&&K(m[1]);if(!k)return editKunde();if(sub==='kontakte'||sub==='info')editSub(k,'kontakt');else if(sub==='fotos')$('fIn')?.click();else if(sub==='notizen')einsatzDlg(k);else if(sub==='wartung')$('tNew')?.click();else editSub(k,'geraet')};
+$('fab').onclick=()=>{const m=(location.hash||'').match(/^#\/k\/([\w]+)/);const k=m&&K(m[1]);if(!k)return editKunde();if(sub==='kontakte'||sub==='info')editSub(k,'kontakt');else if(sub==='fotos'){dlg('<h3>Hinzufügen</h3><button type="button" class="primary" id="chCam" style="width:100%;margin-bottom:8px">📷 Foto aufnehmen</button><button type="button" id="chImp" style="width:100%">🖼️ Aus Galerie / Dateien importieren</button>',()=>{});$('dlg').querySelector('.btns .primary').hidden=true;$('chCam').onclick=()=>{$('dlg').close();$('fCam')?.click()};$('chImp').onclick=()=>{$('dlg').close();$('fIn')?.click()}}else if(sub==='notizen')einsatzDlg(k);else if(sub==='wartung')$('tNew')?.click();else editSub(k,'geraet')};
 addEventListener('hashchange',render);
 $('bAcc').onclick=()=>{if(DEMO){dlg('<h3>Offline-Modus</h3><p>Die Daten liegen auf diesem Gerät. Abgleich mit „Sichern“ und „Laden“ auf der Startseite über eine Datei in deinem OneDrive.</p><button type="button" class="primary" id="upd">App aktualisieren</button><button type="button" id="voll">'+(LS.get('k_voll')==='1'?'Handy-Ansicht (nur Fotos & Notizen)':'Alle Funktionen anzeigen (wie am PC)')+'</button><p class="meta">Lädt die neueste Version. Deine Daten bleiben erhalten.</p>',()=>{});const vb=$('voll');if(vb)vb.onclick=()=>{LS.get('k_voll')==='1'?LS.del('k_voll'):LS.set('k_voll','1');$('dlg').close();render()};$('upd').onclick=async()=>{try{const r=await caches?.keys?.();for(const k of r||[])await caches.delete(k)}catch(e){}location.replace(location.pathname+'?v='+Date.now()+location.hash)};return}
  dlg(`<h3>Microsoft-Konto</h3><p class="meta">Daten: OneDrive → Apps → Kunden</p><button type="button" id="lo">Abmelden</button>`,()=>{});$('lo').onclick=()=>Auth.logout()};
