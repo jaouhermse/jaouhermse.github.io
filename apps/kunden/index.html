@@ -32,14 +32,8 @@ input,select,textarea{width:100%;min-height:44px;border:1px solid var(--line);bo
 <body>
 
 <style>
-#lock{position:fixed;inset:0;z-index:20;background:var(--hd);color:#fff;display:grid;place-items:center;padding:24px}
-#lock[hidden]{display:none}
-#lock .box{width:min(100%,320px);text-align:center;display:grid;gap:12px}
-#lock img{width:84px;height:84px;border-radius:20px;margin:0 auto}
-#lock input{text-align:center;font-size:24px;letter-spacing:8px;background:#fff;color:#111;border:0}
-#lock p{margin:0;font-size:14px;min-height:1.4em;color:#c9ced8}
 </style>
-<div id="lock"><div class="box"><img src="../icon-192.png" alt=""><p>Mein Bereich wird geöffnet …</p></div></div>
+
 
 <style>
 .top{background:var(--hd);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 0 14px;position:sticky;top:0;z-index:5}
@@ -110,6 +104,7 @@ pre.ocr{white-space:pre-wrap;font-size:13px;background:var(--mist);border-radius
 <button class="fab primary" id="fab" aria-label="Neuer Kunde">+</button>
 <dialog id="dlg"></dialog>
 
+<script src="../mb.js"></script>
 <script>
 {
 /* ================= Einstellungen ================= */
@@ -191,20 +186,39 @@ function dedupe(d){
 }
 function setSync(t){$('sync').textContent=t}
 async function load(){
- const local=JSON.parse(LS.get('k_data')||'null');if(local){D=local;if(dedupe(D))LS.set('k_data',JSON.stringify(D))}
+ /* verschlüsselten Stand lesen; alten unverschlüsselten Stand einmalig übernehmen */
+ const enc=LS.get('k_enc'),alt=LS.get('k_data');
+ if(enc)D=JSON.parse(await MB.decText(enc));
+ if(alt)D=enc?merge(D,JSON.parse(alt)):JSON.parse(alt);
+ const zus=dedupe(D);bereit=true;
+ if(alt||zus){await saveLocal();if(alt&&await MB.decText(LS.get('k_enc'))===JSON.stringify(D))LS.del('k_data')}
  if(DEMO){setSync('Offline gespeichert');return}
  try{
   const r=await g(FILE+':/content');
   if(r.status===404){etag=null;if(D.kunden.length)dirty=true}else if(r.ok){const meta=await g(FILE);etag=(await meta.json()).eTag;const remote=await r.json();const before=JSON.stringify(remote.kunden||[]);D=merge(D,remote);if(JSON.stringify(D.kunden)!==before)dirty=true}
   else throw new Error('OneDrive '+r.status);
-  LS.set('k_data',JSON.stringify(D));setSync('OneDrive ✓');if(dirty)save();
+  saveLocal();setSync('OneDrive ✓');if(dirty)save();
  }catch(e){if(e.auth){showLogin();return}setSync('Offline – lokal gespeichert')}
 }
 /* Erinnerung: sobald Internet da ist und es ungesicherte Änderungen gibt -> mit einem Tipp nach OneDrive sichern */
 function syncBar(){const bar=document.getElementById('syncBar');if(!bar||!DEMO)return;const offen=(+LS.get('k_chg')||0)>(+LS.get('k_lastexp')||0)&&D.kunden.length;
  const zeig=!!(offen&&navigator.onLine);bar.hidden=!zeig;bar.style.display=zeig?'flex':'none';if(zeig)document.getElementById('syncTxt').textContent='Internet da – neue Änderungen noch nicht in OneDrive.'}
 addEventListener('online',syncBar);addEventListener('offline',syncBar);document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncBar()});
-function touch(){dirty=true;LS.set('k_chg',String(Date.now()));setTimeout(syncBar,50);LS.set('k_data',JSON.stringify(D));save()}
+/* Kundendaten verschlüsselt auf dem Gerät speichern */
+let bereit=false,svN=0;
+async function saveLocal(){
+ if(!bereit)return;const n=++svN;
+ try{const e=await MB.encText(JSON.stringify(D));if(n===svN)localStorage.setItem('k_enc',e)}
+ catch(e){setSync('⚠ Speichern fehlgeschlagen');alertBox('Die Änderung konnte auf diesem Gerät nicht gespeichert werden. Bitte jetzt in OneDrive sichern.')}
+}
+/* Fotos und Dokumente von früher nachträglich verschlüsseln */
+async function encryptOld(){
+ if(LS.get('k_idbenc')==='1')return;
+ try{for(const id of await IDB.op('readonly',s=>s.getAllKeys())){const v=await IDB.raw(id);if(!(v instanceof Blob))continue;
+   const o=await MB.encBlob(v);if((await MB.decBlob(o)).size!==v.size)throw new Error('Prüfung');await IDB.op('readwrite',s=>s.put(o,id))}
+  LS.set('k_idbenc','1')}catch(e){console.warn('Fotos verschlüsseln',e)}
+}
+function touch(){dirty=true;LS.set('k_chg',String(Date.now()));setTimeout(syncBar,50);saveLocal();save()}
 let tS;function save(){clearTimeout(tS);tS=setTimeout(doSave,800)}
 async function doSave(){
  if(DEMO){dirty=false;return}
@@ -213,7 +227,7 @@ async function doSave(){
   let r=await g(FILE+':/content',{method:'PUT',headers:{'Content-Type':'application/json',...(etag?{'If-Match':etag}:{})},body:JSON.stringify(D)});
   if(r.status===412){const cur=await (await g(FILE+':/content')).json();D=merge(D,cur);etag=(await (await g(FILE)).json()).eTag;r=await g(FILE+':/content',{method:'PUT',headers:{'Content-Type':'application/json','If-Match':etag},body:JSON.stringify(D)});render()}
   if(!r.ok)throw new Error('OneDrive '+r.status);
-  etag=(await r.json()).eTag;dirty=false;LS.set('k_data',JSON.stringify(D));setSync('OneDrive ✓ '+new Date().toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'}));
+  etag=(await r.json()).eTag;dirty=false;saveLocal();setSync('OneDrive ✓ '+new Date().toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'}));
  }catch(e){setSync(e.auth?'Bitte neu anmelden':'Nicht gespeichert – später erneut');if(e.auth)showLogin()}
  saving=false;if(again){again=false;doSave()}
 }
@@ -221,7 +235,9 @@ async function doSave(){
 const fotoCache={};
 const IDB={p:null,db(){return this.p||(this.p=new Promise((ok,no)=>{const r=indexedDB.open('kunden',1);r.onupgradeneeded=()=>r.result.createObjectStore('fotos');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}))},
  async op(mode,fn){const d=await this.db();return new Promise((ok,no)=>{const t=d.transaction('fotos',mode);const r=fn(t.objectStore('fotos'));t.oncomplete=()=>ok(r&&r.result);t.onerror=()=>no(t.error)})},
- get(id){return this.op('readonly',s=>s.get(id))},put(id,b){return this.op('readwrite',s=>s.put(b,id))},del(id){return this.op('readwrite',s=>s.delete(id))}};
+ raw(id){return this.op('readonly',s=>s.get(id))},
+ async get(id){const v=await this.raw(id);return v&&v.mb?MB.decBlob(v):v},
+ async put(id,b){const v=b instanceof Blob?await MB.encBlob(b):b;return this.op('readwrite',s=>s.put(v,id))},del(id){return this.op('readwrite',s=>s.delete(id))}};
 async function shrink(file){
  if(!/^image\//.test(file.type))return file;
  const img=await createImageBitmap(file);const s=Math.min(1,1600/Math.max(img.width,img.height));
@@ -302,7 +318,7 @@ function applyDev(k,p,quelle){
 /* ================= Sichern / Laden (OneDrive per Datei) ================= */
 const toDataURL=b=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(b)});
 async function exportData(btn){
- btn.disabled=true;btn.textContent='Erstelle Datei …';
+ btn.disabled=true;btn.textContent='Erstelle Datei …';MB.grace(10*60e3);
  try{
   const fotos={};for(const k of D.kunden)for(const f of [...(k.fotos||[]),...(k.dateien||[])]){try{const b=await IDB.get(f.id);if(b)fotos[f.id]=await toDataURL(b)}catch(e){}}
   const d=new Date(),name=`kunden-${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}_${pad(d.getHours())}${pad(d.getMinutes())}.json`;
@@ -621,27 +637,24 @@ $('main').addEventListener('change',async e=>{
 $('main').addEventListener('input',e=>{if(e.target.id==='kNotiz'){const m=location.hash.match(/^#\/k\/([\w]+)/);const k=m&&K(m[1]);if(k){k.notiz=e.target.value;k.u=Date.now();clearTimeout(window._nt);window._nt=setTimeout(touch,400)}return}if(e.target.id==='tn'){const m=location.hash.match(/^#\/k\/([\w]+)/);const k=m&&K(m[1]);const t=k&&openTicket(k);if(t){t.notiz=e.target.value;k.u=Date.now();touch()}}});
 $('fab').onclick=()=>{const m=(location.hash||'').match(/^#\/k\/([\w]+)/);const k=m&&K(m[1]);if(!k)return editKunde();if(sub==='kontakte'||sub==='info')editSub(k,'kontakt');else if(sub==='fotos'){dlg('<h3>Hinzufügen</h3><button type="button" class="primary" id="chCam" style="width:100%;margin-bottom:8px">📷 Foto aufnehmen</button><button type="button" id="chImp" style="width:100%">🖼️ Aus Galerie / Dateien importieren</button>',()=>{});$('dlg').querySelector('.btns .primary').hidden=true;$('chCam').onclick=()=>{$('dlg').close();$('fCam')?.click()};$('chImp').onclick=()=>{$('dlg').close();$('fIn')?.click()}}else if(sub==='notizen')einsatzDlg(k);else if(sub==='wartung')$('tNew')?.click();else editSub(k,'geraet')};
 addEventListener('hashchange',render);
-$('bAcc').onclick=()=>{if(DEMO){dlg('<h3>Offline-Modus</h3><p>Die Daten liegen auf diesem Gerät. Abgleich mit „Sichern“ und „Laden“ auf der Startseite über eine Datei in deinem OneDrive.</p><button type="button" class="primary" id="upd">App aktualisieren</button><button type="button" id="voll">'+(LS.get('k_voll')==='1'?'Handy-Ansicht (nur Fotos & Notizen)':'Alle Funktionen anzeigen (wie am PC)')+'</button><p class="meta">Lädt die neueste Version. Deine Daten bleiben erhalten.</p>',()=>{});const vb=$('voll');if(vb)vb.onclick=()=>{LS.get('k_voll')==='1'?LS.del('k_voll'):LS.set('k_voll','1');$('dlg').close();render()};$('upd').onclick=async()=>{try{const r=await caches?.keys?.();for(const k of r||[])await caches.delete(k)}catch(e){}location.replace(location.pathname+'?v='+Date.now()+location.hash)};return}
+$('bAcc').onclick=()=>{if(DEMO){dlg('<h3>Offline-Modus</h3><p>Die Daten liegen auf diesem Gerät. Abgleich mit „Sichern“ und „Laden“ auf der Startseite über eine Datei in deinem OneDrive.</p><button type="button" class="primary" id="upd">App aktualisieren</button><button type="button" id="voll">'+(LS.get('k_voll')==='1'?'Handy-Ansicht (nur Fotos & Notizen)':'Alle Funktionen anzeigen (wie am PC)')+'</button><p class="meta">Lädt die neueste Version. Deine Daten bleiben erhalten.</p>',()=>{});const vb=$('voll');if(vb)vb.onclick=()=>{LS.get('k_voll')==='1'?LS.del('k_voll'):LS.set('k_voll','1');$('dlg').close();render()};$('upd').onclick=async()=>{if(!navigator.onLine){$('dlg').close();alertBox('Zum Aktualisieren brauchst du Internet.');return}try{await (await navigator.serviceWorker?.getRegistration())?.update()}catch(e){}location.replace(location.pathname+'?v='+Date.now()+location.hash)};return}
  dlg(`<h3>Microsoft-Konto</h3><p class="meta">Daten: OneDrive → Apps → Kunden</p><button type="button" id="lo">Abmelden</button>`,()=>{});$('lo').onclick=()=>Auth.logout()};
 function showLogin(){
  $('main').innerHTML=`<div class="card" style="text-align:center;margin-top:30px"><img src="icon-192.png" alt="" style="width:88px;border-radius:20px"><h2 style="margin:12px 0 6px">Anmelden</h2><p class="meta">Mit deinem K2L-Microsoft-365-Konto. Die Daten liegen in deinem OneDrive.</p><button class="primary" id="msLogin" style="width:100%">Mit Microsoft anmelden</button></div>`;
  $('msLogin').onclick=()=>Auth.login();setSync('Nicht angemeldet');
 }
-/* ================= Sperre: gemeinsamer Login von „Mein Bereich“ ================= */
-const mbOk=()=>Date.now()<(+localStorage.getItem('mb_until')||0);
-const mbKeep=()=>{try{localStorage.setItem('mb_until',String(Date.now()+5*60e3))}catch(e){}};
-function lock(){if(mbOk()){$('lock').hidden=true;mbKeep();return}$('lock').hidden=false;location.replace('../?next=kunden')}
-$('bLock').onclick=()=>{$('lock').hidden=false;try{localStorage.removeItem('mb_until')}catch(e){}location.replace('../')};
-document.addEventListener('visibilitychange',()=>{if(document.hidden){if($('lock').hidden)mbKeep()}else if(!mbOk())lock()});
-setInterval(()=>{if(!document.hidden&&$('lock').hidden)mbKeep()},30e3);
+/* ================= Sperre: gemeinsam mit „Mein Bereich“ (mb.js) ================= */
+$('bLock').onclick=()=>MB.lock();
 document.getElementById('syncGo').onclick=async()=>{const b=document.getElementById('syncGo');await exportData(b);b.textContent='Jetzt sichern';syncBar()};
 /* ================= Start ================= */
 (async()=>{
- lock();
+ await MB.start();
  Auth.load();
  try{await Auth.handleRedirect()}catch(e){setSync(e.message)}
- if(!DEMO&&!(await Auth.access())){const loc=JSON.parse(LS.get('k_data')||'null');if(loc)D=loc;showLogin();return}
- render();await load();render();syncBar();
+ if(!DEMO&&!(await Auth.access())){showLogin();return}
+ setSync('Lade …');
+ try{await load()}catch(e){console.error(e);setSync('⚠ Fehler');$('main').innerHTML='<div class="card"><h3>Daten konnten nicht gelesen werden</h3><p>Es wurde nichts überschrieben. Bitte die App schließen und neu öffnen. Hilft das nicht, melde dich, bevor du etwas löschst.</p></div>';$('fab').hidden=true;return}
+ render();syncBar();encryptOld();
 })();
 }
 </script>
