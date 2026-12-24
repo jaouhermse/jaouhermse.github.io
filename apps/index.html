@@ -50,12 +50,11 @@ header .r{margin-left:auto;display:flex;gap:6px}
     <div class="r"><button class="ib" id="lockNow" aria-label="Sperren"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></button></div>
   </header>
   <div class="tiles">
-    <a class="tile" id="tJm" href="#"><img src="jm/icon-192.png" alt=""><div><b>JM</b><span>Karriere, Ziele 2027, Lebenslauf</span></div><span class="go">›</span></a>
-    <a class="tile" id="tLeben" href="#"><img src="leben/icon-192.png" alt=""><div><b>Mein Leben</b><span>Termine, Geld, Verkauf, Dokumente</span></div><span class="go">›</span></a>
+    <a class="tile" id="tMb" href="#"><img src="icon-192.png" alt=""><div><b>Mein Bereich</b><span>Statistik, Ziele 2027, Geld, Familie</span></div><span class="go">›</span></a>
     <a class="tile" href="kunden/"><img src="kunden/icon-192.png" alt=""><div><b>Kunden</b><span>Kanzlei-IT, Wartung, Fotos · offline</span></div><span class="go">›</span></a>
   </div>
   <div class="sec">Speicherorte</div>
-  <div class="card"><p>JM und Mein Leben: Google Drive → <b>Entwicklung</b> (je App ein eigener Ordner).<br>Kunden: auf dem Gerät, Abgleich mit OneDrive K2L → <b>Kunden-k2l</b>.</p></div>
+  <div class="card"><p>Mein Bereich: Google Drive → <b>Entwicklung</b> (je App ein eigener Ordner).<br>Kunden: auf dem Gerät, Abgleich mit OneDrive K2L → <b>Kunden-k2l</b>.</p></div>
   <div class="sec">Sicherheit</div>
   <div class="card">
     <p id="bioInfo"></p>
@@ -68,7 +67,7 @@ header .r{margin-left:auto;display:flex;gap:6px}
 <script>
 const $=id=>document.getElementById(id);
 const GAS='https://script.google.com/macros/s/AKfycby_KIF-yY3uqglnjq0boasGVTx9gp3td-_rE7HuWiM99ZHNgxTNlPFXBfcg-DQId5-L/exec';
-$('tJm').href=GAS+'?app=jm&mb=1';$('tLeben').href=GAS+'?app=leben';
+$('tMb').href=GAS+'?app=jm&mb=1';
 const NEXT=new URLSearchParams(location.search).get('next');
 $('lockNow').onclick=()=>MB.lock();
 $('pinChg').onclick=()=>MB.changePin();
