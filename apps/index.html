@@ -33,10 +33,11 @@ header .r{margin-left:auto;display:flex;gap:6px}
 .tile b{display:block;font-size:18px}
 .tile span{color:var(--mute);font-size:14px}
 .tile .go{margin-left:auto;color:var(--mute);font-size:22px}
-.grp{margin-top:14px;padding:14px;border:1px solid var(--line);border-top:4px solid var(--c);border-radius:20px;background:color-mix(in srgb,var(--c) 7%,var(--bg))}
-.grp h2{margin:0 0 12px;font-size:18px;font-weight:650;display:flex;align-items:center;gap:8px}
+.tile>div{min-width:0}.tile .em{width:58px;height:58px;border-radius:16px;flex:none;display:grid;place-items:center;font-size:30px;background:var(--card2)}
+.ber{border-left:5px solid var(--c);padding:20px 16px}.ber b{font-size:20px}.ber .em{background:color-mix(in srgb,var(--c) 22%,var(--card))}
+.vb h2{display:flex;align-items:center;gap:10px;margin:18px 0 14px;font-size:24px;font-weight:650}.vb h2 span{font-size:28px}[hidden]{display:none!important}a.btn{text-decoration:none;color:inherit}
 .ars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.ar{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:100px;padding:10px 4px;border-radius:16px;background:var(--card);border:1px solid var(--line);color:inherit;text-decoration:none;text-align:center;transition:transform .1s}
+.ar{border-top:4px solid var(--c)!important;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:100px;padding:10px 4px;border-radius:16px;background:var(--card);border:1px solid var(--line);color:inherit;text-decoration:none;text-align:center;transition:transform .1s}
 .ar:active{transform:scale(.97)}.ar span{font-size:26px;line-height:1.2}.ar b{font-size:14px;font-weight:600;line-height:1.25;max-width:100%;overflow-wrap:anywhere;hyphens:auto}.ar small{font-size:12px;color:var(--mute)}
 .sec{margin:26px 0 10px;color:var(--mute);font-size:13px;text-transform:uppercase;letter-spacing:.06em}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
@@ -54,45 +55,64 @@ header .r{margin-left:auto;display:flex;gap:6px}
     <div><h1 id="hi">Hallo Jo</h1><p id="dat"></p></div>
     <div class="r"><button class="ib" id="lockNow" aria-label="Sperren"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></button></div>
   </header>
+  <div id="vStart">
   <div class="tiles">
-    <a class="tile" id="tMb" href="#"><img src="icon-192.png" alt=""><div><b>Übersicht</b><span>Statistik, Ziele 2027, Inventar</span></div><span class="go">›</span></a>
+    <a class="tile ber" style="--c:#f59e0b" href="#haus"><span class="em" aria-hidden="true">🏠</span><div><b>Haus</b><span>Meine Sachen, Schäden, Verträge</span></div><span class="go" aria-hidden="true">›</span></a>
+    <a class="tile ber" style="--c:#4f6bff" href="#arbeit"><span class="em" aria-hidden="true">💼</span><div><b>Arbeit</b><span>Kunden, Karriere</span></div><span class="go" aria-hidden="true">›</span></a>
+    <a class="tile ber" style="--c:#e11d74" href="#persoenlich"><span class="em" aria-hidden="true">🙋</span><div><b>Persönlich</b><span>Geld, Verkauf, Steuer, Termine</span></div><span class="go" aria-hidden="true">›</span></a>
   </div>
-  <section class="grp" style="--c:#f59e0b" aria-label="Haus"><h2><span aria-hidden="true">🏠</span>Haus</h2><div class="ars">
-    <a class="ar" data-jm="sachen" href="#"><span aria-hidden="true">📦</span><b>Meine Sachen</b><small>Fotos, Garantie</small></a>
-    <a class="ar" data-leben="vertraege" href="#"><span aria-hidden="true">🛡️</span><b>Verträge</b><small>&amp; Schäden</small></a>
-    <a class="ar" data-leben="auto" href="#"><span aria-hidden="true">🚗</span><b>Auto</b><small>TÜV, Kosten</small></a>
-    <a class="ar" data-leben="person" href="#"><span aria-hidden="true">👦</span><b>Kind</b><small>Kita, Arzt</small></a>
-  </div></section>
-  <section class="grp" style="--c:#4f6bff" aria-label="Arbeit"><h2><span aria-hidden="true">💼</span>Arbeit</h2><div class="ars">
-    <a class="ar" href="kunden/"><span aria-hidden="true">🏢</span><b>Kunden</b><small>auch offline</small></a>
-    <a class="ar" data-jm="karriere" href="#"><span aria-hidden="true">🎓</span><b>Karriere</b><small>Lebenslauf, PDF</small></a>
-    <a class="ar" data-jm="ziele" href="#"><span aria-hidden="true">🎯</span><b>Ziele</b><small>Beruf 2027</small></a>
-  </div></section>
-  <section class="grp" style="--c:#e11d74" aria-label="Persönlich"><h2><span aria-hidden="true">🙋</span>Persönlich</h2><div class="ars">
-    <a class="ar" data-leben="geld" href="#"><span aria-hidden="true">💶</span><b>Geld</b><small>Buchungen</small></a>
-    <a class="ar" data-leben="check" href="#"><span aria-hidden="true">🔎</span><b>Finanz-Check</b><small>Auszug</small></a>
-    <a class="ar" data-leben="sparen" href="#"><span aria-hidden="true">🐷</span><b>Sparen</b><small>Ziele</small></a>
-    <a class="ar" data-jm="verkauf" href="#"><span aria-hidden="true">🏷️</span><b>Verkauf</b><small>Artikel, Preise</small></a>
-    <a class="ar" data-leben="steuer" href="#"><span aria-hidden="true">🧾</span><b>Steuer</b><small>Belege</small></a>
-    <a class="ar" data-leben="fristen" href="#"><span aria-hidden="true">📅</span><b>Termine</b><small>Fristen</small></a>
-    <a class="ar" data-leben="ausweise" href="#"><span aria-hidden="true">🪪</span><b>Ausweise</b><small>Ablaufdaten</small></a>
-    <a class="ar" data-leben="dokumente" href="#"><span aria-hidden="true">📁</span><b>Dokumente</b><small>alle Dateien</small></a>
-  </div></section>
+  <div class="sec">Ziele 2027</div>
+  <div class="ars">
+    <a class="ar" style="--c:#f59e0b" data-jm="ziele-haus" href="#"><span aria-hidden="true">🎯</span><b>Haus</b></a>
+    <a class="ar" style="--c:#4f6bff" data-jm="ziele-arbeit" href="#"><span aria-hidden="true">🎯</span><b>Arbeit</b></a>
+    <a class="ar" style="--c:#e11d74" data-jm="ziele-persoenlich" href="#"><span aria-hidden="true">🎯</span><b>Persönlich</b></a>
+  </div>
   <div class="sec">Speicherorte</div>
-  <div class="card"><p>Mein Bereich: Google Drive → <b>Entwicklung</b> (Ordner Haus, Arbeit, Persönlich, Mein Leben).<br>Kunden: auf dem Gerät, Abgleich mit OneDrive K2L → <b>Kunden-k2l</b>.</p></div>
+  <div class="card"><p>Mein Bereich: Google Drive → <b>Entwicklung</b> (Haus, Arbeit, Persönlich – darin je App ein Ordner; Mein Leben verschlüsselt).<br>Kunden: auf dem Gerät, Abgleich mit OneDrive K2L → <b>Kunden-k2l</b>.</p></div>
   <div class="sec">Sicherheit</div>
   <div class="card">
     <p id="bioInfo"></p>
-    <div class="row"><button class="btn p hidden" id="bioSet">Face ID / Fingerabdruck einrichten</button><button class="btn hidden" id="bioDel">Face ID entfernen</button><button class="btn" id="pinChg">PIN ändern</button><button class="btn" id="upd">App aktualisieren</button></div>
+    <div class="row"><button class="btn p hidden" id="bioSet">Face ID / Fingerabdruck einrichten</button><button class="btn hidden" id="bioDel">Face ID entfernen</button><button class="btn" id="pinChg">PIN ändern</button><button class="btn" id="upd">App aktualisieren</button><a class="btn" data-leben="mehr" href="#">Mein Leben: Einstellungen</a></div>
   </div>
   <p class="note">Alles privat · nur du hast Zugriff</p>
+  </div>
+  <section class="vb" id="v-haus" hidden aria-label="Haus">
+  <a class="btn" href="#">‹ Start</a>
+  <h2 style="--c:#f59e0b"><span aria-hidden="true">🏠</span>Haus</h2>
+  <div class="tiles">
+    <a class="tile" data-jm="sachen" href="#"><span class="em" aria-hidden="true">📦</span><div><b>Meine Sachen</b><span>Fotos, Rechnungen, Garantie</span></div><span class="go" aria-hidden="true">›</span></a>
+    <a class="tile" data-leben="schaeden" href="#"><span class="em" aria-hidden="true">🚨</span><div><b>Schäden</b><span>offen und erledigt</span></div><span class="go" aria-hidden="true">›</span></a>
+    <a class="tile" data-leben="vertraege" href="#"><span class="em" aria-hidden="true">🛡️</span><div><b>Verträge</b><span>Versicherungen, Kosten</span></div><span class="go" aria-hidden="true">›</span></a>
+  </div>
+  </section>
+  <section class="vb" id="v-arbeit" hidden aria-label="Arbeit">
+  <a class="btn" href="#">‹ Start</a>
+  <h2 style="--c:#4f6bff"><span aria-hidden="true">💼</span>Arbeit</h2>
+  <div class="tiles">
+    <a class="tile" href="kunden/"><span class="em" aria-hidden="true">🏢</span><div><b>Kunden</b><span>auch offline</span></div><span class="go" aria-hidden="true">›</span></a>
+    <a class="tile" data-jm="karriere" href="#"><span class="em" aria-hidden="true">🎓</span><div><b>Karriere</b><span>Lebenslauf, Nachweise, PDF</span></div><span class="go" aria-hidden="true">›</span></a>
+  </div>
+  </section>
+  <section class="vb" id="v-persoenlich" hidden aria-label="Persönlich">
+  <a class="btn" href="#">‹ Start</a>
+  <h2 style="--c:#e11d74"><span aria-hidden="true">🙋</span>Persönlich</h2>
+  <div class="tiles">
+    <a class="tile" data-leben="geld" href="#"><span class="em" aria-hidden="true">💶</span><div><b>Geld</b><span>Buchungen, Budget</span></div><span class="go" aria-hidden="true">›</span></a>
+    <a class="tile" data-leben="check" href="#"><span class="em" aria-hidden="true">🔎</span><div><b>Finanz-Check</b><span>Abbuchungen prüfen</span></div><span class="go" aria-hidden="true">›</span></a>
+    <a class="tile" data-leben="sparen" href="#"><span class="em" aria-hidden="true">🐷</span><div><b>Sparen</b><span>Sparziele</span></div><span class="go" aria-hidden="true">›</span></a>
+    <a class="tile" data-jm="verkauf" href="#"><span class="em" aria-hidden="true">🏷️</span><div><b>Verkauf</b><span>Artikel, Preise, Statistik</span></div><span class="go" aria-hidden="true">›</span></a>
+    <a class="tile" data-leben="steuer" href="#"><span class="em" aria-hidden="true">🧾</span><div><b>Steuer</b><span>Belege</span></div><span class="go" aria-hidden="true">›</span></a>
+    <a class="tile" data-leben="fristen" href="#"><span class="em" aria-hidden="true">📅</span><div><b>Termine</b><span>Fristen</span></div><span class="go" aria-hidden="true">›</span></a>
+    <a class="tile" data-leben="dokumente" href="#"><span class="em" aria-hidden="true">📁</span><div><b>Dokumente</b><span>alle Dateien</span></div><span class="go" aria-hidden="true">›</span></a>
+  </div>
+  </section>
 </div>
 
 <script src="mb.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 const GAS='https://script.google.com/macros/s/AKfycby_KIF-yY3uqglnjq0boasGVTx9gp3td-_rE7HuWiM99ZHNgxTNlPFXBfcg-DQId5-L/exec';
-$('tMb').href=GAS+'?app=jm&mb=1';
+const zeig=()=>{const k=location.hash.slice(1),v=document.getElementById('v-'+k);document.querySelectorAll('.vb').forEach(x=>x.hidden=x!==v);$('vStart').hidden=!!v;scrollTo(0,0)};addEventListener('hashchange',zeig);zeig();
 document.querySelectorAll('[data-jm]').forEach(a=>a.href=GAS+'?app=jm&mb=1&go='+a.dataset.jm);
 document.querySelectorAll('[data-leben]').forEach(a=>a.href=GAS+'?app=leben&go='+a.dataset.leben);
 const NEXT=new URLSearchParams(location.search).get('next');
