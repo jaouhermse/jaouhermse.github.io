@@ -3,6 +3,7 @@
 #  - neue Handy-Sicherungen in Kunden-k2l\_Abgleich übernehmen
 #  - Fotos in <Kunde>\KundenApp\Fotos ablegen
 #  - Dokumentation.txt und kunde.json je Kunde aktualisieren
+#  - Kundenliste mit den Ordnern vergleichen (umbenannt, neu, fehlt) -> _Abgleich\Vergleich.txt
 #  - Gesamtstand _Abgleich\kunden-aktuell.json fürs Handy schreiben
 # Installieren:  KundenSync.ps1 -Install      Einmal abgleichen:  KundenSync.ps1 -Once
 # Entfernen:     KundenSync.ps1 -Uninstall
@@ -40,6 +41,25 @@ function WriteIfChanged([string]$p, [string]$t) {
   [IO.File]::WriteAllText($p, $t, $utf8); return $true
 }
 
+# JSON selbst schreiben: der eingebaute Serializer stolpert unter Windows PowerShell ueber verpackte Objekte
+function JsonTeil($x, [Text.StringBuilder]$b) {
+  if ($null -eq $x) { [void]$b.Append('null') }
+  elseif ($x -is [string]) { [void]$b.Append($ser.Serialize([string]$x)) }
+  elseif ($x -is [bool]) { [void]$b.Append($(if ($x) { 'true' } else { 'false' })) }
+  elseif ($x -is [System.Collections.IDictionary]) {
+    [void]$b.Append('{'); $erst = $true
+    foreach ($e in $x.GetEnumerator()) { if (-not $erst) { [void]$b.Append(',') }; $erst = $false; [void]$b.Append($ser.Serialize([string]$e.Key)).Append(':'); JsonTeil $e.Value $b }
+    [void]$b.Append('}')
+  }
+  elseif ($x -is [System.Collections.IEnumerable]) {
+    [void]$b.Append('['); $erst = $true
+    foreach ($i in $x) { if (-not $erst) { [void]$b.Append(',') }; $erst = $false; JsonTeil $i $b }
+    [void]$b.Append(']')
+  }
+  else { [void]$b.Append([Convert]::ToString($x, [Globalization.CultureInfo]::InvariantCulture)) }
+}
+function Json($x) { $b = New-Object Text.StringBuilder; JsonTeil $x $b; return $b.ToString() }
+
 # ---------- OneDrive-Ordner Kunden-k2l finden ----------
 function Get-Root {
   if (Test-Path $CfgFile) {
@@ -61,7 +81,7 @@ function Get-Root {
   }
   return $null
 }
-function Save-Root([string]$r) { [IO.File]::WriteAllText($CfgFile, $ser.Serialize(@{ root = $r }), $utf8) }
+function Save-Root([string]$r) { [IO.File]::WriteAllText($CfgFile, (Json @{ root = $r }), $utf8) }
 
 # ---------- gleiche Logik wie in der Kunden-App ----------
 function NormN([string]$n) {
@@ -74,7 +94,7 @@ function Merge($a, $b) {
   $del = @{}
   foreach ($src in @((G $a 'deleted'), (G $b 'deleted'))) { if ($src) { foreach ($k in @($src.Keys)) { $v = Num $src[$k]; if (-not $del.ContainsKey($k) -or $v -gt $del[$k]) { $del[$k] = $v } } } }
   $m = [ordered]@{}
-  foreach ($x in (@(Arr (G $a 'kunden')) + @(Arr (G $b 'kunden')))) {
+  foreach ($x in ((Arr (G $a 'kunden')) + (Arr (G $b 'kunden')))) {
     $id = [string](G $x 'id'); if (-not $id) { continue }
     if (-not $m.Contains($id) -or (Num (G $x 'u')) -gt (Num (G $m[$id] 'u'))) { $m[$id] = $x }
   }
@@ -112,23 +132,37 @@ function Doku($k) {
     $parts = @((G $d 'name'), (J @((G $d 'hersteller'), (G $d 'modell'))), $(if (G $d 'ip') { '[' + (G $d 'ip') + ']' }), (G $d 'os'),
       $(if (G $d 'ver') { 'Version ' + (G $d 'ver') }), $(if (G $d 'mac') { 'MAC ' + (G $d 'mac') }), $(if (G $d 'sn') { 'S/N ' + (G $d 'sn') }),
       $(if (G $d 'user') { 'Benutzer ' + (G $d 'user') }), (G $d 'standort'), $(if (G $d 'geaendert') { '(geändert ' + (De (G $d 'geaendert')) + ')' }))
-    $L.Add(('- ' + $t + ': ' + (J $parts)) -replace '\s+', ' ')
+    $L.Add((('- ' + $t + ': ' + (J $parts)) -replace '\s+', ' '))
   }
-  $done = @(Arr (G $k 'tickets') | ForEach-Object { G $_ 'done' } | Where-Object { $_ } | Sort-Object)
+  $done = @((Arr (G $k 'tickets')) | ForEach-Object { G $_ 'done' } | Where-Object { $_ } | Sort-Object)
   $L.Add(''); $L.Add('Letzte Wartung: ' + $(if ($done.Count) { De $done[-1] } else { '–' }))
   $no = G $k 'notiz'; if ($no) { $L.Add(''); $L.Add('NOTIZEN'); $L.Add([string]$no) }
   $nts = Arr (G $k 'notizen')
   if ($nts.Count) { $L.Add(''); $L.Add('EINSÄTZE')
     foreach ($n in ($nts | Select-Object -First 30)) {
       $m = [int](Num (G $n 'min')); $dur = $(if ($m) { ' (' + [Math]::Floor($m / 60) + ':' + ($m % 60).ToString('00') + ' h)' } else { '' })
-      $al = @(Arr (G $n 'ausl') | ForEach-Object { ('{0:0.00} € {1}' -f (Num (G $_ 'b')), (G $_ 't')) }) -join ', '
+      $al = @((Arr (G $n 'ausl')) | ForEach-Object { ('{0:0.00} € {1}' -f (Num (G $_ 'b')), (G $_ 't')) }) -join ', '
       $L.Add((('- ' + (De (G $n 'datum')) + ' ' + (G $n 'von') + '–' + (G $n 'bis') + $dur + ' ' + (G $n 'wer') + ': ' + (G $n 'text') + $(if ($al) { ' | Auslagen: ' + $al } else { '' })) -replace '\s+', ' '))
     } }
   $log = Arr (G $k 'log')
-  if ($log.Count) { $L.Add(''); $L.Add('ÄNDERUNGEN'); foreach ($l in ($log | Select-Object -First 30)) { $L.Add('- ' + (De (G $l 'd')) + ': ' + (G $l 't')) } }
+  if ($log.Count) { $L.Add(''); $L.Add('ÄNDERUNGEN'); foreach ($ae in ($log | Select-Object -First 30)) { $L.Add('- ' + (De (G $ae 'd')) + ': ' + (G $ae 't')) } }
   return (($L -join "`r`n") -replace "`r?`n", "`r`n")
 }
 function SafeName([string]$n) { $s = [regex]::Replace([string]$n, '[\\/:*?"<>|]', '_').Trim().TrimEnd('.'); if (-not $s) { $s = 'Kunde' }; return $s }
+
+# Kunde ohne jeden Inhalt? (nur Name/Ordner) - nur solche Karteileichen werden automatisch entfernt
+function IstLeer($x) {
+  if ($null -eq $x) { return $true }
+  if ($x -is [string]) { return ($x.Trim() -eq '') }
+  if ($x -is [bool]) { return (-not $x) }
+  if ($x -is [System.Collections.IDictionary]) { foreach ($k in @($x.Keys)) { if (-not (IstLeer $x[$k])) { return $false } }; return $true }
+  if ($x -is [System.Collections.IEnumerable]) { foreach ($i in $x) { if (-not (IstLeer $i)) { return $false } }; return $true }
+  return $false
+}
+function KundeLeer($k) {
+  foreach ($f in @($k.Keys)) { if (@('id', 'name', 'ordner', 'intervall', 'u') -contains $f) { continue }; if (-not (IstLeer $k[$f])) { return $false } }
+  return $true
+}
 
 # ---------- ein Abgleich ----------
 function Sync-Once([string]$root) {
@@ -138,9 +172,9 @@ function Sync-Once([string]$root) {
   $D = [ordered]@{ v = 1; kunden = (New-Object System.Collections.ArrayList); deleted = [ordered]@{} }
   $prev = ''
   if (Test-Path -LiteralPath $aktuell) {
-    try { $j = $ser.DeserializeObject((ReadText $aktuell)); if ((G $j 'daten')) { $D = Merge $D (G $j 'daten'); $prev = $ser.Serialize($D) } } catch { Log ('kunden-aktuell.json nicht lesbar: ' + $_.Exception.Message) }
+    try { $j = $ser.DeserializeObject((ReadText $aktuell)); if ((G $j 'daten')) { $D = Merge $D (G $j 'daten'); $prev = Json $D } } catch { Log ('kunden-aktuell.json nicht lesbar: ' + $_.Exception.Message) }
   }
-  $fotosNeu = @{}; $imp = 0
+  $fotosNeu = @{}; $imp = 0; $fertig = @(); $fehler = 0
   # 1) Handy-Sicherungen übernehmen (nur fertig hochgeladene Dateien)
   foreach ($f in @(Get-ChildItem -LiteralPath $ab -File -Filter 'kunden*.json' -ErrorAction SilentlyContinue | Where-Object { $_.Name -ne 'kunden-aktuell.json' -and $_.LastWriteTime -lt (Get-Date).AddSeconds(-15) })) {
     try {
@@ -148,15 +182,26 @@ function Sync-Once([string]$root) {
       if ((G $j 'app') -ne 'Kunden' -or -not (G $j 'daten')) { continue }
       $D = Merge $D (G $j 'daten')
       $fo = G $j 'fotos'; if ($fo) { foreach ($id in @($fo.Keys)) { $fotosNeu[$id] = $fo[$id] } }
-      New-Item -ItemType Directory -Force -Path $done | Out-Null
-      Move-Item -LiteralPath $f.FullName -Destination (Join-Path $done $f.Name) -Force
-      $imp++; Log ('Handy-Sicherung übernommen: ' + $f.Name)
+      $fertig += $f; $imp++
     } catch { Log ('Überspringe ' + $f.Name + ' (noch nicht fertig?): ' + $_.Exception.Message) }
   }
   # 2) Kundenordner zuordnen (wie in der App)
   $kunden = $D['kunden']
-  foreach ($dir in @(Get-ChildItem -LiteralPath $root -Directory -ErrorAction SilentlyContinue | Where-Object { $_.Name -notmatch '^[_.~]' })) {
+  $alle = @(Get-ChildItem -LiteralPath $root -Directory -ErrorAction Stop)
+  $da = @{}; foreach ($x in $alle) { $da[$x.Name] = $true }   # Gross/Klein egal
+  $vgNeu = @(); $vgUmb = @(); $vgWeg = @(); $vgAltDaten = @(); $vgFehlt = @(); $vgLeer = @()
+  # 2a) Ordner heisst jetzt _ALT_...: leeren alten Eintrag entfernen, Eintrag mit Daten nur melden
+  foreach ($k in @($kunden)) {
+    $on = [string](G $k 'ordner')
+    if (-not $on -or $da.ContainsKey($on) -or -not $da.ContainsKey('_ALT_' + $on)) { continue }
+    if (KundeLeer $k) {
+      $D['deleted'][[string](G $k 'id')] = [double][Math]::Max([double](NowMs), (Num (G $k 'u')))
+      [void]$kunden.Remove($k); $vgWeg += $on; Log ('Alter Eintrag entfernt (Ordner ist _ALT_): ' + $on)
+    } else { $vgAltDaten += $on }
+  }
+  foreach ($dir in @($alle | Where-Object { $_.Name -notmatch '^[_.~]' })) {
     $n = $dir.Name
+    if ($n -match '^(Neuer Ordner|New folder)( \(\d+\))?$') { $vgLeer += $n; continue }
     $k = $kunden | Where-Object { (G $_ 'ordner') -eq $n } | Select-Object -First 1
     if (-not $k) { $nn = NormN $n; if ($nn) { $k = $kunden | Where-Object { -not (G $_ 'ordner') -and (NormN (G $_ 'name')) -eq $nn } | Select-Object -First 1 } }
     $kf = Join-Path $dir.FullName 'KundenApp\kunde.json'
@@ -165,20 +210,33 @@ function Sync-Once([string]$root) {
         $fk = $ser.DeserializeObject((ReadText $kf)); $fid = [string](G $fk 'id')
         if ($fid -and -not ((Has $D['deleted'] $fid) -and (Num $D['deleted'][$fid]) -ge (Num (G $fk 'u')))) {
           $ex = $kunden | Where-Object { (G $_ 'id') -eq $fid } | Select-Object -First 1
-          if (-not $ex) { [void]$kunden.Add($fk); $k = $fk } elseif ((Num (G $fk 'u')) -gt (Num (G $ex 'u'))) { [void]$kunden.Remove($ex); [void]$kunden.Add($fk); $k = $fk }
+          # Ordner wurde umbenannt: kunde.json gehoert zu einem Kunden, dessen alter Ordner weg ist
+          if ($ex -and -not $k) {
+            $eo = [string](G $ex 'ordner')
+            if (-not $eo -or -not $da.ContainsKey($eo)) {
+              if ((G $ex 'name') -eq $eo) { $ex['name'] = $n }
+              $ex['ordner'] = $n; $ex['u'] = (NowMs); $k = $ex; $vgUmb += ($eo + ' -> ' + $n); Log ('Ordner umbenannt: ' + $eo + ' -> ' + $n)
+            }
+          } elseif (-not $ex) { $fk['ordner'] = $n; [void]$kunden.Add($fk); $k = $fk } elseif ((Num (G $fk 'u')) -gt (Num (G $ex 'u'))) { [void]$kunden.Remove($ex); [void]$kunden.Add($fk); $k = $fk }
         }
       } catch {}
     }
     if (-not $k) {
       $k = [ordered]@{ id = ('pc' + [guid]::NewGuid().ToString('N').Substring(0, 10)); name = $n; ordner = $n; kontakte = @(); geraete = @(); tickets = @(); fotos = @(); sw = [ordered]@{}; intervall = 1; u = (NowMs) }
-      [void]$kunden.Add($k); Log ('Neuer Kunde aus Ordner: ' + $n)
+      [void]$kunden.Add($k); $vgNeu += $n; Log ('Neuer Kunde aus Ordner: ' + $n)
     }
     if (-not (G $k 'ordner')) { $k['ordner'] = $n; $k['u'] = (NowMs) }
   }
   # 3) je Kunde Doku, Daten und Fotos schreiben
   $imPC = New-Object System.Collections.ArrayList; $neuF = 0; $docs = 0
   foreach ($k in @($kunden)) {
-    $on = G $k 'ordner'; if (-not $on) { $on = SafeName (G $k 'name'); $k['ordner'] = $on }
+    $on = G $k 'ordner'
+    if (-not $on) { $on = SafeName (G $k 'name'); $k['ordner'] = $on; $k['u'] = (NowMs) }
+    elseif (-not $da.ContainsKey($on)) {
+      # Ordner fehlt auf dem PC. Hat der Kunde Daten, wird er angelegt (z. B. neu am Handy); leere und _ALT_ nur melden.
+      if ($vgAltDaten -contains $on) { continue }
+      if (KundeLeer $k) { $vgFehlt += $on; continue }
+    }
     $app = Join-Path (Join-Path $root $on) 'KundenApp'; New-Item -ItemType Directory -Force -Path $app | Out-Null
     $fotos = Arr (G $k 'fotos')
     if ($fotos.Count) {
@@ -187,7 +245,7 @@ function Sync-Once([string]$root) {
         $id = [string](G $fo 'id'); if (-not $id) { continue }
         $p = Join-Path $fd ($id + '.jpg')
         if (-not (Test-Path -LiteralPath $p) -and $fotosNeu.ContainsKey($id)) {
-          try { $b64 = ([string]$fotosNeu[$id]).Split(',')[1]; [IO.File]::WriteAllBytes($p, [Convert]::FromBase64String($b64)); $neuF++ } catch { Log ('Foto ' + $id + ' fehlerhaft') }
+          try { $b64 = ([string]$fotosNeu[$id]).Split(',')[1]; [IO.File]::WriteAllBytes($p, [Convert]::FromBase64String($b64)); $neuF++ } catch { $fehler++; Log ('Foto ' + $id + ' fehlerhaft: ' + $_.Exception.Message) }
         }
         if ((Test-Path -LiteralPath $p) -and (Get-Item -LiteralPath $p).Length -gt 0) { [void]$imPC.Add($id) }
       }
@@ -199,22 +257,42 @@ function Sync-Once([string]$root) {
         $id = [string](G $fo 'id'); if (-not $id) { continue }
         $p = Join-Path $dd ((SafeName ([string](G $fo 'datum') + '_' + [string](G $fo 'name'))))
         if (-not (Test-Path -LiteralPath $p) -and $fotosNeu.ContainsKey($id)) {
-          try { $b64 = ([string]$fotosNeu[$id]).Split(',')[1]; [IO.File]::WriteAllBytes($p, [Convert]::FromBase64String($b64)); $neuF++ } catch { Log ('Dokument ' + $id + ' fehlerhaft') }
+          try { $b64 = ([string]$fotosNeu[$id]).Split(',')[1]; [IO.File]::WriteAllBytes($p, [Convert]::FromBase64String($b64)); $neuF++ } catch { $fehler++; Log ('Dokument ' + $id + ' fehlerhaft: ' + $_.Exception.Message) }
         }
         if ((Test-Path -LiteralPath $p) -and (Get-Item -LiteralPath $p).Length -gt 0) { [void]$imPC.Add($id) }
       }
     }
-    if (WriteIfChanged (Join-Path $app 'Dokumentation.txt') (Doku $k)) { $docs++ }
-    [void](WriteIfChanged (Join-Path $app 'kunde.json') ($ser.Serialize($k)))
+    try {
+      if (WriteIfChanged (Join-Path $app 'Dokumentation.txt') (Doku $k)) { $docs++ }
+      [void](WriteIfChanged (Join-Path $app 'kunde.json') (Json $k))
+    } catch { Log ('Doku fehlgeschlagen bei ' + $on + ': ' + $_.Exception.Message) }
   }
+  # 3b) Ergebnis des Vergleichs
+  $V = New-Object System.Collections.Generic.List[string]
+  $nOrd = @($alle | Where-Object { $_.Name -notmatch '^[_.~]' }).Count - $vgLeer.Count
+  $V.Add('VERGLEICH KUNDEN-APP <-> ORDNER AUF DEM PC'); $V.Add(''); $V.Add('Kunden in der App: ' + $kunden.Count); $V.Add('Kundenordner auf dem PC: ' + $nOrd)
+  $pruef = $vgAltDaten.Count + $vgFehlt.Count + $vgLeer.Count
+  $V.Add($(if ($pruef) { 'Bitte pruefen: ' + $pruef } else { 'Alles gleich.' }).Replace('pruefen', 'prüfen'))
+  foreach ($e in @(@('Ordner heißt _ALT_, in der App stehen aber noch Daten', $vgAltDaten), @('In der App, aber kein Ordner auf dem PC (und noch leer)', $vgFehlt), @('Leerer Name, wird ignoriert', $vgLeer))) {
+    if (@($e[1]).Count) { $V.Add(''); $V.Add($e[0] + ':'); foreach ($x in @($e[1] | Sort-Object)) { $V.Add('- ' + $x) } }
+  }
+  $V.Add(''); $V.Add('Alle automatischen Änderungen stehen in Änderungen.txt.')
+  $ae = @($vgNeu | ForEach-Object { 'Neu aus Ordner: ' + $_ }) + @($vgUmb | ForEach-Object { 'Umbenannt: ' + $_ }) + @($vgWeg | ForEach-Object { 'Alter Eintrag entfernt: ' + $_ })
+  if ($ae.Count) { $ts = Get-Date -Format 'dd.MM.yyyy HH:mm'; [IO.File]::AppendAllText((Join-Path $ab 'Änderungen.txt'), ((@($ae | ForEach-Object { $ts + '  ' + $_ }) -join "`r`n") + "`r`n"), $utf8) }
+  [void](WriteIfChanged (Join-Path $ab 'Vergleich.txt') (($V -join "`r`n") + "`r`n"))
   # 4) Gesamtstand fürs Handy (ohne Fotos – die liegen jetzt in OneDrive)
   $daten = [ordered]@{ v = 1; kunden = $kunden; deleted = $D['deleted'] }
-  $dj = $ser.Serialize($daten)
-  $oldPc = ''; if (Test-Path -LiteralPath $aktuell) { try { $oldPc = $ser.Serialize((G ($ser.DeserializeObject((ReadText $aktuell))) 'imPC')) } catch {} }
-  if ($dj -cne $prev -or $ser.Serialize($imPC) -cne $oldPc) {
-    $out = '{"app":"Kunden","v":1,"exportiert":' + $ser.Serialize((Get-Date).ToUniversalTime().ToString('yyyy-MM-ddTHH:mm:ss.fffZ')) + ',"daten":' + $dj + ',"fotos":{},"imPC":' + $ser.Serialize($imPC) + '}'
+  $dj = Json $daten
+  $oldPc = ''; if (Test-Path -LiteralPath $aktuell) { try { $oldPc = Json ((G ($ser.DeserializeObject((ReadText $aktuell))) 'imPC')) } catch {} }
+  if ($dj -cne $prev -or (Json $imPC) -cne $oldPc) {
+    $out = '{"app":"Kunden","v":1,"exportiert":' + (Json ((Get-Date).ToUniversalTime().ToString('yyyy-MM-ddTHH:mm:ss.fffZ'))) + ',"daten":' + $dj + ',"fotos":{},"imPC":' + (Json $imPC) + '}'
     [IO.File]::WriteAllText($aktuell, $out, $utf8)
     Log ("Abgleich: $imp Handy-Sicherung(en), $neuF neue Fotos, $docs Doku(s) aktualisiert, $($kunden.Count) Kunden")
+  }
+  if ($fehler) { Log 'Sicherungen bleiben liegen, weil etwas nicht gespeichert wurde.'; $fertig = @() }
+  foreach ($f in $fertig) {
+    New-Item -ItemType Directory -Force -Path $done | Out-Null
+    Move-Item -LiteralPath $f.FullName -Destination (Join-Path $done $f.Name) -Force; Log ('Handy-Sicherung übernommen: ' + $f.Name)
   }
 }
 
