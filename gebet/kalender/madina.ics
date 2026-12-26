@@ -1,0 +1,5708 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Mein Gebet//DE
+CALSCALE:GREGORIAN
+X-WR-CALNAME:Gebet Madina Masjid
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:20261226-fajr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20261226T050800Z
+DURATION:PT10M
+SUMMARY:Fajr الفجر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Fajr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20261226-dhuhr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20261226T111300Z
+DURATION:PT10M
+SUMMARY:Dhuhr الظهر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Dhuhr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20261226-asr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20261226T130300Z
+DURATION:PT10M
+SUMMARY:Asr العصر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Asr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20261226-maghrib@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20261226T151900Z
+DURATION:PT10M
+SUMMARY:Maghrib المغرب
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Maghrib in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20261226-isha@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20261226T171000Z
+DURATION:PT10M
+SUMMARY:Isha العشاء
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Isha in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20261227-fajr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20261227T050900Z
+DURATION:PT10M
+SUMMARY:Fajr الفجر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Fajr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20261227-dhuhr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20261227T111400Z
+DURATION:PT10M
+SUMMARY:Dhuhr الظهر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Dhuhr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20261227-asr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20261227T130300Z
+DURATION:PT10M
+SUMMARY:Asr العصر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Asr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20261227-maghrib@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20261227T152000Z
+DURATION:PT10M
+SUMMARY:Maghrib المغرب
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Maghrib in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20261227-isha@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20261227T171000Z
+DURATION:PT10M
+SUMMARY:Isha العشاء
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Isha in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20261228-fajr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20261228T050900Z
+DURATION:PT10M
+SUMMARY:Fajr الفجر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Fajr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20261228-dhuhr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20261228T111400Z
+DURATION:PT10M
+SUMMARY:Dhuhr الظهر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Dhuhr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20261228-asr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20261228T130400Z
+DURATION:PT10M
+SUMMARY:Asr العصر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Asr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20261228-maghrib@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20261228T152100Z
+DURATION:PT10M
+SUMMARY:Maghrib المغرب
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Maghrib in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20261228-isha@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20261228T171100Z
+DURATION:PT10M
+SUMMARY:Isha العشاء
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Isha in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20261229-fajr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20261229T050900Z
+DURATION:PT10M
+SUMMARY:Fajr الفجر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Fajr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20261229-dhuhr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20261229T111500Z
+DURATION:PT10M
+SUMMARY:Dhuhr الظهر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Dhuhr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20261229-asr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20261229T130500Z
+DURATION:PT10M
+SUMMARY:Asr العصر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Asr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20261229-maghrib@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20261229T152200Z
+DURATION:PT10M
+SUMMARY:Maghrib المغرب
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Maghrib in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20261229-isha@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20261229T171200Z
+DURATION:PT10M
+SUMMARY:Isha العشاء
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Isha in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20261230-fajr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20261230T050900Z
+DURATION:PT10M
+SUMMARY:Fajr الفجر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Fajr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20261230-dhuhr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20261230T111500Z
+DURATION:PT10M
+SUMMARY:Dhuhr الظهر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Dhuhr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20261230-asr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20261230T130600Z
+DURATION:PT10M
+SUMMARY:Asr العصر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Asr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20261230-maghrib@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20261230T152300Z
+DURATION:PT10M
+SUMMARY:Maghrib المغرب
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Maghrib in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20261230-isha@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20261230T171300Z
+DURATION:PT10M
+SUMMARY:Isha العشاء
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Isha in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20261231-fajr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20261231T051000Z
+DURATION:PT10M
+SUMMARY:Fajr الفجر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Fajr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20261231-dhuhr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20261231T111600Z
+DURATION:PT10M
+SUMMARY:Dhuhr الظهر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Dhuhr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20261231-asr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20261231T130700Z
+DURATION:PT10M
+SUMMARY:Asr العصر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Asr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20261231-maghrib@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20261231T152400Z
+DURATION:PT10M
+SUMMARY:Maghrib المغرب
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Maghrib in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20261231-isha@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20261231T171300Z
+DURATION:PT10M
+SUMMARY:Isha العشاء
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Isha in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270101-fajr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270101T051000Z
+DURATION:PT10M
+SUMMARY:Fajr الفجر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Fajr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270101-dhuhr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270101T111600Z
+DURATION:PT10M
+SUMMARY:Dhuhr (Freitagsgebet) الظهر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Dhuhr (Freitagsgebet) in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270101-asr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270101T130800Z
+DURATION:PT10M
+SUMMARY:Asr العصر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Asr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270101-maghrib@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270101T152500Z
+DURATION:PT10M
+SUMMARY:Maghrib المغرب
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Maghrib in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270101-isha@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270101T171400Z
+DURATION:PT10M
+SUMMARY:Isha العشاء
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Isha in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270102-fajr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270102T051000Z
+DURATION:PT10M
+SUMMARY:Fajr الفجر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Fajr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270102-dhuhr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270102T111700Z
+DURATION:PT10M
+SUMMARY:Dhuhr الظهر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Dhuhr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270102-asr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270102T130800Z
+DURATION:PT10M
+SUMMARY:Asr العصر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Asr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270102-maghrib@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270102T152600Z
+DURATION:PT10M
+SUMMARY:Maghrib المغرب
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Maghrib in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270102-isha@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270102T171500Z
+DURATION:PT10M
+SUMMARY:Isha العشاء
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Isha in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270103-fajr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270103T051000Z
+DURATION:PT10M
+SUMMARY:Fajr الفجر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Fajr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270103-dhuhr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270103T111700Z
+DURATION:PT10M
+SUMMARY:Dhuhr الظهر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Dhuhr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270103-asr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270103T130900Z
+DURATION:PT10M
+SUMMARY:Asr العصر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Asr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270103-maghrib@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270103T152700Z
+DURATION:PT10M
+SUMMARY:Maghrib المغرب
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Maghrib in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270103-isha@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270103T171600Z
+DURATION:PT10M
+SUMMARY:Isha العشاء
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Isha in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270104-fajr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270104T051000Z
+DURATION:PT10M
+SUMMARY:Fajr الفجر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Fajr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270104-dhuhr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270104T111700Z
+DURATION:PT10M
+SUMMARY:Dhuhr الظهر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Dhuhr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270104-asr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270104T131000Z
+DURATION:PT10M
+SUMMARY:Asr العصر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Asr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270104-maghrib@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270104T152800Z
+DURATION:PT10M
+SUMMARY:Maghrib المغرب
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Maghrib in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270104-isha@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270104T171700Z
+DURATION:PT10M
+SUMMARY:Isha العشاء
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Isha in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270105-fajr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270105T051000Z
+DURATION:PT10M
+SUMMARY:Fajr الفجر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Fajr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270105-dhuhr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270105T111800Z
+DURATION:PT10M
+SUMMARY:Dhuhr الظهر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Dhuhr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270105-asr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270105T131100Z
+DURATION:PT10M
+SUMMARY:Asr العصر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Asr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270105-maghrib@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270105T152900Z
+DURATION:PT10M
+SUMMARY:Maghrib المغرب
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Maghrib in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270105-isha@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270105T171800Z
+DURATION:PT10M
+SUMMARY:Isha العشاء
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Isha in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270106-fajr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270106T051000Z
+DURATION:PT10M
+SUMMARY:Fajr الفجر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Fajr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270106-dhuhr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270106T111800Z
+DURATION:PT10M
+SUMMARY:Dhuhr الظهر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Dhuhr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270106-asr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270106T131200Z
+DURATION:PT10M
+SUMMARY:Asr العصر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Asr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270106-maghrib@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270106T153000Z
+DURATION:PT10M
+SUMMARY:Maghrib المغرب
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Maghrib in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270106-isha@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270106T171900Z
+DURATION:PT10M
+SUMMARY:Isha العشاء
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Isha in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270107-fajr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270107T051000Z
+DURATION:PT10M
+SUMMARY:Fajr الفجر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Fajr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270107-dhuhr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270107T111900Z
+DURATION:PT10M
+SUMMARY:Dhuhr الظهر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Dhuhr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270107-asr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270107T131400Z
+DURATION:PT10M
+SUMMARY:Asr العصر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Asr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270107-maghrib@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270107T153100Z
+DURATION:PT10M
+SUMMARY:Maghrib المغرب
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Maghrib in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270107-isha@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270107T172000Z
+DURATION:PT10M
+SUMMARY:Isha العشاء
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Isha in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270108-fajr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270108T050900Z
+DURATION:PT10M
+SUMMARY:Fajr الفجر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Fajr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270108-dhuhr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270108T111900Z
+DURATION:PT10M
+SUMMARY:Dhuhr (Freitagsgebet) الظهر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Dhuhr (Freitagsgebet) in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270108-asr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270108T131500Z
+DURATION:PT10M
+SUMMARY:Asr العصر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Asr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270108-maghrib@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270108T153200Z
+DURATION:PT10M
+SUMMARY:Maghrib المغرب
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Maghrib in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270108-isha@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270108T172100Z
+DURATION:PT10M
+SUMMARY:Isha العشاء
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Isha in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270109-fajr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270109T050900Z
+DURATION:PT10M
+SUMMARY:Fajr الفجر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Fajr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270109-dhuhr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270109T112000Z
+DURATION:PT10M
+SUMMARY:Dhuhr الظهر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Dhuhr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270109-asr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270109T131600Z
+DURATION:PT10M
+SUMMARY:Asr العصر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Asr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270109-maghrib@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270109T153400Z
+DURATION:PT10M
+SUMMARY:Maghrib المغرب
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Maghrib in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270109-isha@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270109T172200Z
+DURATION:PT10M
+SUMMARY:Isha العشاء
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Isha in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270110-fajr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270110T050900Z
+DURATION:PT10M
+SUMMARY:Fajr الفجر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Fajr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270110-dhuhr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270110T112000Z
+DURATION:PT10M
+SUMMARY:Dhuhr الظهر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Dhuhr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270110-asr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270110T131700Z
+DURATION:PT10M
+SUMMARY:Asr العصر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Asr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270110-maghrib@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270110T153500Z
+DURATION:PT10M
+SUMMARY:Maghrib المغرب
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Maghrib in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270110-isha@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270110T172300Z
+DURATION:PT10M
+SUMMARY:Isha العشاء
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Isha in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270111-fajr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270111T050900Z
+DURATION:PT10M
+SUMMARY:Fajr الفجر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Fajr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270111-dhuhr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270111T112000Z
+DURATION:PT10M
+SUMMARY:Dhuhr الظهر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Dhuhr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270111-asr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270111T131800Z
+DURATION:PT10M
+SUMMARY:Asr العصر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Asr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270111-maghrib@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270111T153600Z
+DURATION:PT10M
+SUMMARY:Maghrib المغرب
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Maghrib in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270111-isha@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270111T172400Z
+DURATION:PT10M
+SUMMARY:Isha العشاء
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Isha in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270112-fajr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270112T050800Z
+DURATION:PT10M
+SUMMARY:Fajr الفجر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Fajr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270112-dhuhr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270112T112100Z
+DURATION:PT10M
+SUMMARY:Dhuhr الظهر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Dhuhr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270112-asr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270112T131900Z
+DURATION:PT10M
+SUMMARY:Asr العصر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Asr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270112-maghrib@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270112T153700Z
+DURATION:PT10M
+SUMMARY:Maghrib المغرب
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Maghrib in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270112-isha@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270112T172500Z
+DURATION:PT10M
+SUMMARY:Isha العشاء
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Isha in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270113-fajr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270113T050800Z
+DURATION:PT10M
+SUMMARY:Fajr الفجر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Fajr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270113-dhuhr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270113T112100Z
+DURATION:PT10M
+SUMMARY:Dhuhr الظهر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Dhuhr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270113-asr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270113T132000Z
+DURATION:PT10M
+SUMMARY:Asr العصر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Asr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270113-maghrib@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270113T153900Z
+DURATION:PT10M
+SUMMARY:Maghrib المغرب
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Maghrib in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270113-isha@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270113T172700Z
+DURATION:PT10M
+SUMMARY:Isha العشاء
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Isha in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270114-fajr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270114T050800Z
+DURATION:PT10M
+SUMMARY:Fajr الفجر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Fajr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270114-dhuhr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270114T112200Z
+DURATION:PT10M
+SUMMARY:Dhuhr الظهر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Dhuhr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270114-asr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270114T132200Z
+DURATION:PT10M
+SUMMARY:Asr العصر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Asr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270114-maghrib@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270114T154000Z
+DURATION:PT10M
+SUMMARY:Maghrib المغرب
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Maghrib in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270114-isha@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270114T172800Z
+DURATION:PT10M
+SUMMARY:Isha العشاء
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Isha in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270115-fajr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270115T050700Z
+DURATION:PT10M
+SUMMARY:Fajr الفجر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Fajr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270115-dhuhr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270115T112200Z
+DURATION:PT10M
+SUMMARY:Dhuhr (Freitagsgebet) الظهر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Dhuhr (Freitagsgebet) in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270115-asr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270115T132300Z
+DURATION:PT10M
+SUMMARY:Asr العصر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Asr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270115-maghrib@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270115T154200Z
+DURATION:PT10M
+SUMMARY:Maghrib المغرب
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Maghrib in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270115-isha@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270115T172900Z
+DURATION:PT10M
+SUMMARY:Isha العشاء
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Isha in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270116-fajr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270116T050700Z
+DURATION:PT10M
+SUMMARY:Fajr الفجر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Fajr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270116-dhuhr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270116T112200Z
+DURATION:PT10M
+SUMMARY:Dhuhr الظهر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Dhuhr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270116-asr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270116T132400Z
+DURATION:PT10M
+SUMMARY:Asr العصر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Asr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270116-maghrib@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270116T154300Z
+DURATION:PT10M
+SUMMARY:Maghrib المغرب
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Maghrib in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270116-isha@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270116T173000Z
+DURATION:PT10M
+SUMMARY:Isha العشاء
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Isha in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270117-fajr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270117T050600Z
+DURATION:PT10M
+SUMMARY:Fajr الفجر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Fajr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270117-dhuhr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270117T112300Z
+DURATION:PT10M
+SUMMARY:Dhuhr الظهر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Dhuhr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270117-asr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270117T132500Z
+DURATION:PT10M
+SUMMARY:Asr العصر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Asr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270117-maghrib@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270117T154500Z
+DURATION:PT10M
+SUMMARY:Maghrib المغرب
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Maghrib in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270117-isha@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270117T173100Z
+DURATION:PT10M
+SUMMARY:Isha العشاء
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Isha in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270118-fajr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270118T050600Z
+DURATION:PT10M
+SUMMARY:Fajr الفجر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Fajr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270118-dhuhr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270118T112300Z
+DURATION:PT10M
+SUMMARY:Dhuhr الظهر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Dhuhr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270118-asr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270118T132700Z
+DURATION:PT10M
+SUMMARY:Asr العصر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Asr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270118-maghrib@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270118T154600Z
+DURATION:PT10M
+SUMMARY:Maghrib المغرب
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Maghrib in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270118-isha@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270118T173300Z
+DURATION:PT10M
+SUMMARY:Isha العشاء
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Isha in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270119-fajr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270119T050500Z
+DURATION:PT10M
+SUMMARY:Fajr الفجر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Fajr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270119-dhuhr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270119T112300Z
+DURATION:PT10M
+SUMMARY:Dhuhr الظهر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Dhuhr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270119-asr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270119T132800Z
+DURATION:PT10M
+SUMMARY:Asr العصر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Asr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270119-maghrib@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270119T154800Z
+DURATION:PT10M
+SUMMARY:Maghrib المغرب
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Maghrib in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270119-isha@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270119T173400Z
+DURATION:PT10M
+SUMMARY:Isha العشاء
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Isha in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270120-fajr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270120T050400Z
+DURATION:PT10M
+SUMMARY:Fajr الفجر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Fajr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270120-dhuhr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270120T112400Z
+DURATION:PT10M
+SUMMARY:Dhuhr الظهر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Dhuhr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270120-asr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270120T132900Z
+DURATION:PT10M
+SUMMARY:Asr العصر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Asr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270120-maghrib@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270120T154900Z
+DURATION:PT10M
+SUMMARY:Maghrib المغرب
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Maghrib in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270120-isha@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270120T173500Z
+DURATION:PT10M
+SUMMARY:Isha العشاء
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Isha in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270121-fajr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270121T050400Z
+DURATION:PT10M
+SUMMARY:Fajr الفجر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Fajr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270121-dhuhr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270121T112400Z
+DURATION:PT10M
+SUMMARY:Dhuhr الظهر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Dhuhr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270121-asr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270121T133000Z
+DURATION:PT10M
+SUMMARY:Asr العصر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Asr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270121-maghrib@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270121T155100Z
+DURATION:PT10M
+SUMMARY:Maghrib المغرب
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Maghrib in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270121-isha@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270121T173600Z
+DURATION:PT10M
+SUMMARY:Isha العشاء
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Isha in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270122-fajr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270122T050300Z
+DURATION:PT10M
+SUMMARY:Fajr الفجر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Fajr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270122-dhuhr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270122T112400Z
+DURATION:PT10M
+SUMMARY:Dhuhr (Freitagsgebet) الظهر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Dhuhr (Freitagsgebet) in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270122-asr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270122T133200Z
+DURATION:PT10M
+SUMMARY:Asr العصر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Asr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270122-maghrib@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270122T155200Z
+DURATION:PT10M
+SUMMARY:Maghrib المغرب
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Maghrib in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270122-isha@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270122T173800Z
+DURATION:PT10M
+SUMMARY:Isha العشاء
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Isha in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270123-fajr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270123T050200Z
+DURATION:PT10M
+SUMMARY:Fajr الفجر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Fajr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270123-dhuhr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270123T112400Z
+DURATION:PT10M
+SUMMARY:Dhuhr الظهر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Dhuhr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270123-asr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270123T133300Z
+DURATION:PT10M
+SUMMARY:Asr العصر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Asr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270123-maghrib@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270123T155400Z
+DURATION:PT10M
+SUMMARY:Maghrib المغرب
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Maghrib in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270123-isha@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270123T173900Z
+DURATION:PT10M
+SUMMARY:Isha العشاء
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Isha in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270124-fajr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270124T050100Z
+DURATION:PT10M
+SUMMARY:Fajr الفجر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Fajr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270124-dhuhr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270124T112500Z
+DURATION:PT10M
+SUMMARY:Dhuhr الظهر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Dhuhr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270124-asr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270124T133400Z
+DURATION:PT10M
+SUMMARY:Asr العصر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Asr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270124-maghrib@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270124T155500Z
+DURATION:PT10M
+SUMMARY:Maghrib المغرب
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Maghrib in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270124-isha@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270124T174000Z
+DURATION:PT10M
+SUMMARY:Isha العشاء
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Isha in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270125-fajr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270125T050000Z
+DURATION:PT10M
+SUMMARY:Fajr الفجر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Fajr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270125-dhuhr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270125T112500Z
+DURATION:PT10M
+SUMMARY:Dhuhr الظهر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Dhuhr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270125-asr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270125T133600Z
+DURATION:PT10M
+SUMMARY:Asr العصر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Asr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270125-maghrib@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270125T155700Z
+DURATION:PT10M
+SUMMARY:Maghrib المغرب
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Maghrib in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270125-isha@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270125T174200Z
+DURATION:PT10M
+SUMMARY:Isha العشاء
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Isha in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270126-fajr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270126T050000Z
+DURATION:PT10M
+SUMMARY:Fajr الفجر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Fajr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270126-dhuhr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270126T112500Z
+DURATION:PT10M
+SUMMARY:Dhuhr الظهر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Dhuhr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270126-asr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270126T133700Z
+DURATION:PT10M
+SUMMARY:Asr العصر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Asr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270126-maghrib@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270126T155800Z
+DURATION:PT10M
+SUMMARY:Maghrib المغرب
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Maghrib in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270126-isha@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270126T174300Z
+DURATION:PT10M
+SUMMARY:Isha العشاء
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Isha in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270127-fajr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270127T045900Z
+DURATION:PT10M
+SUMMARY:Fajr الفجر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Fajr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270127-dhuhr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270127T112500Z
+DURATION:PT10M
+SUMMARY:Dhuhr الظهر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Dhuhr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270127-asr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270127T133800Z
+DURATION:PT10M
+SUMMARY:Asr العصر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Asr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270127-maghrib@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270127T160000Z
+DURATION:PT10M
+SUMMARY:Maghrib المغرب
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Maghrib in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270127-isha@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270127T174400Z
+DURATION:PT10M
+SUMMARY:Isha العشاء
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Isha in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270128-fajr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270128T045800Z
+DURATION:PT10M
+SUMMARY:Fajr الفجر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Fajr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270128-dhuhr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270128T112500Z
+DURATION:PT10M
+SUMMARY:Dhuhr الظهر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Dhuhr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270128-asr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270128T134000Z
+DURATION:PT10M
+SUMMARY:Asr العصر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Asr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270128-maghrib@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270128T160200Z
+DURATION:PT10M
+SUMMARY:Maghrib المغرب
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Maghrib in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270128-isha@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270128T174600Z
+DURATION:PT10M
+SUMMARY:Isha العشاء
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Isha in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270129-fajr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270129T045700Z
+DURATION:PT10M
+SUMMARY:Fajr الفجر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Fajr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270129-dhuhr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270129T112600Z
+DURATION:PT10M
+SUMMARY:Dhuhr (Freitagsgebet) الظهر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Dhuhr (Freitagsgebet) in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270129-asr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270129T134100Z
+DURATION:PT10M
+SUMMARY:Asr العصر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Asr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270129-maghrib@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270129T160300Z
+DURATION:PT10M
+SUMMARY:Maghrib المغرب
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Maghrib in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270129-isha@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270129T174700Z
+DURATION:PT10M
+SUMMARY:Isha العشاء
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Isha in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270130-fajr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270130T045600Z
+DURATION:PT10M
+SUMMARY:Fajr الفجر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Fajr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270130-dhuhr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270130T112600Z
+DURATION:PT10M
+SUMMARY:Dhuhr الظهر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Dhuhr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270130-asr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270130T134200Z
+DURATION:PT10M
+SUMMARY:Asr العصر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Asr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270130-maghrib@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270130T160500Z
+DURATION:PT10M
+SUMMARY:Maghrib المغرب
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Maghrib in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270130-isha@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270130T174900Z
+DURATION:PT10M
+SUMMARY:Isha العشاء
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Isha in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270131-fajr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270131T045500Z
+DURATION:PT10M
+SUMMARY:Fajr الفجر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Fajr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270131-dhuhr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270131T112600Z
+DURATION:PT10M
+SUMMARY:Dhuhr الظهر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Dhuhr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270131-asr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270131T134400Z
+DURATION:PT10M
+SUMMARY:Asr العصر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Asr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270131-maghrib@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270131T160700Z
+DURATION:PT10M
+SUMMARY:Maghrib المغرب
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Maghrib in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270131-isha@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270131T175000Z
+DURATION:PT10M
+SUMMARY:Isha العشاء
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Isha in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270201-fajr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270201T045300Z
+DURATION:PT10M
+SUMMARY:Fajr الفجر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Fajr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270201-dhuhr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270201T112600Z
+DURATION:PT10M
+SUMMARY:Dhuhr الظهر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Dhuhr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270201-asr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270201T134500Z
+DURATION:PT10M
+SUMMARY:Asr العصر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Asr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270201-maghrib@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270201T160800Z
+DURATION:PT10M
+SUMMARY:Maghrib المغرب
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Maghrib in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270201-isha@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270201T175100Z
+DURATION:PT10M
+SUMMARY:Isha العشاء
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Isha in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270202-fajr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270202T045200Z
+DURATION:PT10M
+SUMMARY:Fajr الفجر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Fajr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270202-dhuhr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270202T112600Z
+DURATION:PT10M
+SUMMARY:Dhuhr الظهر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Dhuhr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270202-asr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270202T134600Z
+DURATION:PT10M
+SUMMARY:Asr العصر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Asr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270202-maghrib@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270202T161000Z
+DURATION:PT10M
+SUMMARY:Maghrib المغرب
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Maghrib in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270202-isha@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270202T175300Z
+DURATION:PT10M
+SUMMARY:Isha العشاء
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Isha in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270203-fajr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270203T045100Z
+DURATION:PT10M
+SUMMARY:Fajr الفجر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Fajr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270203-dhuhr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270203T112600Z
+DURATION:PT10M
+SUMMARY:Dhuhr الظهر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Dhuhr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270203-asr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270203T134800Z
+DURATION:PT10M
+SUMMARY:Asr العصر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Asr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270203-maghrib@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270203T161200Z
+DURATION:PT10M
+SUMMARY:Maghrib المغرب
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Maghrib in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270203-isha@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270203T175400Z
+DURATION:PT10M
+SUMMARY:Isha العشاء
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Isha in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270204-fajr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270204T045000Z
+DURATION:PT10M
+SUMMARY:Fajr الفجر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Fajr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270204-dhuhr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270204T112600Z
+DURATION:PT10M
+SUMMARY:Dhuhr الظهر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Dhuhr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270204-asr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270204T134900Z
+DURATION:PT10M
+SUMMARY:Asr العصر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Asr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270204-maghrib@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270204T161300Z
+DURATION:PT10M
+SUMMARY:Maghrib المغرب
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Maghrib in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270204-isha@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270204T175600Z
+DURATION:PT10M
+SUMMARY:Isha العشاء
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Isha in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270205-fajr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270205T044900Z
+DURATION:PT10M
+SUMMARY:Fajr الفجر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Fajr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270205-dhuhr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270205T112700Z
+DURATION:PT10M
+SUMMARY:Dhuhr (Freitagsgebet) الظهر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Dhuhr (Freitagsgebet) in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270205-asr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270205T135000Z
+DURATION:PT10M
+SUMMARY:Asr العصر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Asr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270205-maghrib@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270205T161500Z
+DURATION:PT10M
+SUMMARY:Maghrib المغرب
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Maghrib in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270205-isha@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270205T175700Z
+DURATION:PT10M
+SUMMARY:Isha العشاء
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Isha in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270206-fajr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270206T044700Z
+DURATION:PT10M
+SUMMARY:Fajr الفجر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Fajr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270206-dhuhr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270206T112700Z
+DURATION:PT10M
+SUMMARY:Dhuhr الظهر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Dhuhr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270206-asr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270206T135200Z
+DURATION:PT10M
+SUMMARY:Asr العصر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Asr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270206-maghrib@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270206T161600Z
+DURATION:PT10M
+SUMMARY:Maghrib المغرب
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Maghrib in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270206-isha@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270206T175900Z
+DURATION:PT10M
+SUMMARY:Isha العشاء
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Isha in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270207-fajr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270207T044600Z
+DURATION:PT10M
+SUMMARY:Fajr الفجر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Fajr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270207-dhuhr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270207T112700Z
+DURATION:PT10M
+SUMMARY:Dhuhr الظهر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Dhuhr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270207-asr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270207T135300Z
+DURATION:PT10M
+SUMMARY:Asr العصر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Asr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270207-maghrib@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270207T161800Z
+DURATION:PT10M
+SUMMARY:Maghrib المغرب
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Maghrib in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270207-isha@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270207T180000Z
+DURATION:PT10M
+SUMMARY:Isha العشاء
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Isha in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270208-fajr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270208T044500Z
+DURATION:PT10M
+SUMMARY:Fajr الفجر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Fajr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270208-dhuhr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270208T112700Z
+DURATION:PT10M
+SUMMARY:Dhuhr الظهر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Dhuhr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270208-asr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270208T135400Z
+DURATION:PT10M
+SUMMARY:Asr العصر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Asr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270208-maghrib@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270208T162000Z
+DURATION:PT10M
+SUMMARY:Maghrib المغرب
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Maghrib in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270208-isha@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270208T180100Z
+DURATION:PT10M
+SUMMARY:Isha العشاء
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Isha in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270209-fajr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270209T044300Z
+DURATION:PT10M
+SUMMARY:Fajr الفجر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Fajr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270209-dhuhr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270209T112700Z
+DURATION:PT10M
+SUMMARY:Dhuhr الظهر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Dhuhr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270209-asr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270209T135600Z
+DURATION:PT10M
+SUMMARY:Asr العصر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Asr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270209-maghrib@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270209T162100Z
+DURATION:PT10M
+SUMMARY:Maghrib المغرب
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Maghrib in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270209-isha@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270209T180300Z
+DURATION:PT10M
+SUMMARY:Isha العشاء
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Isha in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270210-fajr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270210T044200Z
+DURATION:PT10M
+SUMMARY:Fajr الفجر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Fajr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270210-dhuhr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270210T112700Z
+DURATION:PT10M
+SUMMARY:Dhuhr الظهر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Dhuhr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270210-asr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270210T135700Z
+DURATION:PT10M
+SUMMARY:Asr العصر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Asr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270210-maghrib@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270210T162300Z
+DURATION:PT10M
+SUMMARY:Maghrib المغرب
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Maghrib in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270210-isha@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270210T180400Z
+DURATION:PT10M
+SUMMARY:Isha العشاء
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Isha in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270211-fajr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270211T044000Z
+DURATION:PT10M
+SUMMARY:Fajr الفجر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Fajr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270211-dhuhr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270211T112700Z
+DURATION:PT10M
+SUMMARY:Dhuhr الظهر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Dhuhr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270211-asr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270211T135800Z
+DURATION:PT10M
+SUMMARY:Asr العصر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Asr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270211-maghrib@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270211T162500Z
+DURATION:PT10M
+SUMMARY:Maghrib المغرب
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Maghrib in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270211-isha@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270211T180600Z
+DURATION:PT10M
+SUMMARY:Isha العشاء
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Isha in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270212-fajr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270212T043900Z
+DURATION:PT10M
+SUMMARY:Fajr الفجر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Fajr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270212-dhuhr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270212T112700Z
+DURATION:PT10M
+SUMMARY:Dhuhr (Freitagsgebet) الظهر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Dhuhr (Freitagsgebet) in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270212-asr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270212T140000Z
+DURATION:PT10M
+SUMMARY:Asr العصر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Asr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270212-maghrib@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270212T162600Z
+DURATION:PT10M
+SUMMARY:Maghrib المغرب
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Maghrib in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270212-isha@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270212T180700Z
+DURATION:PT10M
+SUMMARY:Isha العشاء
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Isha in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270213-fajr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270213T043700Z
+DURATION:PT10M
+SUMMARY:Fajr الفجر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Fajr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270213-dhuhr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270213T112700Z
+DURATION:PT10M
+SUMMARY:Dhuhr الظهر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Dhuhr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270213-asr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270213T140100Z
+DURATION:PT10M
+SUMMARY:Asr العصر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Asr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270213-maghrib@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270213T162800Z
+DURATION:PT10M
+SUMMARY:Maghrib المغرب
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Maghrib in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270213-isha@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270213T180900Z
+DURATION:PT10M
+SUMMARY:Isha العشاء
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Isha in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270214-fajr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270214T043600Z
+DURATION:PT10M
+SUMMARY:Fajr الفجر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Fajr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270214-dhuhr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270214T112700Z
+DURATION:PT10M
+SUMMARY:Dhuhr الظهر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Dhuhr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270214-asr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270214T140200Z
+DURATION:PT10M
+SUMMARY:Asr العصر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Asr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270214-maghrib@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270214T163000Z
+DURATION:PT10M
+SUMMARY:Maghrib المغرب
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Maghrib in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270214-isha@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270214T181000Z
+DURATION:PT10M
+SUMMARY:Isha العشاء
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Isha in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270215-fajr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270215T043400Z
+DURATION:PT10M
+SUMMARY:Fajr الفجر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Fajr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270215-dhuhr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270215T112700Z
+DURATION:PT10M
+SUMMARY:Dhuhr الظهر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Dhuhr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270215-asr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270215T140400Z
+DURATION:PT10M
+SUMMARY:Asr العصر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Asr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270215-maghrib@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270215T163100Z
+DURATION:PT10M
+SUMMARY:Maghrib المغرب
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Maghrib in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270215-isha@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270215T181200Z
+DURATION:PT10M
+SUMMARY:Isha العشاء
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Isha in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270216-fajr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270216T043300Z
+DURATION:PT10M
+SUMMARY:Fajr الفجر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Fajr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270216-dhuhr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270216T112700Z
+DURATION:PT10M
+SUMMARY:Dhuhr الظهر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Dhuhr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270216-asr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270216T140500Z
+DURATION:PT10M
+SUMMARY:Asr العصر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Asr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270216-maghrib@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270216T163300Z
+DURATION:PT10M
+SUMMARY:Maghrib المغرب
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Maghrib in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270216-isha@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270216T181300Z
+DURATION:PT10M
+SUMMARY:Isha العشاء
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Isha in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270217-fajr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270217T043100Z
+DURATION:PT10M
+SUMMARY:Fajr الفجر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Fajr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270217-dhuhr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270217T112700Z
+DURATION:PT10M
+SUMMARY:Dhuhr الظهر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Dhuhr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270217-asr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270217T140600Z
+DURATION:PT10M
+SUMMARY:Asr العصر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Asr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270217-maghrib@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270217T163500Z
+DURATION:PT10M
+SUMMARY:Maghrib المغرب
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Maghrib in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270217-isha@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270217T181500Z
+DURATION:PT10M
+SUMMARY:Isha العشاء
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Isha in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270218-fajr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270218T042900Z
+DURATION:PT10M
+SUMMARY:Fajr الفجر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Fajr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270218-dhuhr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270218T112600Z
+DURATION:PT10M
+SUMMARY:Dhuhr الظهر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Dhuhr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270218-asr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270218T140700Z
+DURATION:PT10M
+SUMMARY:Asr العصر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Asr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270218-maghrib@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270218T163600Z
+DURATION:PT10M
+SUMMARY:Maghrib المغرب
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Maghrib in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270218-isha@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270218T181600Z
+DURATION:PT10M
+SUMMARY:Isha العشاء
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Isha in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270219-fajr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270219T042800Z
+DURATION:PT10M
+SUMMARY:Fajr الفجر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Fajr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270219-dhuhr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270219T112600Z
+DURATION:PT10M
+SUMMARY:Dhuhr (Freitagsgebet) الظهر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Dhuhr (Freitagsgebet) in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270219-asr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270219T140900Z
+DURATION:PT10M
+SUMMARY:Asr العصر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Asr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270219-maghrib@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270219T163800Z
+DURATION:PT10M
+SUMMARY:Maghrib المغرب
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Maghrib in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270219-isha@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270219T181800Z
+DURATION:PT10M
+SUMMARY:Isha العشاء
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Isha in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270220-fajr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270220T042600Z
+DURATION:PT10M
+SUMMARY:Fajr الفجر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Fajr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270220-dhuhr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270220T112600Z
+DURATION:PT10M
+SUMMARY:Dhuhr الظهر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Dhuhr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270220-asr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270220T141000Z
+DURATION:PT10M
+SUMMARY:Asr العصر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Asr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270220-maghrib@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270220T164000Z
+DURATION:PT10M
+SUMMARY:Maghrib المغرب
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Maghrib in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270220-isha@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270220T182000Z
+DURATION:PT10M
+SUMMARY:Isha العشاء
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Isha in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270221-fajr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270221T042400Z
+DURATION:PT10M
+SUMMARY:Fajr الفجر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Fajr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270221-dhuhr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270221T112600Z
+DURATION:PT10M
+SUMMARY:Dhuhr الظهر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Dhuhr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270221-asr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270221T141100Z
+DURATION:PT10M
+SUMMARY:Asr العصر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Asr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270221-maghrib@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270221T164100Z
+DURATION:PT10M
+SUMMARY:Maghrib المغرب
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Maghrib in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270221-isha@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270221T182100Z
+DURATION:PT10M
+SUMMARY:Isha العشاء
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Isha in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270222-fajr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270222T042200Z
+DURATION:PT10M
+SUMMARY:Fajr الفجر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Fajr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270222-dhuhr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270222T112600Z
+DURATION:PT10M
+SUMMARY:Dhuhr الظهر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Dhuhr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270222-asr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270222T141200Z
+DURATION:PT10M
+SUMMARY:Asr العصر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Asr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270222-maghrib@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270222T164300Z
+DURATION:PT10M
+SUMMARY:Maghrib المغرب
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Maghrib in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270222-isha@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270222T182300Z
+DURATION:PT10M
+SUMMARY:Isha العشاء
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Isha in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270223-fajr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270223T042100Z
+DURATION:PT10M
+SUMMARY:Fajr الفجر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Fajr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270223-dhuhr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270223T112600Z
+DURATION:PT10M
+SUMMARY:Dhuhr الظهر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Dhuhr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270223-asr@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270223T141300Z
+DURATION:PT10M
+SUMMARY:Asr العصر
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Asr in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270223-maghrib@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270223T164500Z
+DURATION:PT10M
+SUMMARY:Maghrib المغرب
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Maghrib in 15 Minuten
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270223-isha@mein-gebet
+DTSTAMP:20261226T191029Z
+DTSTART:20270223T182400Z
+DURATION:PT10M
+SUMMARY:Isha العشاء
+LOCATION:Madina Masjid\, Schäffnerstraße 21\, 93047 Regensburg
+DESCRIPTION:Route zur Moschee:\nhttps://www.google.com/maps/dir/?api=1&de
+ stination=Madina%20Masjid%2C%20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047
+ %20Regensburg
+URL:https://www.google.com/maps/dir/?api=1&destination=Madina%20Masjid%2C
+ %20Sch%C3%A4ffnerstra%C3%9Fe%2021%2C%2093047%20Regensburg
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT15M
+DESCRIPTION:Isha in 15 Minuten
+END:VALARM
+END:VEVENT
+END:VCALENDAR
