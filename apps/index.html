@@ -58,7 +58,7 @@ header .r{margin-left:auto;display:flex;gap:6px}
   <div id="vStart">
   <div class="tiles">
     <a class="tile ber" style="--c:#f59e0b" href="#haus"><span class="em" aria-hidden="true">🏠</span><div><b>Haus</b><span>Meine Sachen, Schäden, Verträge</span></div><span class="go" aria-hidden="true">›</span></a>
-    <a class="tile ber" style="--c:#4f6bff" href="#arbeit"><span class="em" aria-hidden="true">💼</span><div><b>Arbeit</b><span>Kunden, Karriere</span></div><span class="go" aria-hidden="true">›</span></a>
+    <a class="tile ber" style="--c:#4f6bff" href="#arbeit"><span class="em" aria-hidden="true">💼</span><div><b>Arbeit</b><span>Karriere</span></div><span class="go" aria-hidden="true">›</span></a>
     <a class="tile ber" style="--c:#e11d74" href="#persoenlich"><span class="em" aria-hidden="true">🙋</span><div><b>Persönlich</b><span>Geld, Verkauf, Steuer, Termine</span></div><span class="go" aria-hidden="true">›</span></a>
   </div>
   <div class="sec">Ziele 2027</div>
@@ -68,7 +68,7 @@ header .r{margin-left:auto;display:flex;gap:6px}
     <a class="ar" style="--c:#e11d74" data-jm="ziele-persoenlich" href="#"><span aria-hidden="true">🎯</span><b>Persönlich</b></a>
   </div>
   <div class="sec">Speicherorte</div>
-  <div class="card"><p>Mein Bereich: Google Drive → <b>Entwicklung</b> (Haus, Arbeit, Persönlich – darin je App ein Ordner mit eigener Datenbank).<br>Kunden: auf dem Gerät, Abgleich mit OneDrive K2L → <b>Kunden-k2l</b>.</p></div>
+  <div class="card"><p>Mein Bereich: Google Drive → <b>Entwicklung</b> (Haus, Arbeit, Persönlich – darin je App ein Ordner mit eigener Datenbank).</p></div>
   <div class="sec">Sicherheit</div>
   <div class="card">
     <p id="bioInfo"></p>
@@ -89,7 +89,6 @@ header .r{margin-left:auto;display:flex;gap:6px}
   <a class="btn" href="#">‹ Start</a>
   <h2 style="--c:#4f6bff"><span aria-hidden="true">💼</span>Arbeit</h2>
   <div class="tiles">
-    <a class="tile" href="kunden/"><span class="em" aria-hidden="true">🏢</span><div><b>Kunden</b><span>auch offline</span></div><span class="go" aria-hidden="true">›</span></a>
     <a class="tile" data-jm="karriere" href="#"><span class="em" aria-hidden="true">🎓</span><div><b>Karriere</b><span>Lebenslauf, Nachweise, PDF</span></div><span class="go" aria-hidden="true">›</span></a>
   </div>
   </section>
@@ -115,7 +114,6 @@ const GAS='https://script.google.com/macros/s/AKfycby_KIF-yY3uqglnjq0boasGVTx9gp
 const zeig=()=>{const k=location.hash.slice(1),v=document.getElementById('v-'+k);document.querySelectorAll('.vb').forEach(x=>x.hidden=x!==v);$('vStart').hidden=!!v;scrollTo(0,0)};addEventListener('hashchange',zeig);zeig();
 document.querySelectorAll('[data-jm]').forEach(a=>a.href=GAS+'?app=jm&mb=1&go='+a.dataset.jm);
 document.querySelectorAll('[data-leben]').forEach(a=>a.href=GAS+'?app=leben&go='+a.dataset.leben);
-const NEXT=new URLSearchParams(location.search).get('next');
 $('lockNow').onclick=()=>MB.lock();
 $('pinChg').onclick=()=>MB.changePin();
 $('bioDel').onclick=()=>{MB.removeBio();renderApp()};
@@ -127,9 +125,9 @@ async function renderApp(){
  const ok=await MB.bioAvailable(),has=MB.hasBio();
  $('bioSet').textContent=MB.BIO+' einrichten';$('bioDel').textContent=MB.BIO+' entfernen';
  $('bioSet').classList.toggle('hidden',!ok||has);$('bioDel').classList.toggle('hidden',!has);
- $('bioInfo').textContent=(has?MB.BIO+' ist eingerichtet und gilt auch für Kunden.':ok?'Richte '+MB.BIO+' ein, dann brauchst du die PIN nur noch selten.':'Dieses Gerät unterstützt hier kein '+MB.BIO+' – Entsperren mit PIN.')+' Die App sperrt sich 1 Minute nach dem Verlassen.';
+ $('bioInfo').textContent=(has?MB.BIO+' ist eingerichtet.':ok?'Richte '+MB.BIO+' ein, dann brauchst du die PIN nur noch selten.':'Dieses Gerät unterstützt hier kein '+MB.BIO+' – Entsperren mit PIN.')+' Die App sperrt sich 1 Minute nach dem Verlassen.';
 }
-(async()=>{await MB.start();if(NEXT==='kunden'){location.replace('kunden/');return}$('app').hidden=false;renderApp()})();
+(async()=>{await MB.start();$('app').hidden=false;renderApp()})();
 </script>
 </body>
 </html>

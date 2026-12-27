@@ -1,4 +1,4 @@
-/* Mein Bereich – gemeinsame Sperre und Verschlüsselung (Startseite + Kunden).
+/* Mein Bereich – gemeinsame Sperre und Verschlüsselung (Startseite).
    Ein zufälliger 256-Bit-Schlüssel verschlüsselt die Daten (AES-GCM). Er wird nie im Klartext dauerhaft gespeichert:
    - mb_vault: Schlüssel, verpackt mit der PIN (PBKDF2, 600.000 Durchläufe)
    - mb_bio:   Schlüssel, verpackt mit Face ID / Fingerabdruck (WebAuthn PRF)
